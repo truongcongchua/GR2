@@ -17,6 +17,8 @@ Mọi thử nghiệm theo quy ước của kế hoạch: chạy trên **cả 20 
 
 ### 1a. Isolate là user, thuốc là item, MIC là rating
 
+> Chi tiết, số liệu kiểm tra và thiết kế thí nghiệm: [Idea 1a - Recommender isolate x thuoc.md](Idea%201a%20-%20Recommender%20isolate%20x%20thuoc.md).
+
 - **Bài toán gốc:** điền ma trận rating user × item còn thiếu ô. GC-MC coi việc này là dự đoán cạnh có nhãn trên đồ thị hai phía, đặc trưng nội dung đưa vào làm đặc trưng node. LightGCN là bản đơn giản hóa. IGMC là bản inductive.
 - **Tương ứng:** bảng MIC 1.630 × 20 thiếu ô (nitrofurantoin chỉ khoảng 55% isolate có nhãn). Đặc trưng isolate là vector genome \(z_i\), đặc trưng thuốc là fingerprint hoặc embedding.
 - **Nhận xét:** head hiện tại (vector isolate kết hợp fingerprint thuốc) **về bản chất đã là recommender hai tháp**. Cách nhìn này giúp trình bày và trích dẫn, không đòi kiến trúc mới.
@@ -100,7 +102,8 @@ Mọi thử nghiệm theo quy ước của kế hoạch: chạy trên **cả 20 
 - **Lưu ý:**
   - **Cạnh đồng kháng từ train bị nhiễu bởi dòng.** ST258 vừa mang KPC vừa mang nhiều gene kháng khác, nên đồng kháng phản ánh dòng nhiều hơn cơ chế. Ưu tiên cạnh theo nhóm thuốc/cơ chế, hoặc đồ thị học được (A-GCN). Nếu dùng đồng kháng, phải tính trên nhãn có xét cận, không coi `>16` là exact.
   - **Giữ danh tính riêng của từng thuốc trên node** (fingerprint cộng embedding riêng). One-hot theo nhóm đã kém vì không phân biệt được thuốc cùng nhóm.
-- **Đối chứng:** fingerprint không có GCN (0,655).
+- **Đối chứng:** fingerprint không có GCN (0,655). Thực tế cần mốc `attn_set` + fingerprint (chưa có ở G1 v2), cộng đối chứng hoán vị tên thuốc.
+- **Trạng thái (12/11/2026):** đã cài với đồ thị theo nhóm thuốc dựng sẵn (không dùng đồng kháng từ train) và đầu ra GCN là vector thuốc, không phải bộ phân loại như bản gốc, nên gọi là "lấy cảm hứng từ ML-GCN". Cấu hình `mlgcn_*` trong `mic_gnn/multidrug/`. Kết quả: `mlgcn_class` 0,709, `mlgcn_shuffled` 0,705, `attn_set_molid` 0,723; đồ thị đúng không hơn đồ thị hoán vị (+0,004, CI −0,015 đến 0,023), nên chưa có bằng chứng ML-GCN có ích.
 
 ---
 
@@ -120,6 +123,8 @@ Mọi thử nghiệm theo quy ước của kế hoạch: chạy trên **cả 20 
 ---
 
 ## 8. Tổng quát hóa ngoài phân phối: dòng chưa gặp là một "môi trường" mới
+
+> Chi tiết, số liệu kiểm tra và thiết kế thí nghiệm: [Idea 8 - Tong quat hoa sang dong chua gap.md](Idea%208%20-%20Tong%20quat%20hoa%20sang%20dong%20chua%20gap.md). Kiểm tra 12/11/2026: validation của split `species_qc` có 103/164 isolate ST258 (119/164 có ST đã có trong train), nên mọi số phát triển đến nay là trên dòng đã gặp.
 
 - **Bài toán gốc:** EERM (ICLR 2022) huấn luyện GNN giảm cả trung bình lẫn phương sai rủi ro qua nhiều môi trường, dựa trên giả định kiểu IRM: có một phần thông tin trong \(x\) dự đoán \(y\) ổn định qua các môi trường.
 - **Tương ứng (P4):** môi trường là ST hoặc nhóm dòng (đã có từ MLST). Phạt phương sai loss giữa các ST để mô hình học cơ chế thay vì dấu vết dòng. Đây là ý duy nhất nhắm thẳng vào đánh giá chính.
@@ -145,12 +150,12 @@ Label propagation hoặc giả định đồng tính (homophily) kiểu mạng x
 
 | Thứ tự | Ý tưởng | Vấn đề nhắm tới | Chi phí | Đối chứng chính |
 |---|---|---|---|---|
-| 1 | Sửa G1 theo H2GCN/JK (giữ vector gốc, tách kênh láng giềng, 1–2 lớp) | P1 | Thấp | Bốn cấu hình G1 v2 |
+| 1 | Sửa G1 theo H2GCN/JK (giữ vector gốc, tách kênh láng giềng, 1–2 lớp). **Đã chạy: sửa được thiệt hại nhưng cạnh thật vẫn không hơn không cạnh/xáo trộn** | P1 | Thấp | Bốn cấu hình G1 v2 |
 | 2 | Gate theo thuốc kiểu MMoE/PLE trên nhánh tập + nhánh đồ thị | P3 | Thấp | Ghép cố định, chỉ nhánh tập |
-| 3 | ML-GCN trên 20 thuốc (cạnh theo nhóm/cơ chế hoặc học được) | P3 | Thấp | Fingerprint không GCN |
+| 3 | ML-GCN trên 20 thuốc (cạnh theo nhóm/cơ chế hoặc học được). **Đã chạy 12/11/2026: không thắng đối chứng hoán vị, xem [kế hoạch](docs/KE_HOACH_DO_AN.md)** | P3 | Thấp | Fingerprint không GCN |
 | 4 | Gated attention MIL / PMA k = 20 làm mốc pooling | P2 | Thấp | Attention hiện có |
 | 5 | Fi-GNN/Transformer trên tập locus nhỏ | P2, tương tác | Trung bình | M2 (XGBoost), FM |
-| 6 | V-REx/GroupDRO theo ST trên split giữ riêng dòng | P4 | Thấp | ERM cùng split |
+| 6 | V-REx/GroupDRO theo ST trên split giữ riêng dòng. **Đề xuất làm ngay sau 1d, bất kể kết quả 1d** (cùng DFR, cân bằng nhóm, chọn mô hình bỏ-một-dòng); xem [Idea 8](Idea%208%20-%20Tong%20quat%20hoa%20sang%20dong%20chua%20gap.md) | P4 | Thấp | ERM cùng split |
 | 7 | Transformer theo thứ tự gene trên contig (thay G1) | P1 | Trung bình | G1 cạnh thật / xáo trộn |
 | 8 | KGAT/G3; hypergraph/G6; HGT | Cơ chế, plasmid | Cao | Cờ lớp AMRFinder trên node |
 | Phụ | Recommender với bảng thuốc tối thiểu đã đo | Ứng dụng | Thấp | Mô hình không biết thuốc nào |
