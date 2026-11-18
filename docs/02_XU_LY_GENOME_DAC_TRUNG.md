@@ -43,6 +43,8 @@ Hệ quả đã đo (08/11/2026): trung vị chỉ **65 protein map mỗi isolat
 2. Cố định reference train (chuỗi thành viên, khử trùng trong family), gán protein validation/test bằng **BLASTp**: identity ≥ 90%, coverage query và subject ≥ 80% trên một HSP, E-value ≤ 1e-10; chọn bit score cao nhất, đồng điểm → `ambiguous` (`build.py`).
 3. Protein không gán được giữ trình tự và đặc trưng riêng, family `unknown`.
 
+**Family số 0** (tên rỗng trong `corpus.pt: family_names`) là nhóm "chưa gán được family", không phải một gene: 0,5% protein train, 3% protein validation. Phải loại nó khi dùng family làm đỉnh hoặc làm đặc trưng có/không.
+
 Tên family dạng `blaKPC~~~blaKPC2` (ghép tên gene của các thành viên) hoặc `group_1234` (không có tên gene). Khi đổi split, **phải dựng lại** Panaroo và reference từ train mới.
 
 ## 5. Đặc trưng của từng protein (đầu vào encoder)

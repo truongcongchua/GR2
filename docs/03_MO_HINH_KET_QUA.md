@@ -207,14 +207,28 @@ Assembly phân mảnh (trung vị 108 contig) nên gene plasmid hay nằm trên 
 
 **Kế hoạch thí nghiệm kế tiếp (đang thống nhất, 18/11/2026; chưa chạy): G1 trên "đồ thị to".**
 
-- **Đồ thị to:** node là từ vựng chung (family + đột biến điểm `pm:`), mỗi node một id cố định cho mọi isolate. Protein cùng family trong một isolate gộp thành một node (đề xuất: trung bình vector, thêm đặc trưng số bản). Mỗi isolate là một đồ thị con.
-- **Cạnh (đề xuất, chờ chốt):** danh sách cạnh chung lấy từ train (hai family nằm cạnh nhau, cách ≤ 3 gene, trên contig của isolate train); mỗi isolate chỉ **bật** cạnh mà hai gene thật sự kề nhau trong genome của nó, đặc trưng cạnh lấy từ isolate đó. Không dùng cách lấy hợp cạnh rồi bật theo có mặt hai đầu, vì cạnh sẽ gần như hằng số như STRING.
+- **Đồ thị to = một đồ thị chung + masking.** Tập đỉnh và tập cạnh cố định, đánh số một lần; mỗi isolate bật một phần đỉnh và cạnh. Như vậy cùng một gene luôn có cùng chỉ số đỉnh ở mọi isolate (yêu cầu của người hướng dẫn). Mỗi isolate có tập cạnh khác nhau là đúng ý muốn, không phải lỗi của G1 cũ: lỗi cũ là chỉ số **đỉnh** không dùng chung.
+- **Đỉnh là family (+ đột biến điểm `pm:`), không phải protein.** Đếm trên 1.142 isolate train, quy tắc cạnh G1 (cùng contig, cách ≤ 3 gene):
+
+  | Cách đặt đỉnh | Đỉnh / isolate | Cạnh / isolate | Đỉnh đồ thị chung | Cạnh đồ thị chung | Mỗi isolate dùng | Cạnh validation chưa có ở train |
+  |---|---:|---:|---:|---:|---:|---:|
+  | Protein vật lý | 5.144 | 14.893 | 5.892.753 | không có cạnh chung | 0,09% | 100% |
+  | Trình tự aa giống hệt | 5.142 | 14.891 | 141.511 | 632.918 | 3,6% | 10,4% |
+  | **Family** | 5.111 | 14.807 | **16.107** | **78.227** | **32%** | **1,0%** |
+
+  Protein vật lý chỉ thuộc một isolate, nên đồ thị chung trên protein thực chất vẫn là mỗi isolate một đồ thị riêng. Trình tự giống hệt quá thưa (đổi một aa là thành đỉnh mới). Family gộp các biến thể của cùng gene vào một đỉnh; thông tin biến thể vẫn nằm trong đặc trưng đỉnh (vector biến thể, embedding chuỗi, allele của từng isolate). Bậc trung vị của đỉnh family là 7; đỉnh bậc cao nhất khoảng 120–180 (ví dụ `tnp~~~insB` 137).
+- **Cạnh:** tập cạnh chung = mọi cặp family từng nằm kề nhau (≤ 3 gene, cùng contig) ở isolate train. Quy tắc bật: mỗi isolate chỉ bật cạnh mà **hai gene thật sự kề nhau trong genome của nó**, đặc trưng cạnh lấy từ isolate đó. Không bật theo "có mặt cả hai đầu", vì khi đó hai gene phổ biến luôn được nối, cạnh gần như hằng số như STRING.
+- **Ba chi tiết khi chuyển từ protein sang family:**
+  1. Nhiều bản cùng family trong một isolate gộp thành một đỉnh (trung bình vector, thêm đặc trưng số bản); cạnh trùng lấy khoảng cách nhỏ nhất, thêm số lần kề nhau.
+  2. Cạnh chỉ có ở validation (1,0%) bị bỏ, vì đồ thị chỉ dựng từ train; báo số cạnh bị bỏ.
+  3. **Bỏ family số 0** (tên rỗng): đây là nhóm "chưa gán được family" (0,5% protein train, 3% protein validation); nếu giữ, nó thành đỉnh trung tâm giả nối với 4.004 family.
+- **Lọc node trên đồ thị to (cách chính):** tập đỉnh = hợp các tập T của mọi isolate train (T1: 332 family); mỗi isolate bật đỉnh nào nó có trong tập đó. Đối chứng ngẫu nhiên tương ứng: chọn ngẫu nhiên cùng số family làm tập đỉnh. **Biến thể để sau:** lọc theo từng isolate (mỗi isolate chỉ bật đỉnh mà T chọn cho chính nó); viết sẵn thành cờ trong code, chỉ chạy trên tập T tốt nhất sau bước 2.
 - **Ghép mặc định:** cổng `gate2ir` (giữ vector gốc), không dùng bản thay thế (làm mịn quá mức, mục 5.2).
 - **Ba bước:**
   1. G1 đồ thị to trên **toàn bộ node**: mốc mới.
   2. Cùng mô hình trên tập node đã lọc **T1, T2, T3** (prior F, Idea 9), có thể thêm lọc node có mặt ở ≥ 5 isolate train.
   3. Trên tập node tốt nhất, mới cải tiến cơ chế cạnh (ví dụ cạnh học được kiểu AutoInt, với đối chứng attention đều).
-- **Đối chứng bắt buộc:** ở mọi bước, ba chế độ cạnh thật / xáo trộn / không cạnh; ở bước 2, thêm **random cùng kích thước tập từng isolate**. Số của `attn_set` (0,669) và Idea 1d (VME 3,9%) chỉ ghi làm tham chiếu, không chạy lại.
+- **Đối chứng bắt buộc:** ở mọi bước, ba chế độ cạnh thật / xáo trộn / không cạnh; ở bước 2, thêm **tập family ngẫu nhiên cùng kích thước**. Số của `attn_set` (0,669) và Idea 1d (VME 3,9%) chỉ ghi làm tham chiếu, không chạy lại.
 - **Đánh giá:** 20 thuốc, macro NLL, VME/ME, 3 seed. Chưa chốt: một validation 164 isolate (so được với lượt cũ) hay 5 fold theo nhóm (tách được sai khác < 0,04).
 - Kỳ vọng: bước 1 có thể gần G1 cũ, vì encoder đã dùng embedding family chung; điểm mới chủ yếu ở bước 2 và 3.
 

@@ -198,6 +198,7 @@ Hạn chế còn lại: bảng nối bỏ sót khoảng 11.000 lời gọi AMR k
    1. G1 đồ thị to (id node chung, gộp protein cùng family trong isolate) trên toàn bộ node làm mốc;
    2. cùng mô hình trên T1 (332 node chung), T2 (808), T3 (1.649; 1.309 node chỉ có ở < 10 isolate, nên có thể lọc ≥ 5 isolate train);
    3. sau đó mới cải tiến cơ chế cạnh (cạnh học được).
-   - Cạnh đề xuất: danh sách cạnh chung từ train, mỗi isolate chỉ bật cạnh hai gene thật sự kề nhau trong genome của nó (chờ chốt).
-   - Đối chứng: cạnh thật / xáo trộn / không cạnh ở mọi bước; random cùng kích thước tập từng isolate ở bước 2. Điều kiện kết luận: tập prior phải thắng random cùng kích thước.
+   - Đỉnh là family (đồ thị chung 16.107 đỉnh, 78.227 cạnh trên train; mỗi isolate dùng ~32%), bỏ family số 0 ("chưa gán"). Cạnh: tập cạnh chung từ train, mỗi isolate chỉ bật cạnh hai gene thật sự kề nhau trong genome của nó.
+   - Lọc node trên đồ thị to (tập đỉnh = hợp tập T của isolate train); lọc theo từng isolate là biến thể chạy sau trên tập T tốt nhất.
+   - Đối chứng: cạnh thật / xáo trộn / không cạnh ở mọi bước; tập family ngẫu nhiên cùng kích thước ở bước 2. Điều kiện kết luận: tập prior phải thắng tập ngẫu nhiên cùng kích thước.
    - Bỏ khỏi lưới: so với tập MI và tập locus của Idea 1d (chỉ ghi số cũ làm tham chiếu).
