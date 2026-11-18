@@ -1,0 +1,63 @@
+{
+  "configs": {
+    "meanmax_set": [
+      "meanmax",
+      "set_only",
+      "onehot"
+    ],
+    "attn_set": [
+      "attn",
+      "set_only",
+      "onehot"
+    ],
+    "attn_noedges": [
+      "attn",
+      "no_edges",
+      "onehot"
+    ],
+    "attn_shuffled": [
+      "attn",
+      "shuffled",
+      "onehot"
+    ],
+    "attn_real": [
+      "attn",
+      "real",
+      "onehot"
+    ],
+    "meanmax_real": [
+      "meanmax",
+      "real",
+      "onehot"
+    ],
+    "attn_real_group": [
+      "attn",
+      "real",
+      "group"
+    ],
+    "attn_real_mol": [
+      "attn",
+      "real",
+      "mol"
+    ]
+  },
+  "args": {
+    "inputs": "/media/data3/users/luongdth/KLEBSIELLA/mic_gnn/shared_encoder/exploratory_seed42",
+    "context": "mic_gnn/multidrug/ctx_r5_seed42",
+    "output": "mic_gnn/multidrug/runs/g1v2_all20_species_qc",
+    "device": "cuda:0",
+    "configs": "['meanmax_set', 'attn_set', 'attn_real_group']",
+    "seeds": "[42, 43, 44]",
+    "epochs": "120",
+    "patience": "20",
+    "batch_size": "16",
+    "width": "64",
+    "lr": "0.001"
+  },
+  "pairs": 25338,
+  "train_isolates": 1142,
+  "validation_isolates": 164,
+  "context_metadata_sha256": "01c467c6f2a62bc1d8c3c2f1ecebf77a1b6bc2001dac07944625e124b8760c35",
+  "split": "exploratory_species_qc_seed42 (Mash groups; near-duplicate safe)",
+  "test_evaluated": false
+}

@@ -1,0 +1,262 @@
+{
+  "drugs": [
+    "meropenem"
+  ],
+  "configs": {
+    "meanmax_set": [
+      "meanmax",
+      "set_only",
+      "onehot"
+    ],
+    "attn_set": [
+      "attn",
+      "set_only",
+      "onehot"
+    ],
+    "attn_noedges": [
+      "attn",
+      "no_edges",
+      "onehot"
+    ],
+    "attn_shuffled": [
+      "attn",
+      "shuffled",
+      "onehot"
+    ],
+    "attn_real": [
+      "attn",
+      "real",
+      "onehot"
+    ],
+    "meanmax_real": [
+      "meanmax",
+      "real",
+      "onehot"
+    ],
+    "attn_real_group": [
+      "attn",
+      "real",
+      "group"
+    ],
+    "attn_real_mol": [
+      "attn",
+      "real",
+      "mol"
+    ],
+    "gate1_noedges": [
+      "attn",
+      "no_edges",
+      "onehot"
+    ],
+    "gate2ir_noedges": [
+      "attn",
+      "no_edges",
+      "onehot"
+    ],
+    "gate1_shuffled": [
+      "attn",
+      "shuffled",
+      "onehot"
+    ],
+    "gate2ir_shuffled": [
+      "attn",
+      "shuffled",
+      "onehot"
+    ],
+    "gate1_real": [
+      "attn",
+      "real",
+      "onehot"
+    ],
+    "gate2ir_real": [
+      "attn",
+      "real",
+      "onehot"
+    ],
+    "attn_set_mol": [
+      "attn",
+      "set_only",
+      "mol"
+    ],
+    "attn_set_molid": [
+      "attn",
+      "set_only",
+      "molid"
+    ],
+    "mlgcn_class": [
+      "attn",
+      "set_only",
+      "molid"
+    ],
+    "mlgcn_shuffled": [
+      "attn",
+      "set_only",
+      "molid"
+    ],
+    "mlgcn_learned": [
+      "attn",
+      "set_only",
+      "molid"
+    ],
+    "v1_noedges": [
+      "meanmax",
+      "no_edges",
+      "onehot"
+    ],
+    "v1_shuffled": [
+      "meanmax",
+      "shuffled",
+      "onehot"
+    ],
+    "v1_real": [
+      "meanmax",
+      "real",
+      "onehot"
+    ],
+    "attn_set_pm": [
+      "attn",
+      "set_only",
+      "onehot"
+    ],
+    "gate2ir_noedges_pm": [
+      "attn",
+      "no_edges",
+      "onehot"
+    ],
+    "gate2ir_real_pm": [
+      "attn",
+      "real",
+      "onehot"
+    ],
+    "gate2ir_shuffled_pm": [
+      "attn",
+      "shuffled",
+      "onehot"
+    ],
+    "attn_set_molid_pm": [
+      "attn",
+      "set_only",
+      "molid"
+    ],
+    "mlgcn_class_pm": [
+      "attn",
+      "set_only",
+      "molid"
+    ],
+    "mlgcn_shuffled_pm": [
+      "attn",
+      "set_only",
+      "molid"
+    ]
+  },
+  "extra": {
+    "gate1_noedges": {
+      "fusion": "gated",
+      "ctx_layers": 1,
+      "ctx_alpha": 0.0
+    },
+    "gate2ir_noedges": {
+      "fusion": "gated",
+      "ctx_layers": 2,
+      "ctx_alpha": 0.2
+    },
+    "gate1_shuffled": {
+      "fusion": "gated",
+      "ctx_layers": 1,
+      "ctx_alpha": 0.0
+    },
+    "gate2ir_shuffled": {
+      "fusion": "gated",
+      "ctx_layers": 2,
+      "ctx_alpha": 0.2
+    },
+    "gate1_real": {
+      "fusion": "gated",
+      "ctx_layers": 1,
+      "ctx_alpha": 0.0
+    },
+    "gate2ir_real": {
+      "fusion": "gated",
+      "ctx_layers": 2,
+      "ctx_alpha": 0.2
+    },
+    "mlgcn_class": {
+      "drug_graph_spec": "class"
+    },
+    "mlgcn_shuffled": {
+      "drug_graph_spec": "class_shuffled"
+    },
+    "mlgcn_learned": {
+      "drug_graph_spec": "learned"
+    },
+    "v1_noedges": {
+      "fusion": "dual",
+      "ctx_layers": 2,
+      "ctx_alpha": 0.0
+    },
+    "v1_shuffled": {
+      "fusion": "dual",
+      "ctx_layers": 2,
+      "ctx_alpha": 0.0
+    },
+    "v1_real": {
+      "fusion": "dual",
+      "ctx_layers": 2,
+      "ctx_alpha": 0.0
+    },
+    "attn_set_pm": {
+      "point": true
+    },
+    "gate2ir_noedges_pm": {
+      "fusion": "gated",
+      "ctx_layers": 2,
+      "ctx_alpha": 0.2,
+      "point": true
+    },
+    "gate2ir_real_pm": {
+      "fusion": "gated",
+      "ctx_layers": 2,
+      "ctx_alpha": 0.2,
+      "point": true
+    },
+    "gate2ir_shuffled_pm": {
+      "fusion": "gated",
+      "ctx_layers": 2,
+      "ctx_alpha": 0.2,
+      "point": true
+    },
+    "attn_set_molid_pm": {
+      "point": true
+    },
+    "mlgcn_class_pm": {
+      "drug_graph_spec": "class",
+      "point": true
+    },
+    "mlgcn_shuffled_pm": {
+      "drug_graph_spec": "class_shuffled",
+      "point": true
+    }
+  },
+  "drug_graph_shuffle_seed": 0,
+  "args": {
+    "inputs": "/kaggle/input/datasets/lngngthhin/klebsiella-carbapenem-single/repo/mic_gnn/shared_encoder/exploratory_seed42",
+    "context": "/kaggle/input/datasets/lngngthhin/klebsiella-carbapenem-single/repo/mic_gnn/multidrug/ctx_r5_seed42",
+    "output": "/kaggle/working/carbapenem_single_species_qc/meropenem",
+    "device": "cuda:0",
+    "configs": "['gate2ir_real']",
+    "seeds": "[42]",
+    "drugs": "['meropenem']",
+    "epochs": "120",
+    "patience": "20",
+    "batch_size": "16",
+    "width": "64",
+    "lr": "0.001"
+  },
+  "pairs": 1301,
+  "train_isolates": 1137,
+  "validation_isolates": 164,
+  "context_metadata_sha256": "01c467c6f2a62bc1d8c3c2f1ecebf77a1b6bc2001dac07944625e124b8760c35",
+  "split": "exploratory_species_qc_seed42 (Mash groups; near-duplicate safe)",
+  "test_evaluated": false,
+  "point_mutation_features": null
+}

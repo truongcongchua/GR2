@@ -1,0 +1,89 @@
+{
+  "config": "attn_set",
+  "pooling": "attn",
+  "context": "set_only",
+  "drug_representation": "onehot",
+  "seed": 42,
+  "best_epoch": 7,
+  "epochs_run": 27,
+  "seconds": 340.77848343200003,
+  "parameters": 341972,
+  "metrics": {
+    "train": {
+      "macro_nll": 0.5885197520256042,
+      "macro_nll_excluding_mostly_censored": 0.5885197520256042,
+      "micro_nll": 0.5885197520256042,
+      "pairs": 1137,
+      "macro_exact_mae_log2": 3.6536529064178467,
+      "macro_exact_EA": 0.31972789764404297,
+      "drugs_in_exact_macro": 1,
+      "per_drug": {
+        "meropenem": {
+          "samples": 1137,
+          "nll": 0.5885197520256042,
+          "exact_samples": 147,
+          "exact_mae_log2": 3.6536529064178467,
+          "exact_rmse_log2": 5.294079780578613,
+          "exact_EA": 0.31972789764404297,
+          "censored_bound_agreement": 0.9626262784004211,
+          "censored_mean_bound_violation_log2": 0.23099133372306824,
+          "nll_by_kind": {
+            "0": 2.624631404876709,
+            "1": 0.13483461737632751,
+            "2": 0.6245077252388
+          }
+        }
+      }
+    },
+    "validation": {
+      "macro_nll": 0.41059085726737976,
+      "macro_nll_excluding_mostly_censored": 0.41059085726737976,
+      "micro_nll": 0.41059085726737976,
+      "pairs": 164,
+      "macro_exact_mae_log2": null,
+      "macro_exact_EA": null,
+      "drugs_in_exact_macro": 0,
+      "per_drug": {
+        "meropenem": {
+          "samples": 164,
+          "nll": 0.41059085726737976,
+          "exact_samples": 13,
+          "exact_mae_log2": 2.3902430534362793,
+          "exact_rmse_log2": 3.1697349548339844,
+          "exact_EA": 0.23076923191547394,
+          "censored_bound_agreement": 0.9668874144554138,
+          "censored_mean_bound_violation_log2": 0.4036862254142761,
+          "nll_by_kind": {
+            "0": 2.3640851974487305,
+            "1": 0.06832361966371536,
+            "2": 1.0793591737747192
+          }
+        }
+      }
+    }
+  },
+  "context_stats": {},
+  "attention": {
+    "meropenem": {
+      "attention_mass_on_context_nodes": 0.27627043945220775,
+      "context_node_fraction": 0.12036197237306978,
+      "attention_mass_on_amr_nodes": 0.21111171227295383,
+      "amr_node_fraction": 0.0020829812213977255,
+      "attention_mass_on_mge_nodes": 0.00854841845472681,
+      "top1_labels_in_context": [
+        [
+          "blaKPC-2",
+          35
+        ],
+        [
+          "pcoE",
+          3
+        ],
+        [
+          "traH",
+          1
+        ]
+      ]
+    }
+  }
+}

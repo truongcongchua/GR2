@@ -1,0 +1,80 @@
+{
+  "config": "gate2ir_real",
+  "pooling": "attn",
+  "context": "real",
+  "drug_representation": "onehot",
+  "seed": 42,
+  "best_epoch": 9,
+  "epochs_run": 29,
+  "seconds": 432.2613490580002,
+  "parameters": 354388,
+  "metrics": {
+    "train": {
+      "macro_nll": 0.645110547542572,
+      "macro_nll_excluding_mostly_censored": 0.645110547542572,
+      "micro_nll": 0.645110547542572,
+      "pairs": 1141,
+      "macro_exact_mae_log2": 2.7208354473114014,
+      "macro_exact_EA": 0.1036585345864296,
+      "drugs_in_exact_macro": 1,
+      "per_drug": {
+        "imipenem": {
+          "samples": 1141,
+          "nll": 0.645110547542572,
+          "exact_samples": 164,
+          "exact_mae_log2": 2.7208354473114014,
+          "exact_rmse_log2": 3.6344616413116455,
+          "exact_EA": 0.1036585345864296,
+          "censored_bound_agreement": 0.9181166887283325,
+          "censored_mean_bound_violation_log2": 0.4123286306858063,
+          "nll_by_kind": {
+            "0": 2.4706506729125977,
+            "1": 0.27396661043167114,
+            "2": 0.4989455044269562
+          }
+        }
+      }
+    },
+    "validation": {
+      "macro_nll": 0.5489322543144226,
+      "macro_nll_excluding_mostly_censored": 0.5489322543144226,
+      "micro_nll": 0.5489322543144226,
+      "pairs": 164,
+      "macro_exact_mae_log2": null,
+      "macro_exact_EA": null,
+      "drugs_in_exact_macro": 0,
+      "per_drug": {
+        "imipenem": {
+          "samples": 164,
+          "nll": 0.5489322543144226,
+          "exact_samples": 12,
+          "exact_mae_log2": 2.6160943508148193,
+          "exact_rmse_log2": 4.130114555358887,
+          "exact_EA": 0.5,
+          "censored_bound_agreement": 0.9342105388641357,
+          "censored_mean_bound_violation_log2": 0.4045681953430176,
+          "nll_by_kind": {
+            "0": 2.3309075832366943,
+            "1": 0.29446619749069214,
+            "2": 1.015096664428711
+          }
+        }
+      }
+    }
+  },
+  "context_stats": {
+    "adjacent_cosine_before": 0.43381550163030624,
+    "adjacent_cosine_after": 0.805332288146019,
+    "mean_gate": 0.33290334045886993
+  },
+  "attention": {
+    "imipenem": {
+      "attention_mass_on_context_nodes": 0.003268846490976923,
+      "context_node_fraction": 0.12036197237306978,
+      "attention_mass_on_amr_nodes": 6.36085909851628e-05,
+      "amr_node_fraction": 0.0020829812213977255,
+      "attention_mass_on_mge_nodes": 0.0007433421667040576,
+      "top1_labels_in_context": []
+    }
+  }
+}

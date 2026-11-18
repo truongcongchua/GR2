@@ -1,0 +1,89 @@
+{
+  "config": "attn_set",
+  "pooling": "attn",
+  "context": "set_only",
+  "drug_representation": "onehot",
+  "seed": 44,
+  "best_epoch": 57,
+  "epochs_run": 77,
+  "seconds": 1031.5537286529998,
+  "parameters": 341972,
+  "metrics": {
+    "train": {
+      "macro_nll": 0.5756328105926514,
+      "macro_nll_excluding_mostly_censored": 0.5756328105926514,
+      "micro_nll": 0.5756328105926514,
+      "pairs": 1137,
+      "macro_exact_mae_log2": 3.400564193725586,
+      "macro_exact_EA": 0.27210885286331177,
+      "drugs_in_exact_macro": 1,
+      "per_drug": {
+        "meropenem": {
+          "samples": 1137,
+          "nll": 0.5756328105926514,
+          "exact_samples": 147,
+          "exact_mae_log2": 3.400564193725586,
+          "exact_rmse_log2": 6.1195902824401855,
+          "exact_EA": 0.27210885286331177,
+          "censored_bound_agreement": 0.9343434572219849,
+          "censored_mean_bound_violation_log2": 0.31701037287712097,
+          "nll_by_kind": {
+            "0": 2.4746289253234863,
+            "1": 0.27969586849212646,
+            "2": 0.32487618923187256
+          }
+        }
+      }
+    },
+    "validation": {
+      "macro_nll": 0.5833578109741211,
+      "macro_nll_excluding_mostly_censored": 0.5833578109741211,
+      "micro_nll": 0.5833578109741211,
+      "pairs": 164,
+      "macro_exact_mae_log2": null,
+      "macro_exact_EA": null,
+      "drugs_in_exact_macro": 0,
+      "per_drug": {
+        "meropenem": {
+          "samples": 164,
+          "nll": 0.5833578109741211,
+          "exact_samples": 13,
+          "exact_mae_log2": 2.922633171081543,
+          "exact_rmse_log2": 4.18473482131958,
+          "exact_EA": 0.1538461595773697,
+          "censored_bound_agreement": 0.860927164554596,
+          "censored_mean_bound_violation_log2": 0.964390218257904,
+          "nll_by_kind": {
+            "0": 2.5449435710906982,
+            "1": 0.16461510956287384,
+            "2": 1.6157513856887817
+          }
+        }
+      }
+    }
+  },
+  "context_stats": {},
+  "attention": {
+    "meropenem": {
+      "attention_mass_on_context_nodes": 0.12082363528812803,
+      "context_node_fraction": 0.12036197237306978,
+      "attention_mass_on_amr_nodes": 0.002085024700713026,
+      "amr_node_fraction": 0.0020829812213977255,
+      "attention_mass_on_mge_nodes": 0.028090624956459535,
+      "top1_labels_in_context": [
+        [
+          "rAYT",
+          2
+        ],
+        [
+          "Tn3 family transposase",
+          1
+        ],
+        [
+          "tnpC",
+          1
+        ]
+      ]
+    }
+  }
+}
