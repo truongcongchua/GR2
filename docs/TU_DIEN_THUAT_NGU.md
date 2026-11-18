@@ -1,6 +1,6 @@
 # Từ điển thuật ngữ
 
-Cập nhật: **18/11/2026**. Giải thích các thuật ngữ dùng trong [báo cáo tuần](BAO_CAO_TUAN_2026-11-12_slides.md), [kế hoạch đồ án](KE_HOACH_DO_AN.md) và [Idea từ lĩnh vực khác](../Idea%20từ%20lĩnh%20vực%20khác.md). Mỗi mục gồm định nghĩa ngắn và, khi có, ví dụ trong đồ án. Số liệu lấy từ dữ liệu của đồ án.
+Cập nhật: **18/11/2026**. Giải thích các thuật ngữ dùng trong ba tài liệu luồng chính ([01](01_BAI_TOAN_DU_LIEU.md), [02](02_XU_LY_GENOME_DAC_TRUNG.md), [03](03_MO_HINH_KET_QUA.md)) và các file Idea. Mỗi mục gồm định nghĩa ngắn và, khi có, ví dụ trong đồ án. Số liệu lấy từ dữ liệu của đồ án.
 
 Mục lục:
 1. [Vi khuẩn, genome và gene](#1-vi-khuẩn-genome-và-gene)
@@ -323,7 +323,7 @@ Tính chất:
 
 ## 8. Kiến trúc và tên cấu hình trong đồ án
 
-Đánh số khối theo sơ đồ kiến trúc ở [slide 2](BAO_CAO_TUAN_2026-11-12_slides.md#slide-2-kiến-trúc-tổng-thể).
+Đánh số khối theo sơ đồ kiến trúc ở [tài liệu 03, mục 1](03_MO_HINH_KET_QUA.md#1-kiến-trúc-đa-thuốc-hiện-hành).
 
 **① Encoder protein.** Biến 5 loại thông tin của mỗi protein (biến thể, embedding chuỗi, 12 cờ chất lượng, family, allele) thành vector \(h_p\) 64 chiều. Dùng chung cho mọi protein.
 

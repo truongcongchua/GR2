@@ -1,33 +1,44 @@
-# Đồ án dự đoán MIC từ genome Klebsiella
+# Dự đoán MIC của 20 kháng sinh từ genome *Klebsiella pneumoniae*
 
-Bài toán: dự đoán MIC của **20 kháng sinh** cho *K. pneumoniae* từ genome; mỗi quan sát là một cặp isolate–kháng sinh. Bắt đầu với [kế hoạch đồ án](docs/KE_HOACH_DO_AN.md) và [đặc tả dữ liệu MIC](docs/DAC_TA_DU_DOAN_MIC.md). Các kết quả pilot chỉ dùng để phát triển; QC và split cuối vẫn chưa chốt.
+Với genome của một chủng *K. pneumoniae*, dự đoán MIC (log₂, kèm độ bất định) cho 20 kháng sinh, ưu tiên khả năng dự đoán trên **dòng vi khuẩn chưa gặp**. Dữ liệu: 1.630 genome sau QC, 31.598 cặp genome–thuốc (Nguyen và cộng sự 2018, BD-Phoenix). Mọi thí nghiệm chạy trên cả 20 thuốc.
 
-[Dữ liệu tiền xử lý có sẵn](docs/DU_LIEU_TIEN_XU_LY_CO_SAN.md) và [baseline dùng trực tiếp ma trận AMR/VF](baselines/README.md).
+## Đọc theo thứ tự
 
-Mô hình đa thuốc hiện hành (G1 v2, attention theo thuốc, biểu diễn thuốc bằng fingerprint) và kết quả validation: [mic_gnn/multidrug/](mic_gnn/multidrug/README.md). **Quy ước: mọi nghiên cứu chạy trên toàn bộ 20 kháng sinh.**
+1. [01. Bài toán, dữ liệu, nhãn MIC và cách chia tập](docs/01_BAI_TOAN_DU_LIEU.md): nguồn dữ liệu, nhãn bị cắt, QC genome, split, môi trường.
+2. [02. Xử lý genome, protein và đặc trưng](docs/02_XU_LY_GENOME_DAC_TRUNG.md): Bakta, AMRFinder, STRING, gene family, đặc trưng protein, đồ thị, đặc trưng thuốc.
+3. [03. Mô hình, đánh giá và kết quả](docs/03_MO_HINH_KET_QUA.md): kiến trúc đa thuốc, loss, chỉ số (macro NLL, VME/ME), dòng thời gian kết quả, việc tiếp theo, bản đồ code.
+4. [Từ điển thuật ngữ](docs/TU_DIEN_THUAT_NGU.md): tra khi gặp từ lạ.
 
-Baseline graph khởi đầu: [M6 với gate theo isolate, dùng dữ liệu kế thừa](baselines/M6.md). Inventory protein theo từng isolate, bao gồm protein chưa được đưa đi mapping: [hướng dẫn và giới hạn](mic_gnn/protein_inventory/README.md).
+Ý tưởng đang thử (mỗi file một hướng): [Idea từ lĩnh vực khác](Idea%20từ%20lĩnh%20vực%20khác.md), [1a](Idea%201a%20-%20Recommender%20isolate%20x%20thuoc.md), [1d](Idea%201d%20-%20Tuong%20tac%20dac%20trung%20tren%20tap%20locus.md), [8](Idea%208%20-%20Tong%20quat%20hoa%20sang%20dong%20chua%20gap.md), [9](Idea%209%20-%20Xep%20hang%20node%20theo%20MI.md), [độ đo xếp hạng node](Độ%20đo%20xếp%20hạng%20node%20protein.md). Đề xuất đề tài gốc (chỉ meropenem): [T2-v2](T2-v2.md).
 
-Phiên bản M6 dùng biến thể theo vị trí, cách train GPU và kết quả validation mới nhất: [đặc trưng biến thể v2](baselines/VARIANT_FEATURES.md).
-
-## Cấu trúc
+## Cấu trúc thư mục
 
 | Đường dẫn | Nội dung |
 |---|---|
-| `docs/` | Kế hoạch, đặc tả và ghi nhận dọn workspace |
-| `mic_gnn/data/` | Manifest genome, bảng MIC và bản sao dữ liệu đối chiếu |
-| `mic_gnn/scripts/` | Script tạo, kiểm tra MIC và xử lý genome; tiền tố `genome_` dành cho xử lý genome |
-| `mic_gnn/genome_processing/` | Kết quả QC, định loài, Mash, annotation, môi trường và cơ sở dữ liệu công cụ |
-| `mic_gnn/graph_model/` | Code graph, loss, mapping và kết quả baseline pilot |
-| `mic_gnn/protein_inventory/` | Inventory protein Bakta theo isolate, provenance, mapping hiện có và liên kết AMRFinder |
-| `mic_gnn/reports/` | Báo cáo và thống kê đã tạo |
-| `amr_experiments/` | Code và kết quả pilot so sánh đặc trưng AMR |
-| `huydd/`, `gnn_thamkhao.pdf`, `T2-v2.txt`, `baitoan.md` | Tài liệu tham khảo và tài liệu hiện có |
+| `docs/` | Ba tài liệu luồng chính, từ điển, sơ đồ (`diagrams/`), danh sách gói môi trường |
+| `mic_gnn/data/` | Manifest genome, nhãn MIC và S/I/R, ngưỡng CLSI, split |
+| `mic_gnn/scripts/` | Tạo nhãn, QC genome (`genome_*`), chia tập |
+| `mic_gnn/genome_processing/` | Kết quả QC, định loài, Mash, MLST; môi trường công cụ tin sinh |
+| `mic_gnn/protein_inventory/` | Inventory protein Bakta, nối AMRFinder |
+| `mic_gnn/gene_family/` | Gene family Panaroo (chỉ train) |
+| `mic_gnn/shared_encoder/` | Đặc trưng protein, CNN chuỗi, phép thử E1–E4 và hai nhánh A–D (meropenem) |
+| `mic_gnn/context_graph/` | Đồ thị bối cảnh gene G1 v1 (meropenem) |
+| `mic_gnn/graph_model/` | Loss có xét cận, mapping STRING và graph pilot |
+| `mic_gnn/multidrug/` | **Mô hình 20 thuốc hiện hành**, G1 v2, ML-GCN, Idea 1d, xếp hạng node, các lượt chạy (`runs/`) |
+| `baselines/` | Baseline M6 (STRING + gate) và presence |
+| `amr_experiments/` | Pilot so sánh đặc trưng AMR |
 
-Xem [hướng dẫn dữ liệu MIC](mic_gnn/README.md), [xử lý genome](mic_gnn/genome_processing/README.md), [graph và baseline](mic_gnn/graph_model/README.md), [thử nghiệm AMR](amr_experiments/README.md) để biết lệnh và giới hạn của từng phần.
+Mỗi thư mục code có README ngắn: làm gì, lệnh chạy, đầu ra. Dữ liệu genome, bảng trung gian lớn, checkpoint và log không nằm trong git (xem `.gitignore`).
 
-Các thư mục được truy cập trực tiếp bằng tên mới; đã bỏ các liên kết tên cũ. Môi trường Conda và các bảng đường dẫn đang dùng đã được chuyển sang cấu trúc mới. Log của các lần chạy trước vẫn giữ nguyên nội dung lịch sử. Thông tin đổi đường dẫn nằm trong [biên bản refactor](docs/REFACTOR_PATHS.json). Dữ liệu genome nguồn nằm ngoài workspace.
+## Bắt đầu nhanh
 
-Hướng dẫn chạy chia tập theo nhóm, gồm chế độ thử và chế độ sau QC: [HUONG_DAN_CHIA_DU_LIEU.md](docs/HUONG_DAN_CHIA_DU_LIEU.md). Có hai split thăm dò tách riêng trong `mic_gnn/data/splits/`: `exploratory_species_qc_seed42` (nhóm Mash, tránh mẫu gần trùng) và `exploratory_lineage_st_seed42` (giữ riêng dòng theo ST).
+```bash
+cd /media/data3/users/luongdth/KLEBSIELLA
+PY=/media/data3/users/luongdth/anaconda3/envs/gr2/bin/python
+$PY mic_gnn/multidrug/test_multidrug.py                       # kiểm thử mô hình đa thuốc
+$PY -u mic_gnn/multidrug/train.py --context mic_gnn/multidrug/ctx_r5_seed42 \
+    --output mic_gnn/multidrug/runs/<run_moi> --configs attn_set
+$PY mic_gnn/multidrug/report.py --run mic_gnn/multidrug/runs/<run_moi> --context mic_gnn/multidrug/ctx_r5_seed42
+```
 
-Môi trường Python của dự án: [hướng dẫn gr2](docs/MOI_TRUONG_GR2.md) và [cấu hình môi trường](environment.yml).
+Quy ước: thư mục output luôn mới (script không ghi đè); test chỉ đọc sau khi khóa thiết kế; mọi báo cáo kèm VME/ME.

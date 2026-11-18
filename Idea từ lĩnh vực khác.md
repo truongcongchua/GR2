@@ -1,6 +1,6 @@
 # Ý tưởng đồ thị từ các lĩnh vực khác
 
-Cập nhật: **12/11/2026**. Bổ sung cho [kế hoạch đồ án](docs/KE_HOACH_DO_AN.md), mục 3 (Bước 3).
+Cập nhật: **12/11/2026**. Bổ sung cho [tài liệu 03: mô hình và kết quả](docs/03_MO_HINH_KET_QUA.md).
 
 Theo gợi ý của thầy hướng dẫn: tìm ý tưởng ở các bài toán ngoài học sâu cho tin sinh học, như mạng xã hội, hệ gợi ý, quảng cáo, thị giác máy tính, NLP và phát hiện gian lận. Mỗi ý dưới đây nêu bài toán gốc, phần tương ứng trong đồ án, cách áp dụng và đối chứng cần có. Các ý được chọn theo bốn vấn đề đã đo được trong kế hoạch:
 
@@ -152,7 +152,7 @@ Label propagation hoặc giả định đồng tính (homophily) kiểu mạng x
 |---|---|---|---|---|
 | 1 | Sửa G1 theo H2GCN/JK (giữ vector gốc, tách kênh láng giềng, 1–2 lớp). **Đã chạy: sửa được thiệt hại nhưng cạnh thật vẫn không hơn không cạnh/xáo trộn** | P1 | Thấp | Bốn cấu hình G1 v2 |
 | 2 | Gate theo thuốc kiểu MMoE/PLE trên nhánh tập + nhánh đồ thị | P3 | Thấp | Ghép cố định, chỉ nhánh tập |
-| 3 | ML-GCN trên 20 thuốc (cạnh theo nhóm/cơ chế hoặc học được). **Đã chạy 12/11/2026: không thắng đối chứng hoán vị, xem [kế hoạch](docs/KE_HOACH_DO_AN.md)** | P3 | Thấp | Fingerprint không GCN |
+| 3 | ML-GCN trên 20 thuốc (cạnh theo nhóm/cơ chế hoặc học được). **Đã chạy 12/11/2026: không thắng đối chứng hoán vị, xem [tài liệu 03, mục 5.4](docs/03_MO_HINH_KET_QUA.md#54-ml-gcn-đồ-thị-giữa-20-thuốc-12112026)** | P3 | Thấp | Fingerprint không GCN |
 | 4 | Gated attention MIL / PMA k = 20 làm mốc pooling | P2 | Thấp | Attention hiện có |
 | 5 | Fi-GNN/Transformer trên tập locus nhỏ | P2, tương tác | Trung bình | M2 (XGBoost), FM |
 | 6 | V-REx/GroupDRO theo ST trên split giữ riêng dòng. **Đề xuất làm ngay sau 1d, bất kể kết quả 1d** (cùng DFR, cân bằng nhóm, chọn mô hình bỏ-một-dòng); xem [Idea 8](Idea%208%20-%20Tong%20quat%20hoa%20sang%20dong%20chua%20gap.md) | P4 | Thấp | ERM cùng split |
