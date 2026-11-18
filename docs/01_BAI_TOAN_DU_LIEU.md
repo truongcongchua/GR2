@@ -158,6 +158,7 @@ Thư mục output phải chưa tồn tại. Đầu ra: `genome_splits.tsv`, `gro
 - Split Mash chỉ chặn bản gần như giống hệt. Validation có **103/164 isolate ST258** và 119/164 isolate có ST đã gặp ở train ([Idea 8](../Idea%208%20-%20Tong%20quat%20hoa%20sang%20dong%20chua%20gap.md)). Mọi kết luận hiện tại chủ yếu đo khả năng dự đoán trên ST258 đã gặp.
 - Split ST: ST307 (575) và ST258 (401) nằm hết trong train (86% train), test chủ yếu dòng nhỏ; chưa kiểm tra phân bố carbapenemase giữa các tập. Chưa kết hợp ràng buộc Mash với ST.
 - Test của split Mash đã được xem ở lượt E1–E4 ([tài liệu 03, mục 5.1](03_MO_HINH_KET_QUA.md#51-giai-đoạn-chỉ-meropenem-lịch-sử-trước-11112026)), nên không còn độc lập cho cấu hình được chọn.
+- **Nhóm khổng lồ:** trong 1.306 isolate train + validation, nhóm Mash lớn nhất có 557 isolate (43%), nhóm ST lớn nhất ST307 551 và ST258 375. Muốn chia fold theo nhóm thì phải ghim các nhóm này ở train (chi tiết: [tài liệu 03, mục 8](03_MO_HINH_KET_QUA.md#8-việc-tiếp-theo-và-các-ý-tưởng)).
 - 2 isolate train không có trong `protein_graphs.pt`, nên mô hình dùng 22.177 thay vì 22.215 cặp train.
 
 ## 6. Môi trường

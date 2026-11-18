@@ -249,7 +249,13 @@ Assembly phân mảnh (trung vị 108 contig) nên gene plasmid hay nằm trên 
   | **Mốc VME tốt nhất: MLP trên gene AMR + đột biến điểm** | Idea 1d `mlp` | Mô hình nhỏ trên tập locus AMRFinder (mục 5.5) | VME 3,9%, ME 6,8% |
 
 - **Số lượt bước 1–2:** toàn bộ đỉnh × (thật, xáo trộn, không cạnh) = 9; T1/T2/T3 × (thật, không cạnh) = 18; ngẫu nhiên cùng số đỉnh × (thật, không cạnh) = 18; tổng 45 (đã gồm 3 seed).
-- **Đánh giá:** 20 thuốc, macro NLL, VME/ME, 3 seed. Chưa chốt: một validation 164 isolate (so được với lượt cũ) hay 5 fold theo nhóm (tách được sai khác < 0,04).
+- **Đánh giá (đã chốt 18/11/2026): 5 fold theo nhóm Mash** trên 1.306 isolate train + validation của split hiện tại; test 324 isolate không đụng. 20 thuốc, macro NLL, VME/ME, 3 seed mỗi fold. Fold theo dòng (ST) để làm sau, cho cấu hình chung kết.
+  - **Nhóm khổng lồ:** nhóm Mash lớn nhất có 557 isolate (43%), lớn gấp đôi một fold (~260), nên **ghim luôn ở train**; chỉ chia ~749 isolate còn lại (140 nhóm) thành 5 fold ~150 isolate, cân số isolate và số cặp, không tách nhóm, không dùng nhãn.
+  - **Tính lại trong từng fold:** tập cạnh chung, tập đỉnh (hợp tập T, lọc tần suất), tần suất chọn seed của prior, μ khởi tạo theo thuốc, chuẩn hóa. **Giữ cố định:** family Panaroo, reference, CNN (đắt, không dùng nhãn). Hạn chế: family dựng từ train gốc, có cả isolate nay nằm trong validation của fold; không rò nhãn nhưng có thể lạc quan nhẹ.
+  - Dừng sớm theo validation của fold; độ lệch này như nhau cho mọi cấu hình.
+  - **Quyết định:** paired bootstrap trong từng fold; chỉ tin cải thiện khi cùng dấu ở ≥ 4/5 fold. Số cũ trên validation 164 isolate chỉ còn để đối chiếu, không so trực tiếp; mốc "không đồ thị" và "G1 tắt cạnh" phải chạy lại trên cùng 5 fold.
+  - Chi phí: 15 cấu hình × 5 fold × 3 seed = 225 lượt huấn luyện cho bước 1–2 (chưa đo thời gian một lượt).
+  - **Giới hạn diễn giải:** fold theo Mash vẫn đo trên dòng đã gặp (ST258, ST307 có ở cả train và validation). Kết luận bước 1–2 không phải kết luận tổng quát hóa sang dòng mới. Fold theo ST (ghim ST307 + ST258 = 926 isolate vào train, chia ~380 isolate / 83 ST còn lại) để sau.
 - Kỳ vọng: bước 1 có thể gần G1 cũ, vì encoder đã dùng embedding family chung; điểm mới chủ yếu ở bước 2 và 3.
 
 Việc đang chờ khác: (1) thêm seed hoặc CV theo nhóm để tách sai khác nhỏ, nếu bước trên chọn một validation; (2) khóa split giữ riêng dòng (ST + Mash), dựng lại family/reference, đánh giá lại; (3) mô hình riêng từng thuốc và XGBoost M1/M2 đa thuốc làm đối chứng; (4) bootstrap theo nhóm/dòng.
