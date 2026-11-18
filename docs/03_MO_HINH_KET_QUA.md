@@ -231,12 +231,31 @@ Assembly phân mảnh (trung vị 108 contig) nên gene plasmid hay nằm trên 
      Cạnh trùng (nhiều cặp bản kề nhau) gộp thành một cạnh: khoảng cách nhỏ nhất, thêm số lần kề nhau. Hướng sau: nếu phân tích cho thấy số bản hoặc một bản cụ thể quan trọng với thuốc nào đó, thử attention trong family.
   2. **Cạnh lạ** (cặp kề nhau ở validation/test chưa từng gặp ở train; 1,0% cạnh validation): **giữ, xử lý như cạnh bình thường** ở bước 1–2. Lý do: G1 không học tham số riêng cho từng cạnh, cổng của cạnh tính từ vector hai đỉnh và đặc trưng cạnh, nên cạnh lạ vẫn tính được; cạnh lấy từ genome của chính isolate (dữ liệu đầu vào, không phải nhãn), nên không rò rỉ. Bỏ cạnh lạ sẽ mất thông tin thật của chủng mới, và mất nhiều hơn ở test nếu gặp dòng lạ. Nếu bước 3 học tham số riêng cho từng cạnh, gán cạnh lạ vào một loại "cạnh lạ" có embedding riêng. Báo tỷ lệ cạnh lạ trong mọi lượt.
   3. **Bỏ family số 0** (tên rỗng). Panaroo gom protein thành family; protein không gom được (protein validation/test không đạt ngưỡng BLAST với reference train, một ít protein train Panaroo không giữ) được gán số 0 làm chỗ giữ tạm "chưa biết family". Đây là một giỏ chứa nhiều protein không liên quan, không phải một gene. Nếu làm đỉnh, nó nối với 4.004 family (tin truyền qua nó là hỗn hợp vô nghĩa) và hành xử khác nhau giữa train (0,5% protein) và validation (3%). Bỏ nó mất khoảng 0,5% protein train, không mất gene nào có tên.
+- **Lọc tần suất: không lọc** (đã chốt 18/11/2026). Cơ chế đã cân nhắc: với mỗi đỉnh (family hoặc `pm:`), đếm số isolate train **mang** nó; đỉnh có ở dưới 5 isolate train bị bỏ khỏi tập đỉnh (chỉ dùng train, không dùng nhãn; với 5 fold thì đếm lại trong từng fold). Tác động trên 1.142 isolate train:
+
+  | Tập đỉnh | Trước lọc | Sau lọc ≥ 5 | Mất trung bình mỗi isolate |
+  |---|---:|---:|---:|
+  | Toàn bộ | 16.199 | 10.789 | 0,2% |
+  | T0 | 165 | 83 | 1,6% |
+  | T1 | 331 | 224 | 0,4% |
+  | T2 | 802 | 634 | 0,6% |
+  | T3 | 1.609 | 1.359 | 0,6% |
+
+  Đỉnh bị bỏ trong T0 là gene và đột biến kháng thuốc hiếm mà mạnh: blaFOX5, blaDHA1 (AmpC, kháng cephalosporin), blaOXA2, floR, ermB; đột biến làm hỏng porin ompK35 (carbapenem, cephalosporin); đột biến làm hỏng ramR (tăng bơm đẩy); mgrB, pmrB, crrB (colistin, không có trong 20 thuốc).
+
+  | | Không lọc (chọn) | Lọc ≥ 5 isolate | Gộp đỉnh hiếm vào nhóm |
+  |---|---|---|---|
+  | Cách làm | Giữ mọi đỉnh có ở ≥ 1 isolate train | Bỏ đỉnh có ở < 5 isolate train | Đỉnh hiếm không bỏ mà gộp: `pm:` theo gene (mọi `pm:ramR_*` thành "ramR hỏng"), gene AMR hiếm theo lớp AMRFinder |
+  | Ưu | Không mất thông tin; đơn giản; đỉnh hiếm vẫn có biểu diễn tốt vì vector đỉnh chủ yếu đến từ encoder dùng chung (trình tự, biến thể), chỉ embedding family học từ ít mẫu | Bớt tham số học từ quá ít mẫu, giảm nguy cơ học thuộc; đồ thị gọn hơn | Giữ tín hiệu cơ chế của đỉnh hiếm, mỗi nhóm đủ mẫu để học |
+  | Nhược | Embedding family của đỉnh hiếm học từ 1–4 isolate, dễ học thuộc; đồ thị toàn bộ lớn hơn | Mất gene và đột biến hiếm nhưng mạnh; ngưỡng 5 tùy ý; lợi ích nhỏ (mỗi isolate mất < 1%) | Phải đặt quy tắc gộp, thêm một bước thiết kế |
+
+  Ghi chú sửa sai: con số "1.309/1.649 đỉnh T3 chỉ có ở < 10 isolate" (Idea 9) là số isolate mà đỉnh **được chọn** (nằm gần gene kháng), không phải số isolate **mang** family; với đồ thị to, đỉnh bật khi isolate mang family, nên số cần xét là bảng trên. Hướng sau: gộp đỉnh hiếm vào nhóm nếu phân tích cho thấy chúng quan trọng.
 - **Đỉnh đột biến điểm `pm:`** (93 đỉnh, tài liệu 02 mục 6.3). **Quyết định bước 1–2: để cô lập, không có cạnh** (đã chốt 18/11/2026), vì đột biến nằm bên trong một gene chứ không phải một gene riêng trên contig, nên không có láng giềng theo vị trí; để cô lập cũng giữ so sánh cạnh thật / không cạnh sạch. Hướng sau (bước 3): nối mỗi đỉnh `pm:` với đỉnh family của gene chứa nó (ví dụ `pm:gyrA_S83I` – gyrA), để gene nhận được thông tin đột biến.
 - **Lọc node trên đồ thị to (cách chính):** tập đỉnh = hợp các tập T của mọi isolate train (T1: 332 family); mỗi isolate bật đỉnh nào nó có trong tập đó. Đối chứng ngẫu nhiên tương ứng: chọn ngẫu nhiên cùng số family làm tập đỉnh. **Biến thể để sau:** lọc theo từng isolate (mỗi isolate chỉ bật đỉnh mà T chọn cho chính nó); viết sẵn thành cờ trong code, chỉ chạy trên tập T tốt nhất sau bước 2.
 - **Ghép mặc định:** cổng `gate2ir` (giữ vector gốc), không dùng bản thay thế (làm mịn quá mức, mục 5.2).
 - **Ba bước:**
   1. G1 đồ thị to trên **toàn bộ node**: mốc mới.
-  2. Cùng mô hình trên tập node đã lọc **T1, T2, T3** (prior F, Idea 9), có thể thêm lọc node có mặt ở ≥ 5 isolate train.
+  2. Cùng mô hình trên tập node đã lọc **T1, T2, T3** (prior F, Idea 9).
   3. Trên tập node tốt nhất, mới cải tiến cơ chế cạnh (ví dụ cạnh học được kiểu AutoInt, với đối chứng attention đều).
 - **Chế độ cạnh (đã chốt 18/11/2026):** mọi lượt chạy **cạnh thật** và **không cạnh** (cùng nhánh đồ thị, cùng cờ đỉnh, cùng số tham số, chỉ tắt truyền tin). "Không cạnh" là đối chứng "không đồ thị" công bằng: so với mô hình không có nhánh đồ thị thì phần thắng có thể chỉ do cờ đỉnh hoặc thêm tham số (đã xảy ra: G1 tắt cạnh 0,639 tốt hơn mô hình không nhánh đồ thị 0,669). **Cạnh xáo trộn** (cùng hình dạng đồ thị, gene bị đổi chỗ) chỉ chạy ở bước 1 và cho cấu hình chung kết, để trả lời "cạnh phải nối đúng gene mới có ích không".
 - **Đối chứng lọc node:** ở bước 2, **tập family ngẫu nhiên cùng số đỉnh** với T1/T2/T3, chạy cạnh thật và không cạnh.
@@ -251,7 +270,7 @@ Assembly phân mảnh (trung vị 108 contig) nên gene plasmid hay nằm trên 
 - **Số lượt bước 1–2:** toàn bộ đỉnh × (thật, xáo trộn, không cạnh) = 9; T1/T2/T3 × (thật, không cạnh) = 18; ngẫu nhiên cùng số đỉnh × (thật, không cạnh) = 18; tổng 45 (đã gồm 3 seed).
 - **Đánh giá (đã chốt 18/11/2026): 5 fold theo nhóm Mash** trên 1.306 isolate train + validation của split hiện tại; test 324 isolate không đụng. 20 thuốc, macro NLL, VME/ME, 3 seed mỗi fold. Fold theo dòng (ST) để làm sau, cho cấu hình chung kết.
   - **Nhóm khổng lồ:** nhóm Mash lớn nhất có 557 isolate (43%), lớn gấp đôi một fold (~260), nên **ghim luôn ở train**; chỉ chia ~749 isolate còn lại (140 nhóm) thành 5 fold ~150 isolate, cân số isolate và số cặp, không tách nhóm, không dùng nhãn.
-  - **Tính lại trong từng fold:** tập cạnh chung, tập đỉnh (hợp tập T, lọc tần suất), tần suất chọn seed của prior, μ khởi tạo theo thuốc, chuẩn hóa. **Giữ cố định:** family Panaroo, reference, CNN (đắt, không dùng nhãn). Hạn chế: family dựng từ train gốc, có cả isolate nay nằm trong validation của fold; không rò nhãn nhưng có thể lạc quan nhẹ.
+  - **Tính lại trong từng fold:** tập cạnh chung, tập đỉnh (hợp tập T), tần suất chọn seed của prior, μ khởi tạo theo thuốc, chuẩn hóa. **Giữ cố định:** family Panaroo, reference, CNN (đắt, không dùng nhãn). Hạn chế: family dựng từ train gốc, có cả isolate nay nằm trong validation của fold; không rò nhãn nhưng có thể lạc quan nhẹ.
   - Dừng sớm theo validation của fold; độ lệch này như nhau cho mọi cấu hình.
   - **Quyết định:** paired bootstrap trong từng fold; chỉ tin cải thiện khi cùng dấu ở ≥ 4/5 fold. Số cũ trên validation 164 isolate chỉ còn để đối chiếu, không so trực tiếp; mốc "không đồ thị" và "G1 tắt cạnh" phải chạy lại trên cùng 5 fold.
   - Chi phí: 15 cấu hình × 5 fold × 3 seed = 225 lượt huấn luyện cho bước 1–2 (chưa đo thời gian một lượt).

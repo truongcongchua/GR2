@@ -196,7 +196,7 @@ Hạn chế còn lại: bảng nối bỏ sót khoảng 11.000 lời gọi AMR k
 1. ~~Quyết định cách xử lý 3.1 và thêm node đột biến điểm (3.3).~~ Đã làm ở mục 5; vấn đề dấu hiệu dòng (3.1, 5.3) chưa xử lý: cần phân tầng theo ST hoặc tính MI trong từng dòng.
 2. **Kế hoạch đã thống nhất hướng (18/11/2026, chưa chạy): G1 trên đồ thị to.** Chỉ dùng tập node của prior F. Chi tiết ở [tài liệu 03, mục 8](docs/03_MO_HINH_KET_QUA.md#8-việc-tiếp-theo-và-các-ý-tưởng):
    1. G1 đồ thị to (id node chung, gộp protein cùng family trong isolate) trên toàn bộ node làm mốc;
-   2. cùng mô hình trên T1 (332 node chung), T2 (808), T3 (1.649; 1.309 node chỉ có ở < 10 isolate, nên có thể lọc ≥ 5 isolate train);
+   2. cùng mô hình trên T1 (332 node chung), T2 (808), T3 (1.649); **không lọc tần suất** (chốt 18/11/2026; số "1.309 node chỉ có ở < 10 isolate" là số isolate node **được chọn**, không phải số isolate **mang** family; lọc ≥ 5 isolate mang chỉ bỏ < 1% đỉnh mỗi isolate nhưng mất gene/đột biến hiếm mà mạnh, xem tài liệu 03 mục 8);
    3. sau đó mới cải tiến cơ chế cạnh (cạnh học được).
    - Đỉnh là family (đồ thị chung 16.107 đỉnh, 78.227 cạnh trên train; mỗi isolate dùng ~32%), bỏ family số 0 ("chưa gán"). Cạnh: tập cạnh chung từ train, mỗi isolate chỉ bật cạnh hai gene thật sự kề nhau trong genome của nó.
    - Lọc node trên đồ thị to (tập đỉnh = hợp tập T của isolate train); lọc theo từng isolate là biến thể chạy sau trên tập T tốt nhất.
