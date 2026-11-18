@@ -445,6 +445,12 @@ Cạnh thật chỉ có ích khi tốt hơn **cả** xáo trộn **và** không 
 
 **Đồ thị to (đồ thị chung + masking).** Một đồ thị dùng cho mọi isolate: tập đỉnh và tập cạnh cố định, đánh số một lần; mỗi isolate bật một phần (masking). Đỉnh là family (không phải protein vật lý, vì protein chỉ thuộc một isolate), nên cùng một gene luôn có cùng chỉ số đỉnh ở mọi isolate; protein cùng family trong một isolate gộp thành một đỉnh. Tập cạnh = mọi cặp family từng kề nhau ở isolate train; mỗi isolate chỉ bật cạnh mà hai gene thật sự kề nhau trong genome của nó ("mặt nạ cạnh theo isolate"). Nếu bật theo có mặt hai đầu thì cạnh lại gần như hằng số. Trên train: 16.107 đỉnh, 78.227 cạnh, mỗi isolate dùng ~32% đỉnh.
 
+**Family số 0.** Chỗ giữ tạm cho protein chưa gán được family (không đạt ngưỡng BLAST hoặc Panaroo không giữ). Không phải một gene; bị loại khi dùng family làm đỉnh.
+
+**Cạnh lạ.** Cạnh của isolate validation/test mà hai family chưa từng kề nhau ở train. Ở G1 vẫn dùng bình thường, vì mô hình không học tham số riêng cho từng cạnh.
+
+**Đỉnh đột biến điểm (`pm:`).** Một đỉnh cho mỗi đột biến điểm cụ thể do AMRFinder gọi, ví dụ `pm:gyrA_S83I`. Cần vì gene như gyrA có ở mọi chủng: biết "có gyrA" không giúp gì, thông tin nằm ở chỗ gyrA có bị đột biến không.
+
 **Cạnh cũ (cạnh cố định).** Cạnh được quyết định trước khi học, từ nguồn ngoài hoặc quy tắc cố định: STRING (cơ sở dữ liệu tương tác protein), G1 (gene nằm cạnh nhau trên DNA), ML-GCN (đồ thị giữa 20 thuốc). Trong đồ án chúng gần như giống nhau ở mọi isolate, nên truyền tin qua chúng không giúp phân biệt mẫu.
 
 **Cạnh học được (tương tác học được).** Không vẽ dây trước; mô hình tự học cặp node nào cùng có mặt thì ảnh hưởng tới kháng thuốc (hướng Idea 1d). Cấu trúc tương tác chung cho mọi isolate, còn trạng thái node (có/không gene, đột biến) khác nhau theo isolate.

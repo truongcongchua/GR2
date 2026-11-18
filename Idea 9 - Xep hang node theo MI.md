@@ -200,5 +200,6 @@ Hạn chế còn lại: bảng nối bỏ sót khoảng 11.000 lời gọi AMR k
    3. sau đó mới cải tiến cơ chế cạnh (cạnh học được).
    - Đỉnh là family (đồ thị chung 16.107 đỉnh, 78.227 cạnh trên train; mỗi isolate dùng ~32%), bỏ family số 0 ("chưa gán"). Cạnh: tập cạnh chung từ train, mỗi isolate chỉ bật cạnh hai gene thật sự kề nhau trong genome của nó.
    - Lọc node trên đồ thị to (tập đỉnh = hợp tập T của isolate train); lọc theo từng isolate là biến thể chạy sau trên tập T tốt nhất.
-   - Đối chứng: cạnh thật / xáo trộn / không cạnh ở mọi bước; tập family ngẫu nhiên cùng kích thước ở bước 2. Điều kiện kết luận: tập prior phải thắng tập ngẫu nhiên cùng kích thước.
+   - Cạnh lạ (chỉ có ở validation/test, 1,0%): giữ như cạnh bình thường, vì G1 không học tham số riêng cho từng cạnh.
+   - Đối chứng: cạnh thật và không cạnh ở mọi lượt; cạnh xáo trộn ở bước 1 và chung kết; tập family ngẫu nhiên cùng kích thước ở bước 2. Điều kiện kết luận: tập prior phải thắng tập ngẫu nhiên cùng kích thước.
    - Bỏ khỏi lưới: so với tập MI và tập locus của Idea 1d (chỉ ghi số cũ làm tham chiếu).

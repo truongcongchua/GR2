@@ -220,15 +220,25 @@ Assembly phân mảnh (trung vị 108 contig) nên gene plasmid hay nằm trên 
 - **Cạnh:** tập cạnh chung = mọi cặp family từng nằm kề nhau (≤ 3 gene, cùng contig) ở isolate train. Quy tắc bật: mỗi isolate chỉ bật cạnh mà **hai gene thật sự kề nhau trong genome của nó**, đặc trưng cạnh lấy từ isolate đó. Không bật theo "có mặt cả hai đầu", vì khi đó hai gene phổ biến luôn được nối, cạnh gần như hằng số như STRING.
 - **Ba chi tiết khi chuyển từ protein sang family:**
   1. Nhiều bản cùng family trong một isolate gộp thành một đỉnh (trung bình vector, thêm đặc trưng số bản); cạnh trùng lấy khoảng cách nhỏ nhất, thêm số lần kề nhau.
-  2. Cạnh chỉ có ở validation (1,0%) bị bỏ, vì đồ thị chỉ dựng từ train; báo số cạnh bị bỏ.
-  3. **Bỏ family số 0** (tên rỗng): đây là nhóm "chưa gán được family" (0,5% protein train, 3% protein validation); nếu giữ, nó thành đỉnh trung tâm giả nối với 4.004 family.
+  2. **Cạnh lạ** (cặp kề nhau ở validation/test chưa từng gặp ở train; 1,0% cạnh validation): **giữ, xử lý như cạnh bình thường** ở bước 1–2. Lý do: G1 không học tham số riêng cho từng cạnh, cổng của cạnh tính từ vector hai đỉnh và đặc trưng cạnh, nên cạnh lạ vẫn tính được; cạnh lấy từ genome của chính isolate (dữ liệu đầu vào, không phải nhãn), nên không rò rỉ. Bỏ cạnh lạ sẽ mất thông tin thật của chủng mới, và mất nhiều hơn ở test nếu gặp dòng lạ. Nếu bước 3 học tham số riêng cho từng cạnh, gán cạnh lạ vào một loại "cạnh lạ" có embedding riêng. Báo tỷ lệ cạnh lạ trong mọi lượt.
+  3. **Bỏ family số 0** (tên rỗng). Panaroo gom protein thành family; protein không gom được (protein validation/test không đạt ngưỡng BLAST với reference train, một ít protein train Panaroo không giữ) được gán số 0 làm chỗ giữ tạm "chưa biết family". Đây là một giỏ chứa nhiều protein không liên quan, không phải một gene. Nếu làm đỉnh, nó nối với 4.004 family (tin truyền qua nó là hỗn hợp vô nghĩa) và hành xử khác nhau giữa train (0,5% protein) và validation (3%). Bỏ nó mất khoảng 0,5% protein train, không mất gene nào có tên.
 - **Lọc node trên đồ thị to (cách chính):** tập đỉnh = hợp các tập T của mọi isolate train (T1: 332 family); mỗi isolate bật đỉnh nào nó có trong tập đó. Đối chứng ngẫu nhiên tương ứng: chọn ngẫu nhiên cùng số family làm tập đỉnh. **Biến thể để sau:** lọc theo từng isolate (mỗi isolate chỉ bật đỉnh mà T chọn cho chính nó); viết sẵn thành cờ trong code, chỉ chạy trên tập T tốt nhất sau bước 2.
 - **Ghép mặc định:** cổng `gate2ir` (giữ vector gốc), không dùng bản thay thế (làm mịn quá mức, mục 5.2).
 - **Ba bước:**
   1. G1 đồ thị to trên **toàn bộ node**: mốc mới.
   2. Cùng mô hình trên tập node đã lọc **T1, T2, T3** (prior F, Idea 9), có thể thêm lọc node có mặt ở ≥ 5 isolate train.
   3. Trên tập node tốt nhất, mới cải tiến cơ chế cạnh (ví dụ cạnh học được kiểu AutoInt, với đối chứng attention đều).
-- **Đối chứng bắt buộc:** ở mọi bước, ba chế độ cạnh thật / xáo trộn / không cạnh; ở bước 2, thêm **tập family ngẫu nhiên cùng kích thước**. Số của `attn_set` (0,669) và Idea 1d (VME 3,9%) chỉ ghi làm tham chiếu, không chạy lại.
+- **Chế độ cạnh (đã chốt 18/11/2026):** mọi lượt chạy **cạnh thật** và **không cạnh** (cùng nhánh đồ thị, cùng cờ đỉnh, cùng số tham số, chỉ tắt truyền tin). "Không cạnh" là đối chứng "không đồ thị" công bằng: so với mô hình không có nhánh đồ thị thì phần thắng có thể chỉ do cờ đỉnh hoặc thêm tham số (đã xảy ra: G1 tắt cạnh 0,639 tốt hơn mô hình không nhánh đồ thị 0,669). **Cạnh xáo trộn** (cùng hình dạng đồ thị, gene bị đổi chỗ) chỉ chạy ở bước 1 và cho cấu hình chung kết, để trả lời "cạnh phải nối đúng gene mới có ích không".
+- **Đối chứng lọc node:** ở bước 2, **tập family ngẫu nhiên cùng số đỉnh** với T1/T2/T3, chạy cạnh thật và không cạnh.
+- **Mốc tham chiếu** (chỉ ghi số cũ, không chạy lại; so được vì cùng split, cùng validation, cùng cách tính):
+
+  | Tên gọi | Tên trong code | Là gì | Số |
+  |---|---|---|---|
+  | **Mốc không đồ thị** | `attn_set` | Encoder protein + attention theo thuốc, không có nhánh đồ thị (mục 5.2) | macro NLL 0,669 |
+  | **Mốc G1 tắt cạnh (macro NLL tốt nhất hiện có)** | `gate2ir_noedges` | G1 có cổng, tắt hết cạnh (mục 5.3) | macro NLL 0,639 |
+  | **Mốc VME tốt nhất: MLP trên gene AMR + đột biến điểm** | Idea 1d `mlp` | Mô hình nhỏ trên tập locus AMRFinder (mục 5.5) | VME 3,9%, ME 6,8% |
+
+- **Số lượt bước 1–2:** toàn bộ đỉnh × (thật, xáo trộn, không cạnh) = 9; T1/T2/T3 × (thật, không cạnh) = 18; ngẫu nhiên cùng số đỉnh × (thật, không cạnh) = 18; tổng 45 (đã gồm 3 seed).
 - **Đánh giá:** 20 thuốc, macro NLL, VME/ME, 3 seed. Chưa chốt: một validation 164 isolate (so được với lượt cũ) hay 5 fold theo nhóm (tách được sai khác < 0,04).
 - Kỳ vọng: bước 1 có thể gần G1 cũ, vì encoder đã dùng embedding family chung; điểm mới chủ yếu ở bước 2 và 3.
 
