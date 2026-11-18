@@ -1,34 +1,34 @@
-# Dữ liệu và bản nền MIC
+# mic_gnn: dữ liệu, xử lý genome và mô hình
 
-**Bắt đầu tại [kế hoạch toàn bộ đồ án](../docs/KE_HOACH_DO_AN.md).** Dùng toàn bộ dữ liệu đủ điều kiện sau kiểm tra chất lượng để xây dựng, huấn luyện và đánh giá mô hình MIC. Bộ 30 mẫu và các kết quả đã tính dùng cho kiểm tra kỹ thuật, không xác định phạm vi hoàn thành đồ án. Danh sách giữ/dọn ở [hướng dẫn dọn workspace](../docs/DON_DEP_THEO_KE_HOACH_MOI.md).
+Giải thích phương pháp: [01](../docs/01_BAI_TOAN_DU_LIEU.md), [02](../docs/02_XU_LY_GENOME_DAC_TRUNG.md), [03](../docs/03_MO_HINH_KET_QUA.md). README này chỉ ghi file và lệnh của `data/` và `scripts/`.
 
-Phần dưới mô tả manifest genome và đích `Actual MIC` được chuẩn bị ở giai đoạn 1. Các bảng này là đầu ra trước QC sinh học, chưa phải tập train đã chốt; mô hình pilot không thay đổi trạng thái eligibility của toàn bộ nguồn.
+## Dữ liệu (`data/`)
 
-- `data/manifests/sample_manifest.tsv`: một dòng/genome, đường dẫn, SHA-256, liên kết ID và trạng thái QC.
-- `data/targets/mic_targets.tsv`: một dòng/cặp genome–kháng sinh, MIC gốc, dấu, thành phần và cận log2; có ID và số dòng của nguồn.
-- `data/targets/antibiotic_catalog.tsv`: danh mục thuốc và quy tắc dùng thành phần đầu với thuốc phối hợp.
-- `data/targets/mic_target_rules.json`: phiên bản quy tắc, SHA-256 nguồn, đơn vị, cách parse và loss dự kiến.
-- `data/targets/mic_target_conflicts.tsv`: ghi mọi dòng của các cặp trùng khóa; hiện chỉ có header.
-- `data/sources/source_table_S3.xlsx`: bản sao bảng nguồn S3 dùng đối chiếu CSV; `previous_meropenem_I.tsv` lưu 115 ID của kết quả S/R cũ chỉ để kiểm tra không bỏ sót các mẫu đó.
-- `reports/bao_cao_giai_doan_1.md` và `reports/mic_distribution.tsv`: số lượng, lý do loại/cờ và phân bố chi tiết.
+| File | Nội dung |
+|---|---|
+| `manifests/sample_manifest.tsv` | Một dòng/genome: đường dẫn, SHA-256, `genome_eligible`, lý do loại |
+| `targets/mic_targets.tsv` | Một dòng/cặp genome–thuốc: MIC gốc, kiểu quan sát, cận log₂, `eligible_mic` |
+| `targets/antibiotic_catalog.tsv`, `mic_target_rules.json` | Danh mục 20 thuốc, quy tắc parse và thuốc phối hợp |
+| `targets/mic_preprocessing_rules.md` | Quy tắc tiền xử lý chi tiết |
+| `targets/sir_labels.tsv`, `sir_breakpoints.tsv` | Nhãn S/I/R có sẵn, ngưỡng CLSI 2017 (cho VME/ME) |
+| `targets/mic_target_conflicts.tsv` | Cặp trùng khóa (hiện chỉ có header) |
+| `sources/source_table_S3.xlsx`, `previous_meropenem_I.tsv` | Bảng S3 nguồn để đối chiếu; 115 ID meropenem I của hướng cũ |
+| `splits/<tên>/` | Các split (xem tài liệu 01, mục 5) |
 
-`pre_qc_target_eligible=true` chỉ nghĩa là bản ghi đã ghép genome, có nguồn và parse được. `eligible_mic=pending` nghĩa là chưa có kết luận train do QC/graph chưa hoàn thành; cặp của genome bị loại theo loài có `eligible_mic=false`. Không lọc MIC dựa trên S/I/R; không dùng `eligible_main_sr` của thư mục cũ. `log2_mic` chỉ có cho kết quả không mang dấu; với kết quả có dấu, dùng `log2_lower`, `log2_upper` cùng `observation_type` và cờ đóng/mở. `-inf` và `inf` là cận vô hạn, ô trống là không áp dụng.
+`pre_qc_target_eligible=true` chỉ nghĩa là đã ghép genome và parse được. `log2_mic` chỉ có ở exact; nhãn có dấu dùng `log2_lower`/`log2_upper` (`-inf`/`inf` là không giới hạn).
 
-Với Trimethoprim/Sulfamethoxazole, 211 dòng `<=0.5/9` có cờ vì nguồn còn ghi `<=0.5/9.5` ở các dòng khác. Thành phần thứ hai được giữ nguyên; đích thành phần đầu thực hiện theo bài nguồn. Cờ là thông tin cần xem xét, không tự sửa số và không loại cặp khỏi danh sách sơ bộ. Chưa có bằng chứng xác định nguyên nhân khác biệt.
-
-Tạo lại (cần Python và `openpyxl`; đọc khoảng 9 GB genome để tính lại SHA-256):
+## Lệnh
 
 ```bash
-python mic_gnn/scripts/build_mic_targets.py
+python mic_gnn/scripts/build_mic_targets.py       # tạo nhãn; cần openpyxl; đọc ~9 GB genome để tính hash
 python mic_gnn/scripts/validate_mic_targets.py
+python mic_gnn/scripts/build_sir_labels.py         # nhãn S/I/R từ /media/data/biodataset/KlebsiellaPneumoniae/Labels/
+python mic_gnn/scripts/make_lineage_st_groups.py   # bảng nhóm ST cho split giữ riêng dòng
+/media/data3/users/luongdth/anaconda3/envs/gr2/bin/python mic_gnn/scripts/split_grouped_mic.py \
+    --exploratory --device cuda:0 --seed 42 --candidates 100000 --batch-size 2048 \
+    --output mic_gnn/data/splits/<thu_muc_moi>   # thêm --groups <bảng nhóm> để chia theo ST
 ```
 
-Script yêu cầu `data_map.csv` và bảng S3 đúng hash đã xác minh và đối chiếu toàn bộ các dòng. Nếu đầu vào thay đổi, script dừng để điều tra thay vì tự coi nguồn mới tương đương. Các tùy chọn `--csv`, `--genome-dir`, `--s3` chỉ thay đường dẫn; nội dung CSV/S3 vẫn phải khớp hash đã chốt. Script ghi các tệp đầu ra cố định trong `mic_gnn/` và không chỉnh dữ liệu nguồn.
+`build_mic_targets.py` dừng nếu `data_map.csv`/S3 đổi hash và từ chối ghi đè manifest đã có quyết định QC. `split_grouped_mic.py` không ghi đè thư mục đã có; chế độ cuối cần `--groups <bảng đã chốt> --groups-finalized`.
 
-Nguồn S3 và danh sách đối chiếu đã nằm trong `mic_gnn/data/sources/`.
-
-Đặc tả chung tại [DAC_TA_DU_DOAN_MIC.md](../docs/DAC_TA_DU_DOAN_MIC.md); kế hoạch toàn bộ đồ án tại [KE_HOACH_DO_AN.md](../docs/KE_HOACH_DO_AN.md).
-
-Quyết định loại theo loài và cảnh báo assembly đang chờ xem: [species_assembly_review.tsv](genome_processing/species_assembly_review.tsv), [tóm tắt](genome_processing/species_qc_summary.json). Không xóa genome hoặc các cặp MIC đã loại. Script `build_mic_targets.py` từ chối ghi đè manifest sau khi có quyết định QC.
-
-Mô hình đa thuốc (20 kháng sinh), G1 v2 và biểu diễn thuốc: [multidrug/README.md](multidrug/README.md). Từ 11/11/2026 mọi huấn luyện và đánh giá dùng cả 20 kháng sinh; các thư mục `shared_encoder`, `context_graph` cũ chỉ còn là lịch sử meropenem.
+Script `genome_*` trong `scripts/` thuộc bước xử lý genome: xem [genome_processing](genome_processing/README.md).
