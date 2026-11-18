@@ -205,7 +205,20 @@ Assembly phân mảnh (trung vị 108 contig) nên gene plasmid hay nằm trên 
 | 8. Tổng quát hóa sang dòng chưa gặp | [Idea 8](../Idea%208%20-%20Tong%20quat%20hoa%20sang%20dong%20chua%20gap.md) | Kiểm tra xong; chọn mô hình và báo cáo theo dòng |
 | 9. Xếp hạng node, đồ thị to | [Idea 9](../Idea%209%20-%20Xep%20hang%20node%20theo%20MI.md), [Độ đo A–F](../Độ%20đo%20xếp%20hạng%20node%20protein.md) | Đã chọn node, chưa huấn luyện |
 
-Việc đang chờ: (1) huấn luyện `attn_set` trên tập node prior T1/T3 so với random-k cùng kích thước và toàn bộ node, 20 thuốc, VME/ME; (2) thêm seed hoặc CV theo nhóm để tách sai khác nhỏ; (3) khóa split giữ riêng dòng (ST + Mash), dựng lại family/reference, đánh giá lại; (4) mô hình riêng từng thuốc và XGBoost M1/M2 đa thuốc làm đối chứng; (5) bootstrap theo nhóm/dòng.
+**Kế hoạch thí nghiệm kế tiếp (đang thống nhất, 18/11/2026; chưa chạy): G1 trên "đồ thị to".**
+
+- **Đồ thị to:** node là từ vựng chung (family + đột biến điểm `pm:`), mỗi node một id cố định cho mọi isolate. Protein cùng family trong một isolate gộp thành một node (đề xuất: trung bình vector, thêm đặc trưng số bản). Mỗi isolate là một đồ thị con.
+- **Cạnh (đề xuất, chờ chốt):** danh sách cạnh chung lấy từ train (hai family nằm cạnh nhau, cách ≤ 3 gene, trên contig của isolate train); mỗi isolate chỉ **bật** cạnh mà hai gene thật sự kề nhau trong genome của nó, đặc trưng cạnh lấy từ isolate đó. Không dùng cách lấy hợp cạnh rồi bật theo có mặt hai đầu, vì cạnh sẽ gần như hằng số như STRING.
+- **Ghép mặc định:** cổng `gate2ir` (giữ vector gốc), không dùng bản thay thế (làm mịn quá mức, mục 5.2).
+- **Ba bước:**
+  1. G1 đồ thị to trên **toàn bộ node**: mốc mới.
+  2. Cùng mô hình trên tập node đã lọc **T1, T2, T3** (prior F, Idea 9), có thể thêm lọc node có mặt ở ≥ 5 isolate train.
+  3. Trên tập node tốt nhất, mới cải tiến cơ chế cạnh (ví dụ cạnh học được kiểu AutoInt, với đối chứng attention đều).
+- **Đối chứng bắt buộc:** ở mọi bước, ba chế độ cạnh thật / xáo trộn / không cạnh; ở bước 2, thêm **random cùng kích thước tập từng isolate**. Số của `attn_set` (0,669) và Idea 1d (VME 3,9%) chỉ ghi làm tham chiếu, không chạy lại.
+- **Đánh giá:** 20 thuốc, macro NLL, VME/ME, 3 seed. Chưa chốt: một validation 164 isolate (so được với lượt cũ) hay 5 fold theo nhóm (tách được sai khác < 0,04).
+- Kỳ vọng: bước 1 có thể gần G1 cũ, vì encoder đã dùng embedding family chung; điểm mới chủ yếu ở bước 2 và 3.
+
+Việc đang chờ khác: (1) thêm seed hoặc CV theo nhóm để tách sai khác nhỏ, nếu bước trên chọn một validation; (2) khóa split giữ riêng dòng (ST + Mash), dựng lại family/reference, đánh giá lại; (3) mô hình riêng từng thuốc và XGBoost M1/M2 đa thuốc làm đối chứng; (4) bootstrap theo nhóm/dòng.
 
 **Tiêu chí hoàn thành đồ án:** split theo dòng đã khóa; đầu vào có QC; đối chứng công bằng trên cùng bộ cặp nhãn 20 thuốc; kết quả test theo thuốc, macro và VME/ME; lệnh nhận genome mới và xuất bảng MIC 20 thuốc kèm σ; tài liệu chạy lại được. Không bắt buộc mô hình đồ thị phải thắng; kết luận phải khớp bằng chứng, kết quả âm vẫn báo đủ.
 

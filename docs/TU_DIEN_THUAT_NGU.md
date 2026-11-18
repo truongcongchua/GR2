@@ -443,7 +443,7 @@ Cạnh thật chỉ có ích khi tốt hơn **cả** xáo trộn **và** không 
 
 **Prior sinh học (độ đo F).** Chọn node bằng kiến thức đã biết, không dùng nhãn. Năm tập lồng nhau: T0 = gene AMRFinder gọi + đột biến điểm; T0c = T0 + danh sách curated (44 gene, do người viết soạn, là giả định); T1 = T0c + gene cùng operon; T2 = T1 + gene cách ≤ 5 kb; T3 = T1 + gene cách ≤ 15 kb (T3 chứa T2). Trung vị 15/66/71/78/83 node mỗi isolate. Mã: `mic_gnn/multidrug/rank_nodes_prior.py`; kết quả ở mục 6 của [Idea 9](../Idea%209%20-%20Xep%20hang%20node%20theo%20MI.md).
 
-**Đồ thị to (từ vựng node chung).** Tập mọi node được chọn ở bất kỳ isolate train nào, mỗi node có một id cố định. Mỗi isolate chỉ là một tập con của đồ thị to, nên cùng một protein luôn có cùng id ở mọi isolate.
+**Đồ thị to (từ vựng node chung).** Tập mọi node được chọn ở bất kỳ isolate train nào, mỗi node có một id cố định. Mỗi isolate chỉ là một tập con của đồ thị to, nên cùng một protein luôn có cùng id ở mọi isolate. Protein cùng family trong một isolate gộp thành một node. Cạnh đề xuất: danh sách cạnh chung lấy từ train, mỗi isolate chỉ bật cạnh mà hai gene thật sự nằm kề nhau trong genome của nó ("mặt nạ cạnh theo isolate"); nếu chỉ lấy hợp cạnh rồi bật theo có mặt hai đầu thì cạnh lại gần như hằng số.
 
 **Cạnh cũ (cạnh cố định).** Cạnh được quyết định trước khi học, từ nguồn ngoài hoặc quy tắc cố định: STRING (cơ sở dữ liệu tương tác protein), G1 (gene nằm cạnh nhau trên DNA), ML-GCN (đồ thị giữa 20 thuốc). Trong đồ án chúng gần như giống nhau ở mọi isolate, nên truyền tin qua chúng không giúp phân biệt mẫu.
 

@@ -194,6 +194,10 @@ Hạn chế còn lại: bảng nối bỏ sót khoảng 11.000 lời gọi AMR k
 ## 4. Bước tiếp theo
 
 1. ~~Quyết định cách xử lý 3.1 và thêm node đột biến điểm (3.3).~~ Đã làm ở mục 5; vấn đề dấu hiệu dòng (3.1, 5.3) chưa xử lý: cần phân tầng theo ST hoặc tính MI trong từng dòng.
-2. Chạy `attn_set` với: toàn bộ node (mốc), random-k, MI top-k, prior T1/T3; cùng kích thước tập của từng isolate cho random-k; cả 20 thuốc; cùng seed; báo VME/ME. Điều kiện kết luận: tập chọn phải thắng random-k, nếu không thì ranking không có giá trị dù danh sách nhìn hợp lý.
-3. **Dựng đồ thị to:** từ vựng node chung = hợp các tập đã chọn trên isolate train (prior T1: 332 node; T3: 1.649 node), id node cố định cho mọi isolate. Mỗi isolate là một tập con của đồ thị to. Người hướng dẫn muốn chỉ dùng prior F (18/11/2026).
-4. Chỉ sau đó mới dựng cạnh mới; nghiêng về cạnh học được như 1d, vì cạnh cũ (STRING, G1, ML-GCN) giữa các node giữ lại vẫn gần như hằng số.
+2. **Kế hoạch đã thống nhất hướng (18/11/2026, chưa chạy): G1 trên đồ thị to.** Chỉ dùng tập node của prior F. Chi tiết ở [tài liệu 03, mục 8](docs/03_MO_HINH_KET_QUA.md#8-việc-tiếp-theo-và-các-ý-tưởng):
+   1. G1 đồ thị to (id node chung, gộp protein cùng family trong isolate) trên toàn bộ node làm mốc;
+   2. cùng mô hình trên T1 (332 node chung), T2 (808), T3 (1.649; 1.309 node chỉ có ở < 10 isolate, nên có thể lọc ≥ 5 isolate train);
+   3. sau đó mới cải tiến cơ chế cạnh (cạnh học được).
+   - Cạnh đề xuất: danh sách cạnh chung từ train, mỗi isolate chỉ bật cạnh hai gene thật sự kề nhau trong genome của nó (chờ chốt).
+   - Đối chứng: cạnh thật / xáo trộn / không cạnh ở mọi bước; random cùng kích thước tập từng isolate ở bước 2. Điều kiện kết luận: tập prior phải thắng random cùng kích thước.
+   - Bỏ khỏi lưới: so với tập MI và tập locus của Idea 1d (chỉ ghi số cũ làm tham chiếu).
