@@ -58,7 +58,7 @@ Tính bằng log-CDF ổn định số. Cặp thiếu nhãn bị mask. Loss tổ
 Tham chiếu: XGBoost của Ryu và cộng sự (Sci Rep 2024, Table 2) VME 3,1%, ME 3,7%, nhưng dùng CLSI 2023 trên toàn bộ dữ liệu, nên chỉ để đối chiếu (`multidrug/paper_table2_reference.tsv`).
 
 **Quy tắc kết luận:**
-- Độ lệch chuẩn giữa seed 0,03–0,07; sai khác dưới ~0,04 coi như chưa phân biệt được. Chỉ tin cải thiện khi **cả 3 seed cùng dấu**.
+- Độ lệch chuẩn giữa seed 0,03–0,07; sai khác dưới ~0,04 coi như chưa phân biệt được. Chỉ tin cải thiện khi **cả 3 seed cùng dấu**: với mỗi seed tính hiệu macro NLL (cấu hình mới − cấu hình đối chứng); âm là cấu hình mới tốt hơn (NLL thấp hơn), dương là tệ hơn. "Cùng dấu" nghĩa là cả 3 hiệu đều âm (hoặc đều dương); áp dụng tương tự cho các fold.
 - Với mỗi đồ thị, chạy 4 cấu hình cùng kiến trúc và ngân sách: chỉ nhánh tập, không cạnh, cạnh xáo trộn, cạnh thật. **Cạnh thật chỉ có ích khi tốt hơn cả xáo trộn và không cạnh**; tốt hơn mỗi nhánh tập có thể chỉ do cờ node hoặc thêm tham số.
 - Chọn node, chọn đặc trưng: phải thắng **random-k cùng kích thước tập của từng isolate**.
 - Báo theo thuốc, nhóm thuốc và có/không gene cơ chế chính của nhóm (không chỉ carbapenemase).

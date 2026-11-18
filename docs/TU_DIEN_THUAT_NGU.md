@@ -281,7 +281,7 @@ Tính chất:
 
 **Dừng sớm (early stopping).** Dừng huấn luyện khi chỉ số validation không cải thiện sau một số epoch (20). Checkpoint tốt nhất trên validation được giữ lại.
 
-**Seed.** Số khởi tạo cho phần ngẫu nhiên (trọng số ban đầu, thứ tự dữ liệu trong batch, dropout, phép xáo trộn cạnh). Cùng seed, cùng dữ liệu, cùng code thì chạy lại ra cùng kết quả; đổi seed thì kết quả dao động. Trong đồ án, đổi seed làm macro NLL lệch 0,03–0,07, lớn hơn nhiều sai khác giữa các cấu hình, nên mỗi cấu hình chạy 3 seed (42, 43, 44), báo trung bình ± độ lệch chuẩn, và chỉ tin một cải thiện khi cả 3 seed cùng dấu. Seed không thay cho dữ liệu độc lập: nó đo nhiễu do huấn luyện, không đo nhiễu do chọn isolate (phần đó do fold và bootstrap đo).
+**Seed.** Số khởi tạo cho phần ngẫu nhiên (trọng số ban đầu, thứ tự dữ liệu trong batch, dropout, phép xáo trộn cạnh). Cùng seed, cùng dữ liệu, cùng code thì chạy lại ra cùng kết quả; đổi seed thì kết quả dao động. Trong đồ án, đổi seed làm macro NLL lệch 0,03–0,07, lớn hơn nhiều sai khác giữa các cấu hình, nên mỗi cấu hình chạy 3 seed (42, 43, 44), báo trung bình ± độ lệch chuẩn, và chỉ tin một cải thiện khi cả 3 seed cùng dấu (hiệu macro NLL "mới − đối chứng" của từng seed đều âm, tức cấu hình mới tốt hơn ở cả 3 seed). Seed không thay cho dữ liệu độc lập: nó đo nhiễu do huấn luyện, không đo nhiễu do chọn isolate (phần đó do fold và bootstrap đo).
 
 **Học thuộc (overfitting).** Mô hình nhớ train nhưng kém trên dữ liệu mới.
 
