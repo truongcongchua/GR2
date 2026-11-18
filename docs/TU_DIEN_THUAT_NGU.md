@@ -449,7 +449,7 @@ Cạnh thật chỉ có ích khi tốt hơn **cả** xáo trộn **và** không 
 
 **Cạnh lạ.** Cạnh của isolate validation/test mà hai family chưa từng kề nhau ở train. Ở G1 vẫn dùng bình thường, vì mô hình không học tham số riêng cho từng cạnh.
 
-**Đỉnh đột biến điểm (`pm:`).** Một đỉnh cho mỗi đột biến điểm cụ thể do AMRFinder gọi, ví dụ `pm:gyrA_S83I`. Cần vì gene như gyrA có ở mọi chủng: biết "có gyrA" không giúp gì, thông tin nằm ở chỗ gyrA có bị đột biến không.
+**Đỉnh đột biến điểm (`pm:`).** Một đỉnh cho mỗi đột biến điểm cụ thể do AMRFinder gọi, ví dụ `pm:gyrA_S83I`. Cần vì gene như gyrA có ở mọi chủng: biết "có gyrA" không giúp gì, thông tin nằm ở chỗ gyrA có bị đột biến không. Hình dung gyrA là ổ khóa mà thuốc (chìa) tra vào: chủng nào cũng có ổ khóa, nhưng nếu một mảnh ở vị trí 83 bị thay thì chìa không vừa nữa; đỉnh `pm:gyrA_S83I` là bóng đèn sáng khi có đúng kiểu thay đó. Trên G1 hiện để cô lập (không cạnh), vì đột biến là "lỗi chính tả" bên trong một gene chứ không phải gene nằm cạnh gene khác.
 
 **Cạnh cũ (cạnh cố định).** Cạnh được quyết định trước khi học, từ nguồn ngoài hoặc quy tắc cố định: STRING (cơ sở dữ liệu tương tác protein), G1 (gene nằm cạnh nhau trên DNA), ML-GCN (đồ thị giữa 20 thuốc). Trong đồ án chúng gần như giống nhau ở mọi isolate, nên truyền tin qua chúng không giúp phân biệt mẫu.
 

@@ -84,6 +84,8 @@ Cờ CARBAPENEM của AMRFinder gồm cả enzyme lẫn porin: train có 428 pro
 
 Giảm ~5.000 protein mỗi isolate xuống một tập nhỏ trong **không gian id node chung** (16.107 family, rồi 93 node đột biến điểm `pm:`; `multidrug/runs/rank_mi/node_names.json`). Cùng một gene luôn có cùng id ở mọi isolate; "đồ thị to" là hợp các tập đã chọn trên train.
 
+**Đỉnh đột biến điểm `pm:`.** Một đỉnh cho mỗi đột biến điểm AMRFinder gọi (cột `Subtype` bắt đầu bằng `POINT` trong file thô `*_amr.txt`; từ vựng 93 đột biến lấy trên train), ví dụ `pm:gyrA_S83I` (amino acid 83 của gyrA đổi S → I, gây kháng quinolone). Cần xét vì gyrA, parC, ompK35/36 có ở gần 100% isolate: đỉnh family của chúng luôn bật nên không phân biệt được chủng; thông tin nằm ở đột biến. Đỉnh `pm:` bật khi isolate mang đột biến đó. Trên đồ thị G1, đỉnh `pm:` không có cạnh theo vị trí (đột biến nằm trong gene, không phải gene riêng trên contig); quyết định hiện tại và hướng cải tiến ở [tài liệu 03, mục 8](03_MO_HINH_KET_QUA.md#8-việc-tiếp-theo-và-các-ý-tưởng).
+
 | Độ đo | Script | Ý tưởng | Kích thước mỗi isolate |
 |---|---|---|---|
 | B: mutual information | `rank_nodes_mi.py` | NMI giữa có/không node và R/S, chỉ trên train; chọn top-kd mỗi thuốc rồi hợp | union kd = 25: trung vị 173 |
