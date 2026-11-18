@@ -1,0 +1,47 @@
+{
+  "status": "exploratory_not_final",
+  "groups_finalized_asserted": false,
+  "seed": 42,
+  "device": "cuda:0",
+  "torch_version": "2.5.1+cu121",
+  "python_version": "3.12.16",
+  "candidates": 100000,
+  "batch_size": 2048,
+  "valid_candidates": 100000,
+  "selected_candidate_index_zero_based": 84327,
+  "score": 1.224957712329328e-06,
+  "score_definition": "sum over splits of ((genome fraction - target)^2 + (pair fraction - target)^2); lower is better",
+  "sampling": {
+    "free_group_probabilities": {
+      "train": 0.383919382504288,
+      "validation": 0.05484562607204122,
+      "test": 0.5612349914236708
+    },
+    "pilot_group_probabilities": {
+      "train": 0.875,
+      "validation": 0.125,
+      "test": 0.0
+    },
+    "basis": "genome counts, adjusted for pilot groups; each probability has a floor before normalization"
+  },
+  "ratios": {
+    "train": 0.7,
+    "validation": 0.1,
+    "test": 0.2
+  },
+  "pilot_groups_included": 26,
+  "genomes_without_eligible_pairs": [],
+  "input_sha256": {
+    "/media/data3/users/luongdth/KLEBSIELLA/mic_gnn/data/manifests/sample_manifest.tsv": "b5954c82e4a75a7afc98a947cb9cfd950de452318d628f83391c2970bad9b9d6",
+    "/media/data3/users/luongdth/KLEBSIELLA/mic_gnn/data/targets/mic_targets.tsv": "034c02822b2c9f3c86a98c9dc8a152eb2561abb317a076ad2d07e0f370f46551",
+    "/media/data3/users/luongdth/KLEBSIELLA/mic_gnn/genome_processing/mash_provisional_groups.tsv": "42951ecc69ff1e859e11865710d24e1cb35e5063c04295e6f45d618e6395cac5",
+    "/media/data3/users/luongdth/KLEBSIELLA/mic_gnn/genome_processing/pilot_selection.tsv": "8c9e711c90b830dbb146058d448c16dc49413472c303bc952335dcf857539fb1"
+  },
+  "notes": [
+    "A random search is not guaranteed globally optimal.",
+    "Group quality and QC depend on supplied inputs.",
+    "Fractions use genomes with at least one eligible pair.",
+    "No MIC values or model results are used for candidate selection.",
+    "CPU and GPU or different batch sizes may produce different random candidates."
+  ]
+}

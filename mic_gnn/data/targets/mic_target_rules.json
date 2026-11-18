@@ -1,0 +1,66 @@
+{
+  "rule_id": "mic_observed_censoring_v1",
+  "schema_version": "1.0",
+  "source_csv": "/media/data/biodataset/KlebsiellaPneumoniae/data_map.csv",
+  "source_csv_sha256": "3c08ea764764db16e0a69e80d6013b196133b22d0ad70bbcba9b35e0cf0a1876",
+  "source_s3": "/media/data3/users/luongdth/KLEBSIELLA/mic_gnn/data/sources/source_table_S3.xlsx",
+  "source_s3_sha256": "888eec311d771cf753f60bc965d9dda0e6f5f6be3a36d2e705ac8f11c0316f94",
+  "source_s3_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41598-017-18972-w/MediaObjects/41598_2017_18972_MOESM2_ESM.xlsx",
+  "source_publication": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5765115/",
+  "source_comparison": "all six columns, all records and order",
+  "measurement_method": "BD-Phoenix, as described at study level; individual test QC not verified",
+  "source_unit": "ug/mL",
+  "normalized_unit": "mg/L",
+  "unit_conversion": "1 ug/mL = 1 mg/L",
+  "raw_mic_policy": "Retain source string and comparison; do not use Predicted MIC as target or feature.",
+  "comparison": {
+    "no_sign": "=",
+    "=": "exact",
+    "<": "left_censored_open",
+    "<=": "left_censored_closed",
+    ">": "right_censored_open",
+    ">=": "right_censored_closed"
+  },
+  "domain": "positive concentration; TSV log2 bounds use -inf and inf; blank inclusivity on infinite bounds",
+  "log2_policy": "log2 of primary component after normalization; exact only populates log2_mic",
+  "combinations": {
+    "Ampicillin/Sulbactam": {
+      "primary": "Ampicillin",
+      "secondary": "Sulbactam",
+      "target": "first component; preserve second as reported"
+    },
+    "Piperacillin/Tazobactam": {
+      "primary": "Piperacillin",
+      "secondary": "Tazobactam",
+      "target": "first component; preserve second as reported"
+    },
+    "Trimethoprim/Sulfamethoxazole": {
+      "primary": "Trimethoprim",
+      "secondary": "Sulfamethoxazole",
+      "target": "first component; preserve second as reported"
+    }
+  },
+  "review_flag_policy": {
+    "secondary_0.5_9_differs_from_0.5_9.5_source_records": "flag source discrepancy for review, preserve both; first component rule is from publication; no correction inferred"
+  },
+  "review_flag_effect": "informational; not an exclusion from preliminary primary-component targets; pending genome QC remains",
+  "duplicates": "exclude pair and store all source records in mic_target_conflicts.tsv; never select one as target",
+  "missing_mic": "absent pairs not fabricated; malformed or missing MIC excluded per pair",
+  "eligibility": {
+    "pre_qc_target_eligible": "one source row, parseable source MIC, unique genome and consistent ID mapping",
+    "eligible_mic": "pending for pre-QC eligible pairs; false if known excluded; final eligibility requires future genome QC and graph checks",
+    "qc_status": "pending; no assembly quality or species validation in this phase"
+  },
+  "breakpoint_policy": "No S/I/R filtering for MIC target; I included.",
+  "loss_plan": {
+    "status": "proposed_not_implemented",
+    "name": "Gaussian log2 MIC censored negative log likelihood",
+    "exact": "normal density",
+    "left": "normal CDF at upper bound",
+    "right": "normal survival at lower bound",
+    "interval": "CDF difference",
+    "training_aggregation": "mean per antibiotic then macro mean; configure sampling consistently"
+  },
+  "source_file_integrity": "exact SHA256 validated against prior S3 verification; genome SHA256 newly computed from bytes",
+  "output_order": "sample_id lexicographic, antibiotic source name lexicographic"
+}
