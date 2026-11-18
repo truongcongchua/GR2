@@ -1,0 +1,80 @@
+{
+  "status": "exploratory pilot, not final eligibility or research result",
+  "seed": 42,
+  "epochs": 80,
+  "best_epoch": 80,
+  "best_validation_macro_nll": 1.6138811111450195,
+  "split_counts": {
+    "train": 21,
+    "test": 6,
+    "validation": 3
+  },
+  "empty_graph_samples": [],
+  "graph": "AMRFinder AMR or virulence unique-top mapping, STRING functional links, undirected, unweighted GCN with self loops; degree and average score before loops",
+  "scale": "node features standardized using training graphs only",
+  "loss": "normal censored macro by drug, full-batch, sigma_floor=0.1",
+  "drugs_train": [
+    "amikacin",
+    "ampicillin",
+    "ampicillin_sulbactam",
+    "aztreonam",
+    "cefazolin",
+    "cefepime",
+    "cefoxitin",
+    "ceftazidime",
+    "ceftriaxone",
+    "cefuroxime_sodium",
+    "ciprofloxacin",
+    "gentamicin",
+    "imipenem",
+    "levofloxacin",
+    "meropenem",
+    "nitrofurantoin",
+    "piperacillin_tazobactam",
+    "tetracycline",
+    "tobramycin",
+    "trimethoprim_sulfamethoxazole"
+  ],
+  "hashes": {
+    "/media/data3/biodataset/Kp_MCG78578/AccessoryData/272620.protein.info.v12.0.txt": "d3b810dcff44650743bccf398a541f222850a240969f93df78d1dc123d7d2d13",
+    "/media/data3/biodataset/Kp_MCG78578/InteractionData/272620.protein.links.v12.0.txt": "498a4108707c48b4ba1026e5fa66104b9cc47e22862fd1502adb8f56003642ab",
+    "/media/data3/users/luongdth/KLEBSIELLA/mic_gnn/graph_model/pilot_mapping_checked_90_80/mapping.tsv": "db6e9fb361c9e05ebfe7d50437011484ee3d12e14d3d4af6a5f296a5cf8f9339",
+    "/media/data3/users/luongdth/KLEBSIELLA/mic_gnn/data/targets/mic_targets.tsv": "a1343196be41096c21f51d9a9c3546e47df3a5af7e2b98b7dd13b0afba0060d5",
+    "/media/data3/users/luongdth/KLEBSIELLA/mic_gnn/genome_processing/mash_provisional_groups.tsv": "42951ecc69ff1e859e11865710d24e1cb35e5063c04295e6f45d618e6395cac5",
+    "/media/data3/users/luongdth/KLEBSIELLA/mic_gnn/graph_model/pilot_baseline_seed42/nodes.tsv": "fb80e891ad1800a1ca934a83576e4c6451025dadef6423a649062499d9c0d2d1",
+    "/media/data3/users/luongdth/KLEBSIELLA/mic_gnn/graph_model/pilot_baseline_seed42/edges.tsv": "1b085036dc4bef5ecff19aac2991d8d566c620e659c3a3cf53c7308cd291d4a2",
+    "/media/data3/users/luongdth/KLEBSIELLA/mic_gnn/graph_model/pilot_baseline_seed42/splits.tsv": "a48c72cad97e614c2ed989beaecdfe0a61380b4db32770b9af2f19420973136b"
+  },
+  "metrics": {
+    "train": {
+      "pairs": 390,
+      "macro_nll": 1.362781286239624,
+      "micro_nll": 1.365485668182373,
+      "observation_types": {
+        "left_censored": 127,
+        "right_censored": 178,
+        "exact": 85
+      }
+    },
+    "validation": {
+      "pairs": 57,
+      "macro_nll": 1.6138811111450195,
+      "micro_nll": 1.557664394378662,
+      "observation_types": {
+        "left_censored": 21,
+        "right_censored": 20,
+        "exact": 16
+      }
+    },
+    "test": {
+      "pairs": 118,
+      "macro_nll": 1.6094928979873657,
+      "micro_nll": 1.6131558418273926,
+      "observation_types": {
+        "left_censored": 62,
+        "right_censored": 23,
+        "exact": 33
+      }
+    }
+  }
+}
