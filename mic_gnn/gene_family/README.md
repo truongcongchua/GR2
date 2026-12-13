@@ -1,6 +1,6 @@
 # gene_family: family dùng chung giữa isolate (chỉ dựng từ train)
 
-Phương pháp: [tài liệu 02, mục 4](../../docs/02_XU_LY_GENOME_DAC_TRUNG.md#4-gene-family).
+Phương pháp: [tài liệu 02, mục 3](../../docs/02_XU_LY_GENOME_DAC_TRUNG.md#3-gene-family).
 
 Kết quả hiện có (split `exploratory_locked_cohort_seed42`): Panaroo 1.8.1, `--clean-mode strict --remove-invalid-genes`, 1.142 isolate train → **16.106 family**, 5.858.301/5.892.753 protein train có membership. 19.009 ID Panaroo không khớp inventory (`membership/unmatched.tsv`), không cộng với số protein chưa gán.
 

@@ -1,6 +1,6 @@
 # mic_gnn: dữ liệu, xử lý genome và mô hình
 
-Giải thích phương pháp: [01](../docs/01_BAI_TOAN_DU_LIEU.md), [02](../docs/02_XU_LY_GENOME_DAC_TRUNG.md), [03](../docs/03_MO_HINH_KET_QUA.md). README này chỉ ghi file và lệnh của `data/` và `scripts/`.
+Giải thích phương pháp: [01](../docs/01_BAI_TOAN_DU_LIEU.md), [02](../docs/02_XU_LY_GENOME_DAC_TRUNG.md), [03](../docs/03_MO_HINH_DANH_GIA.md). README này chỉ ghi file và lệnh của `data/` và `scripts/`.
 
 ## Dữ liệu (`data/`)
 
