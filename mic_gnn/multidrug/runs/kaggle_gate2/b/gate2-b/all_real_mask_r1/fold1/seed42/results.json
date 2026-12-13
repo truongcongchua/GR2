@@ -1,0 +1,3386 @@
+{
+  "nodeset": "all",
+  "mode": "real",
+  "fold": 1,
+  "seed": 42,
+  "best_epoch": 30,
+  "epochs_run": 50,
+  "seconds": 1674.1922252499999,
+  "parameters": 360404,
+  "node_set_size": 15076,
+  "config": "mask_r1",
+  "ema_decay": null,
+  "interval_objective": false,
+  "dist": "normal",
+  "fold_stats": {
+    "train_isolates": 1185,
+    "validation_isolates": 121,
+    "train_edge_list_undirected": 66060,
+    "validation_unseen_edge_share": 0.0049222582443587785,
+    "median_family_nodes_train": 5120.0,
+    "median_pm_nodes_train": 4.0,
+    "median_directed_edges_train": 29528.0,
+    "node_set_size": 15076,
+    "gate_tier_counts": {
+      "T1": 310,
+      "T3_only": 1122,
+      "rest": 13644
+    },
+    "locus_columns": 245
+  },
+  "peak_gpu_memory_mb": 6426.3505859375,
+  "metrics": {
+    "train": {
+      "macro_nll": 0.366186181968078,
+      "macro_nll_excluding_mostly_censored": 0.4254844670786577,
+      "micro_nll": 0.3669586777687073,
+      "pairs": 22999,
+      "macro_exact_mae_log2": 1.8646302700042725,
+      "macro_exact_EA": 0.5487706137200197,
+      "drugs_in_exact_macro": 15,
+      "per_drug": {
+        "amikacin": {
+          "samples": 1185,
+          "nll": 0.39986518025398254,
+          "exact_samples": 309,
+          "exact_mae_log2": 0.5264503359794617,
+          "exact_rmse_log2": 1.298775315284729,
+          "exact_EA": 0.893203854560852,
+          "censored_bound_agreement": 0.8915525078773499,
+          "censored_mean_bound_violation_log2": 0.055678557604551315,
+          "nll_by_kind": {
+            "0": 1.0398097038269043,
+            "1": 0.09847469627857208,
+            "2": 0.8781828284263611
+          }
+        },
+        "ampicillin": {
+          "samples": 1184,
+          "nll": 0.014708773232996464,
+          "exact_samples": 8,
+          "exact_mae_log2": 1.0161786079406738,
+          "exact_rmse_log2": 1.1919175386428833,
+          "exact_EA": 0.5,
+          "censored_bound_agreement": 0.9991496801376343,
+          "censored_mean_bound_violation_log2": 0.0011311039561405778,
+          "nll_by_kind": {
+            "0": 1.7803634405136108,
+            "1": 1.1538221836090088,
+            "2": 0.0017178361304104328
+          }
+        },
+        "ampicillin_sulbactam": {
+          "samples": 1183,
+          "nll": 0.1107463538646698,
+          "exact_samples": 82,
+          "exact_mae_log2": 0.656172513961792,
+          "exact_rmse_log2": 1.0685032606124878,
+          "exact_EA": 0.8536585569381714,
+          "censored_bound_agreement": 0.9954586625099182,
+          "censored_mean_bound_violation_log2": 0.0011247425572946668,
+          "nll_by_kind": {
+            "0": 1.0167495012283325,
+            "2": 0.04326927661895752
+          }
+        },
+        "aztreonam": {
+          "samples": 1166,
+          "nll": 0.46081361174583435,
+          "exact_samples": 85,
+          "exact_mae_log2": 6.420777797698975,
+          "exact_rmse_log2": 7.100682735443115,
+          "exact_EA": 0.0470588244497776,
+          "censored_bound_agreement": 0.9537465572357178,
+          "censored_mean_bound_violation_log2": 0.3792714476585388,
+          "nll_by_kind": {
+            "0": 3.3373987674713135,
+            "1": 1.8326492309570312,
+            "2": 0.106910839676857
+          }
+        },
+        "cefazolin": {
+          "samples": 1185,
+          "nll": 0.04610738158226013,
+          "exact_samples": 17,
+          "exact_mae_log2": 2.5282609462738037,
+          "exact_rmse_log2": 3.589392900466919,
+          "exact_EA": 0.4117647111415863,
+          "censored_bound_agreement": 0.9991438388824463,
+          "censored_mean_bound_violation_log2": 0.005663091316819191,
+          "nll_by_kind": {
+            "0": 2.657912492752075,
+            "1": 0.3927881419658661,
+            "2": 0.0034260808024555445
+          }
+        },
+        "cefepime": {
+          "samples": 1109,
+          "nll": 1.1544328927993774,
+          "exact_samples": 272,
+          "exact_mae_log2": 1.735466718673706,
+          "exact_rmse_log2": 2.111619710922241,
+          "exact_EA": 0.31985294818878174,
+          "censored_bound_agreement": 0.5448028445243835,
+          "censored_mean_bound_violation_log2": 1.2836848497390747,
+          "nll_by_kind": {
+            "0": 2.392524480819702,
+            "1": 1.2836627960205078,
+            "2": 0.5152236819267273
+          }
+        },
+        "cefoxitin": {
+          "samples": 1171,
+          "nll": 0.6283335089683533,
+          "exact_samples": 271,
+          "exact_mae_log2": 0.8087044954299927,
+          "exact_rmse_log2": 1.4693931341171265,
+          "exact_EA": 0.8523985147476196,
+          "censored_bound_agreement": 0.7911111116409302,
+          "censored_mean_bound_violation_log2": 0.24588218331336975,
+          "nll_by_kind": {
+            "0": 1.450661063194275,
+            "1": 1.0842034816741943,
+            "2": 0.1974615901708603
+          }
+        },
+        "ceftazidime": {
+          "samples": 1185,
+          "nll": 0.232646182179451,
+          "exact_samples": 67,
+          "exact_mae_log2": 3.7223219871520996,
+          "exact_rmse_log2": 4.29547119140625,
+          "exact_EA": 0.10447761416435242,
+          "censored_bound_agreement": 0.9919499158859253,
+          "censored_mean_bound_violation_log2": 0.050703153014183044,
+          "nll_by_kind": {
+            "0": 2.9079322814941406,
+            "1": 1.2487051486968994,
+            "2": 0.038771290332078934
+          }
+        },
+        "ceftriaxone": {
+          "samples": 1185,
+          "nll": 0.15373077988624573,
+          "exact_samples": 48,
+          "exact_mae_log2": 1.6051446199417114,
+          "exact_rmse_log2": 3.3655903339385986,
+          "exact_EA": 0.75,
+          "censored_bound_agreement": 0.9727352857589722,
+          "censored_mean_bound_violation_log2": 0.0565190389752388,
+          "nll_by_kind": {
+            "0": 2.368706464767456,
+            "1": 0.5048180222511292,
+            "2": 0.04062606766819954
+          }
+        },
+        "cefuroxime_sodium": {
+          "samples": 1138,
+          "nll": 0.029671544209122658,
+          "exact_samples": 6,
+          "exact_mae_log2": 5.022202014923096,
+          "exact_rmse_log2": 5.6506123542785645,
+          "exact_EA": 0.0,
+          "censored_bound_agreement": 0.9973497986793518,
+          "censored_mean_bound_violation_log2": 0.0048977588303387165,
+          "nll_by_kind": {
+            "0": 3.5954484939575195,
+            "1": 0.15299086272716522,
+            "2": 0.007822123356163502
+          }
+        },
+        "ciprofloxacin": {
+          "samples": 1185,
+          "nll": 0.0398685559630394,
+          "exact_samples": 9,
+          "exact_mae_log2": 2.5936734676361084,
+          "exact_rmse_log2": 3.7763872146606445,
+          "exact_EA": 0.4444444477558136,
+          "censored_bound_agreement": 0.9923469424247742,
+          "censored_mean_bound_violation_log2": 0.00722013134509325,
+          "nll_by_kind": {
+            "0": 2.8174171447753906,
+            "1": 0.28704634308815,
+            "2": 0.0071890633553266525
+          }
+        },
+        "gentamicin": {
+          "samples": 1185,
+          "nll": 0.5335569977760315,
+          "exact_samples": 233,
+          "exact_mae_log2": 1.3498895168304443,
+          "exact_rmse_log2": 2.407491683959961,
+          "exact_EA": 0.6351931095123291,
+          "censored_bound_agreement": 0.8445377945899963,
+          "censored_mean_bound_violation_log2": 0.15738444030284882,
+          "nll_by_kind": {
+            "0": 1.6322718858718872,
+            "1": 0.41945135593414307,
+            "2": 0.12877681851387024
+          }
+        },
+        "imipenem": {
+          "samples": 1185,
+          "nll": 0.4583895802497864,
+          "exact_samples": 161,
+          "exact_mae_log2": 2.4672014713287354,
+          "exact_rmse_log2": 3.4775550365448,
+          "exact_EA": 0.4285714328289032,
+          "censored_bound_agreement": 0.966796875,
+          "censored_mean_bound_violation_log2": 0.11132263392210007,
+          "nll_by_kind": {
+            "0": 2.249344825744629,
+            "1": 0.13601775467395782,
+            "2": 0.27616870403289795
+          }
+        },
+        "levofloxacin": {
+          "samples": 1184,
+          "nll": 0.07579756528139114,
+          "exact_samples": 18,
+          "exact_mae_log2": 2.467451810836792,
+          "exact_rmse_log2": 2.9534833431243896,
+          "exact_EA": 0.1111111119389534,
+          "censored_bound_agreement": 0.989708423614502,
+          "censored_mean_bound_violation_log2": 0.02624775655567646,
+          "nll_by_kind": {
+            "0": 2.534320592880249,
+            "1": 0.3291705250740051,
+            "2": 0.0181024931371212
+          }
+        },
+        "meropenem": {
+          "samples": 1182,
+          "nll": 0.4540875554084778,
+          "exact_samples": 157,
+          "exact_mae_log2": 2.165888786315918,
+          "exact_rmse_log2": 3.21391224861145,
+          "exact_EA": 0.331210196018219,
+          "censored_bound_agreement": 0.9609755873680115,
+          "censored_mean_bound_violation_log2": 0.12915320694446564,
+          "nll_by_kind": {
+            "0": 2.1848912239074707,
+            "1": 0.1446761190891266,
+            "2": 0.2857026159763336
+          }
+        },
+        "nitrofurantoin": {
+          "samples": 650,
+          "nll": 0.24091032147407532,
+          "exact_samples": 71,
+          "exact_mae_log2": 0.873949408531189,
+          "exact_rmse_log2": 1.1956570148468018,
+          "exact_EA": 0.6478873491287231,
+          "censored_bound_agreement": 0.9879102110862732,
+          "censored_mean_bound_violation_log2": 0.02361946739256382,
+          "nll_by_kind": {
+            "0": 1.2944226264953613,
+            "1": 2.1391851902008057,
+            "2": 0.08331738412380219
+          }
+        },
+        "piperacillin_tazobactam": {
+          "samples": 1183,
+          "nll": 0.6260778903961182,
+          "exact_samples": 294,
+          "exact_mae_log2": 1.5021833181381226,
+          "exact_rmse_log2": 2.079530715942383,
+          "exact_EA": 0.4761904776096344,
+          "censored_bound_agreement": 0.9336332678794861,
+          "censored_mean_bound_violation_log2": 0.0685444101691246,
+          "nll_by_kind": {
+            "0": 1.9602607488632202,
+            "1": 1.6308006048202515,
+            "2": 0.16506710648536682
+          }
+        },
+        "tetracycline": {
+          "samples": 1185,
+          "nll": 0.9653950929641724,
+          "exact_samples": 551,
+          "exact_mae_log2": 0.5528967380523682,
+          "exact_rmse_log2": 0.7002761363983154,
+          "exact_EA": 0.8929219841957092,
+          "censored_bound_agreement": 0.5962145328521729,
+          "censored_mean_bound_violation_log2": 0.41737091541290283,
+          "nll_by_kind": {
+            "0": 1.122090220451355,
+            "1": 1.8108515739440918,
+            "2": 0.5760131478309631
+          }
+        },
+        "tobramycin": {
+          "samples": 1184,
+          "nll": 0.4333330988883972,
+          "exact_samples": 276,
+          "exact_mae_log2": 0.6444106698036194,
+          "exact_rmse_log2": 1.4610309600830078,
+          "exact_EA": 0.8224637508392334,
+          "censored_bound_agreement": 0.9140968918800354,
+          "censored_mean_bound_violation_log2": 0.08386236429214478,
+          "nll_by_kind": {
+            "0": 1.032779335975647,
+            "1": 0.4003925025463104,
+            "2": 0.1530621349811554
+          }
+        },
+        "trimethoprim_sulfamethoxazole": {
+          "samples": 1185,
+          "nll": 0.2652507722377777,
+          "exact_samples": 68,
+          "exact_mae_log2": 2.937995672225952,
+          "exact_rmse_log2": 3.476522445678711,
+          "exact_EA": 0.1764705926179886,
+          "censored_bound_agreement": 0.9632945656776428,
+          "censored_mean_bound_violation_log2": 0.1025451123714447,
+          "nll_by_kind": {
+            "0": 2.5762510299682617,
+            "1": 0.5653935670852661,
+            "2": 0.0454278327524662
+          }
+        }
+      },
+      "macro_nll_interval": 0.3919374425895512
+    },
+    "validation": {
+      "macro_nll": 0.7662527620792389,
+      "macro_nll_excluding_mostly_censored": 0.8448806089513442,
+      "micro_nll": 0.7629683613777161,
+      "pairs": 2339,
+      "macro_exact_mae_log2": 1.855566402276357,
+      "macro_exact_EA": 0.37972917614711654,
+      "drugs_in_exact_macro": 9,
+      "per_drug": {
+        "amikacin": {
+          "samples": 121,
+          "nll": 0.6068146228790283,
+          "exact_samples": 13,
+          "exact_mae_log2": 0.6541475057601929,
+          "exact_rmse_log2": 0.9244120717048645,
+          "exact_EA": 0.7692307829856873,
+          "censored_bound_agreement": 0.8796296119689941,
+          "censored_mean_bound_violation_log2": 0.40276801586151123,
+          "nll_by_kind": {
+            "0": 1.1992716789245605,
+            "1": 0.2200131118297577,
+            "2": 3.6272759437561035
+          }
+        },
+        "ampicillin": {
+          "samples": 121,
+          "nll": 0.10523715615272522,
+          "exact_samples": 3,
+          "exact_mae_log2": 4.168735980987549,
+          "exact_rmse_log2": 4.17294979095459,
+          "exact_EA": 0.0,
+          "censored_bound_agreement": 1.0,
+          "censored_mean_bound_violation_log2": 0.0,
+          "nll_by_kind": {
+            "0": 3.8263461589813232,
+            "2": 0.010632685385644436
+          }
+        },
+        "ampicillin_sulbactam": {
+          "samples": 121,
+          "nll": 0.4140596091747284,
+          "exact_samples": 27,
+          "exact_mae_log2": 0.8580033779144287,
+          "exact_rmse_log2": 1.05068039894104,
+          "exact_EA": 0.7037037014961243,
+          "censored_bound_agreement": 0.9468085169792175,
+          "censored_mean_bound_violation_log2": 0.03331204131245613,
+          "nll_by_kind": {
+            "0": 1.3867934942245483,
+            "2": 0.1346573382616043
+          }
+        },
+        "aztreonam": {
+          "samples": 121,
+          "nll": 0.7135053873062134,
+          "exact_samples": 15,
+          "exact_mae_log2": 3.454542875289917,
+          "exact_rmse_log2": 3.7200469970703125,
+          "exact_EA": 0.0,
+          "censored_bound_agreement": 0.9056603908538818,
+          "censored_mean_bound_violation_log2": 0.5772901177406311,
+          "nll_by_kind": {
+            "0": 2.704785108566284,
+            "1": 0.4660591185092926,
+            "2": 0.4211221933364868
+          }
+        },
+        "cefazolin": {
+          "samples": 121,
+          "nll": 0.5191528797149658,
+          "exact_samples": 10,
+          "exact_mae_log2": 3.382439136505127,
+          "exact_rmse_log2": 4.226532936096191,
+          "exact_EA": 0.20000000298023224,
+          "censored_bound_agreement": 0.8738738894462585,
+          "censored_mean_bound_violation_log2": 0.498199462890625,
+          "nll_by_kind": {
+            "0": 2.791520833969116,
+            "1": 2.346890449523926,
+            "2": 0.15657445788383484
+          }
+        },
+        "cefepime": {
+          "samples": 119,
+          "nll": 1.1026442050933838,
+          "exact_samples": 34,
+          "exact_mae_log2": 2.0989432334899902,
+          "exact_rmse_log2": 2.5696160793304443,
+          "exact_EA": 0.23529411852359772,
+          "censored_bound_agreement": 0.8117647171020508,
+          "censored_mean_bound_violation_log2": 0.3830636739730835,
+          "nll_by_kind": {
+            "0": 2.317131519317627,
+            "1": 0.8389637470245361,
+            "2": 0.5018259286880493
+          }
+        },
+        "cefoxitin": {
+          "samples": 118,
+          "nll": 1.0807567834854126,
+          "exact_samples": 28,
+          "exact_mae_log2": 1.295286774635315,
+          "exact_rmse_log2": 1.897772192955017,
+          "exact_EA": 0.6428571343421936,
+          "censored_bound_agreement": 0.4444444477558136,
+          "censored_mean_bound_violation_log2": 1.0340583324432373,
+          "nll_by_kind": {
+            "0": 1.5996659994125366,
+            "1": 0.7929044961929321,
+            "2": 1.1992343664169312
+          }
+        },
+        "ceftazidime": {
+          "samples": 121,
+          "nll": 1.128806710243225,
+          "exact_samples": 38,
+          "exact_mae_log2": 3.489192247390747,
+          "exact_rmse_log2": 3.706181526184082,
+          "exact_EA": 0.02631578966975212,
+          "censored_bound_agreement": 0.8433734774589539,
+          "censored_mean_bound_violation_log2": 0.4201517105102539,
+          "nll_by_kind": {
+            "0": 2.7267348766326904,
+            "1": 0.8381889462471008,
+            "2": 0.2919204831123352
+          }
+        },
+        "ceftriaxone": {
+          "samples": 121,
+          "nll": 0.5589540600776672,
+          "exact_samples": 13,
+          "exact_mae_log2": 5.8261003494262695,
+          "exact_rmse_log2": 6.354980945587158,
+          "exact_EA": 0.0,
+          "censored_bound_agreement": 0.9722222089767456,
+          "censored_mean_bound_violation_log2": 0.2282729297876358,
+          "nll_by_kind": {
+            "0": 3.3784000873565674,
+            "1": 0.20340360701084137,
+            "2": 0.22419708967208862
+          }
+        },
+        "cefuroxime_sodium": {
+          "samples": 104,
+          "nll": 0.33769485354423523,
+          "exact_samples": 6,
+          "exact_mae_log2": 2.372399091720581,
+          "exact_rmse_log2": 2.9810590744018555,
+          "exact_EA": 0.3333333432674408,
+          "censored_bound_agreement": 0.8673469424247742,
+          "censored_mean_bound_violation_log2": 0.2575790584087372,
+          "nll_by_kind": {
+            "0": 2.5171523094177246,
+            "1": 0.9418589472770691,
+            "2": 0.04945371299982071
+          }
+        },
+        "ciprofloxacin": {
+          "samples": 121,
+          "nll": 0.5981720685958862,
+          "exact_samples": 13,
+          "exact_mae_log2": 5.377312183380127,
+          "exact_rmse_log2": 5.726454734802246,
+          "exact_EA": 0.0,
+          "censored_bound_agreement": 0.9351851940155029,
+          "censored_mean_bound_violation_log2": 0.34792065620422363,
+          "nll_by_kind": {
+            "0": 3.2754290103912354,
+            "1": 0.6697448492050171,
+            "2": 0.1446313112974167
+          }
+        },
+        "gentamicin": {
+          "samples": 121,
+          "nll": 1.0434277057647705,
+          "exact_samples": 28,
+          "exact_mae_log2": 2.554779529571533,
+          "exact_rmse_log2": 3.5141382217407227,
+          "exact_EA": 0.3214285671710968,
+          "censored_bound_agreement": 0.7956989407539368,
+          "censored_mean_bound_violation_log2": 0.6621102690696716,
+          "nll_by_kind": {
+            "0": 2.347536087036133,
+            "1": 1.1455731391906738,
+            "2": 0.33830010890960693
+          }
+        },
+        "imipenem": {
+          "samples": 120,
+          "nll": 0.6908495426177979,
+          "exact_samples": 15,
+          "exact_mae_log2": 8.152724266052246,
+          "exact_rmse_log2": 9.303191184997559,
+          "exact_EA": 0.13333334028720856,
+          "censored_bound_agreement": 0.9333333373069763,
+          "censored_mean_bound_violation_log2": 0.5069352388381958,
+          "nll_by_kind": {
+            "0": 3.798628807067871,
+            "1": 0.037260644137859344,
+            "2": 3.181567430496216
+          }
+        },
+        "levofloxacin": {
+          "samples": 121,
+          "nll": 0.6243425011634827,
+          "exact_samples": 7,
+          "exact_mae_log2": 2.223972797393799,
+          "exact_rmse_log2": 2.6386852264404297,
+          "exact_EA": 0.4285714328289032,
+          "censored_bound_agreement": 0.6578947305679321,
+          "censored_mean_bound_violation_log2": 0.5563115477561951,
+          "nll_by_kind": {
+            "0": 2.3909289836883545,
+            "1": 0.5985838770866394,
+            "2": 0.38427403569221497
+          }
+        },
+        "meropenem": {
+          "samples": 119,
+          "nll": 0.3947546184062958,
+          "exact_samples": 3,
+          "exact_mae_log2": 9.140392303466797,
+          "exact_rmse_log2": 10.724360466003418,
+          "exact_EA": 0.0,
+          "censored_bound_agreement": 0.9051724076271057,
+          "censored_mean_bound_violation_log2": 0.47595760226249695,
+          "nll_by_kind": {
+            "0": 4.5821146965026855,
+            "1": 0.06232936307787895,
+            "2": 2.6622540950775146
+          }
+        },
+        "nitrofurantoin": {
+          "samples": 67,
+          "nll": 0.9948341250419617,
+          "exact_samples": 26,
+          "exact_mae_log2": 1.3949337005615234,
+          "exact_rmse_log2": 1.7207622528076172,
+          "exact_EA": 0.3076923191547394,
+          "censored_bound_agreement": 0.9512194991111755,
+          "censored_mean_bound_violation_log2": 0.06891652196645737,
+          "nll_by_kind": {
+            "0": 2.109762668609619,
+            "1": 5.923173904418945,
+            "2": 0.14692208170890808
+          }
+        },
+        "piperacillin_tazobactam": {
+          "samples": 119,
+          "nll": 1.679449439048767,
+          "exact_samples": 73,
+          "exact_mae_log2": 2.275036573410034,
+          "exact_rmse_log2": 2.6631524562835693,
+          "exact_EA": 0.24657534062862396,
+          "censored_bound_agreement": 0.717391312122345,
+          "censored_mean_bound_violation_log2": 0.33219143748283386,
+          "nll_by_kind": {
+            "0": 2.3542871475219727,
+            "1": 1.6246557235717773,
+            "2": 0.5376171469688416
+          }
+        },
+        "tetracycline": {
+          "samples": 121,
+          "nll": 1.2373977899551392,
+          "exact_samples": 23,
+          "exact_mae_log2": 0.9643810391426086,
+          "exact_rmse_log2": 1.1698096990585327,
+          "exact_EA": 0.6086956262588501,
+          "censored_bound_agreement": 0.20408163964748383,
+          "censored_mean_bound_violation_log2": 0.9020360112190247,
+          "nll_by_kind": {
+            "0": 1.8185230493545532,
+            "1": 1.7942065000534058,
+            "2": 0.7951895594596863
+          }
+        },
+        "tobramycin": {
+          "samples": 121,
+          "nll": 1.1463005542755127,
+          "exact_samples": 40,
+          "exact_mae_log2": 1.7695411443710327,
+          "exact_rmse_log2": 2.1241588592529297,
+          "exact_EA": 0.32499998807907104,
+          "censored_bound_agreement": 0.7530864477157593,
+          "censored_mean_bound_violation_log2": 0.4974706172943115,
+          "nll_by_kind": {
+            "0": 2.186717987060547,
+            "1": 1.2062879800796509,
+            "2": 0.4801052510738373
+          }
+        },
+        "trimethoprim_sulfamethoxazole": {
+          "samples": 121,
+          "nll": 0.3479006290435791,
+          "exact_samples": 8,
+          "exact_mae_log2": 4.497147560119629,
+          "exact_rmse_log2": 5.429128170013428,
+          "exact_EA": 0.125,
+          "censored_bound_agreement": 0.9469026327133179,
+          "censored_mean_bound_violation_log2": 0.1713157445192337,
+          "nll_by_kind": {
+            "0": 2.977538585662842,
+            "1": 0.3931739330291748,
+            "2": 0.06212352216243744
+          }
+        }
+      },
+      "macro_nll_interval": 0.8022961009293794
+    }
+  },
+  "mean_gate": 0.15161791443824768,
+  "node_gate": {
+    "amikacin": {
+      "mean_by_tier": {
+        "T1": 0.9499999284744263,
+        "T3_only": 0.29999998211860657,
+        "rest": 0.05000000819563866
+      },
+      "open_gt_0.5_outside_T1": 0,
+      "T1_closed_lt_0.5": 0,
+      "top_outside_T1": [
+        [
+          "group_10113",
+          1,
+          0.3
+        ],
+        [
+          "group_1008",
+          1,
+          0.3
+        ],
+        [
+          "group_10099",
+          1,
+          0.3
+        ],
+        [
+          "aceA",
+          1,
+          0.3
+        ],
+        [
+          "aceB",
+          1,
+          0.3
+        ],
+        [
+          "aceK",
+          1,
+          0.3
+        ],
+        [
+          "yubB",
+          1,
+          0.3
+        ],
+        [
+          "yubE",
+          1,
+          0.3
+        ],
+        [
+          "group_10102",
+          1,
+          0.3
+        ],
+        [
+          "group_10103",
+          1,
+          0.3
+        ],
+        [
+          "group_10104",
+          1,
+          0.3
+        ],
+        [
+          "group_10105",
+          1,
+          0.3
+        ],
+        [
+          "group_10106",
+          1,
+          0.3
+        ],
+        [
+          "group_10107",
+          1,
+          0.3
+        ],
+        [
+          "group_10108",
+          1,
+          0.3
+        ],
+        [
+          "group_10109",
+          1,
+          0.3
+        ],
+        [
+          "group_10303",
+          1,
+          0.3
+        ],
+        [
+          "group_10304",
+          1,
+          0.3
+        ],
+        [
+          "group_10305",
+          1,
+          0.3
+        ],
+        [
+          "group_10306",
+          1,
+          0.3
+        ],
+        [
+          "group_10308",
+          1,
+          0.3
+        ],
+        [
+          "gpt",
+          1,
+          0.3
+        ],
+        [
+          "group_1016",
+          1,
+          0.3
+        ],
+        [
+          "group_10101",
+          1,
+          0.3
+        ],
+        [
+          "group_10295",
+          1,
+          0.3
+        ]
+      ]
+    },
+    "ampicillin": {
+      "mean_by_tier": {
+        "T1": 0.9499999284744263,
+        "T3_only": 0.29999998211860657,
+        "rest": 0.05000000819563866
+      },
+      "open_gt_0.5_outside_T1": 0,
+      "T1_closed_lt_0.5": 0,
+      "top_outside_T1": [
+        [
+          "group_10113",
+          1,
+          0.3
+        ],
+        [
+          "group_1008",
+          1,
+          0.3
+        ],
+        [
+          "group_10099",
+          1,
+          0.3
+        ],
+        [
+          "aceA",
+          1,
+          0.3
+        ],
+        [
+          "aceB",
+          1,
+          0.3
+        ],
+        [
+          "aceK",
+          1,
+          0.3
+        ],
+        [
+          "yubB",
+          1,
+          0.3
+        ],
+        [
+          "yubE",
+          1,
+          0.3
+        ],
+        [
+          "group_10102",
+          1,
+          0.3
+        ],
+        [
+          "group_10103",
+          1,
+          0.3
+        ],
+        [
+          "group_10104",
+          1,
+          0.3
+        ],
+        [
+          "group_10105",
+          1,
+          0.3
+        ],
+        [
+          "group_10106",
+          1,
+          0.3
+        ],
+        [
+          "group_10107",
+          1,
+          0.3
+        ],
+        [
+          "group_10108",
+          1,
+          0.3
+        ],
+        [
+          "group_10109",
+          1,
+          0.3
+        ],
+        [
+          "group_10303",
+          1,
+          0.3
+        ],
+        [
+          "group_10304",
+          1,
+          0.3
+        ],
+        [
+          "group_10305",
+          1,
+          0.3
+        ],
+        [
+          "group_10306",
+          1,
+          0.3
+        ],
+        [
+          "group_10308",
+          1,
+          0.3
+        ],
+        [
+          "gpt",
+          1,
+          0.3
+        ],
+        [
+          "group_1016",
+          1,
+          0.3
+        ],
+        [
+          "group_10101",
+          1,
+          0.3
+        ],
+        [
+          "group_10295",
+          1,
+          0.3
+        ]
+      ]
+    },
+    "ampicillin_sulbactam": {
+      "mean_by_tier": {
+        "T1": 0.9499999284744263,
+        "T3_only": 9.357624267472553e-14,
+        "rest": 9.357621556967122e-14
+      },
+      "open_gt_0.5_outside_T1": 0,
+      "T1_closed_lt_0.5": 0,
+      "top_outside_T1": [
+        [
+          "zigA",
+          0,
+          0.0
+        ],
+        [
+          "zinT",
+          0,
+          0.0
+        ],
+        [
+          "zipA",
+          0,
+          0.0
+        ],
+        [
+          "zitB",
+          0,
+          0.0
+        ],
+        [
+          "zntA",
+          0,
+          0.0
+        ],
+        [
+          "zntB~~~corA",
+          0,
+          0.0
+        ],
+        [
+          "zntR",
+          0,
+          0.0
+        ],
+        [
+          "znuA",
+          0,
+          0.0
+        ],
+        [
+          "yvrE",
+          0,
+          0.0
+        ],
+        [
+          "yybH",
+          0,
+          0.0
+        ],
+        [
+          "zapA",
+          0,
+          0.0
+        ],
+        [
+          "zapB",
+          0,
+          0.0
+        ],
+        [
+          "zapC",
+          0,
+          0.0
+        ],
+        [
+          "zapD",
+          0,
+          0.0
+        ],
+        [
+          "zapE",
+          0,
+          0.0
+        ],
+        [
+          "zapG",
+          1,
+          0.0
+        ],
+        [
+          "yubL",
+          0,
+          0.0
+        ],
+        [
+          "yubM",
+          0,
+          0.0
+        ],
+        [
+          "yubO",
+          0,
+          0.0
+        ],
+        [
+          "yubP",
+          0,
+          0.0
+        ],
+        [
+          "yubQ",
+          0,
+          0.0
+        ],
+        [
+          "yurZ",
+          0,
+          0.0
+        ],
+        [
+          "yusV~~~fepC",
+          0,
+          0.0
+        ],
+        [
+          "yut",
+          0,
+          0.0
+        ],
+        [
+          "yubB",
+          1,
+          0.0
+        ]
+      ]
+    },
+    "aztreonam": {
+      "mean_by_tier": {
+        "T1": 0.9499999284744263,
+        "T3_only": 0.29999998211860657,
+        "rest": 0.05000000819563866
+      },
+      "open_gt_0.5_outside_T1": 0,
+      "T1_closed_lt_0.5": 0,
+      "top_outside_T1": [
+        [
+          "group_10113",
+          1,
+          0.3
+        ],
+        [
+          "group_1008",
+          1,
+          0.3
+        ],
+        [
+          "group_10099",
+          1,
+          0.3
+        ],
+        [
+          "aceA",
+          1,
+          0.3
+        ],
+        [
+          "aceB",
+          1,
+          0.3
+        ],
+        [
+          "aceK",
+          1,
+          0.3
+        ],
+        [
+          "yubB",
+          1,
+          0.3
+        ],
+        [
+          "yubE",
+          1,
+          0.3
+        ],
+        [
+          "group_10102",
+          1,
+          0.3
+        ],
+        [
+          "group_10103",
+          1,
+          0.3
+        ],
+        [
+          "group_10104",
+          1,
+          0.3
+        ],
+        [
+          "group_10105",
+          1,
+          0.3
+        ],
+        [
+          "group_10106",
+          1,
+          0.3
+        ],
+        [
+          "group_10107",
+          1,
+          0.3
+        ],
+        [
+          "group_10108",
+          1,
+          0.3
+        ],
+        [
+          "group_10109",
+          1,
+          0.3
+        ],
+        [
+          "group_10303",
+          1,
+          0.3
+        ],
+        [
+          "group_10304",
+          1,
+          0.3
+        ],
+        [
+          "group_10305",
+          1,
+          0.3
+        ],
+        [
+          "group_10306",
+          1,
+          0.3
+        ],
+        [
+          "group_10308",
+          1,
+          0.3
+        ],
+        [
+          "gpt",
+          1,
+          0.3
+        ],
+        [
+          "group_1016",
+          1,
+          0.3
+        ],
+        [
+          "group_10101",
+          1,
+          0.3
+        ],
+        [
+          "group_10295",
+          1,
+          0.3
+        ]
+      ]
+    },
+    "cefazolin": {
+      "mean_by_tier": {
+        "T1": 0.9499999284744263,
+        "T3_only": 9.357624267472553e-14,
+        "rest": 9.357621556967122e-14
+      },
+      "open_gt_0.5_outside_T1": 0,
+      "T1_closed_lt_0.5": 0,
+      "top_outside_T1": [
+        [
+          "zigA",
+          0,
+          0.0
+        ],
+        [
+          "zinT",
+          0,
+          0.0
+        ],
+        [
+          "zipA",
+          0,
+          0.0
+        ],
+        [
+          "zitB",
+          0,
+          0.0
+        ],
+        [
+          "zntA",
+          0,
+          0.0
+        ],
+        [
+          "zntB~~~corA",
+          0,
+          0.0
+        ],
+        [
+          "zntR",
+          0,
+          0.0
+        ],
+        [
+          "znuA",
+          0,
+          0.0
+        ],
+        [
+          "yvrE",
+          0,
+          0.0
+        ],
+        [
+          "yybH",
+          0,
+          0.0
+        ],
+        [
+          "zapA",
+          0,
+          0.0
+        ],
+        [
+          "zapB",
+          0,
+          0.0
+        ],
+        [
+          "zapC",
+          0,
+          0.0
+        ],
+        [
+          "zapD",
+          0,
+          0.0
+        ],
+        [
+          "zapE",
+          0,
+          0.0
+        ],
+        [
+          "zapG",
+          1,
+          0.0
+        ],
+        [
+          "yubL",
+          0,
+          0.0
+        ],
+        [
+          "yubM",
+          0,
+          0.0
+        ],
+        [
+          "yubO",
+          0,
+          0.0
+        ],
+        [
+          "yubP",
+          0,
+          0.0
+        ],
+        [
+          "yubQ",
+          0,
+          0.0
+        ],
+        [
+          "yurZ",
+          0,
+          0.0
+        ],
+        [
+          "yusV~~~fepC",
+          0,
+          0.0
+        ],
+        [
+          "yut",
+          0,
+          0.0
+        ],
+        [
+          "yubB",
+          1,
+          0.0
+        ]
+      ]
+    },
+    "cefepime": {
+      "mean_by_tier": {
+        "T1": 0.9499999284744263,
+        "T3_only": 0.29999998211860657,
+        "rest": 0.05000000819563866
+      },
+      "open_gt_0.5_outside_T1": 0,
+      "T1_closed_lt_0.5": 0,
+      "top_outside_T1": [
+        [
+          "group_10113",
+          1,
+          0.3
+        ],
+        [
+          "group_1008",
+          1,
+          0.3
+        ],
+        [
+          "group_10099",
+          1,
+          0.3
+        ],
+        [
+          "aceA",
+          1,
+          0.3
+        ],
+        [
+          "aceB",
+          1,
+          0.3
+        ],
+        [
+          "aceK",
+          1,
+          0.3
+        ],
+        [
+          "yubB",
+          1,
+          0.3
+        ],
+        [
+          "yubE",
+          1,
+          0.3
+        ],
+        [
+          "group_10102",
+          1,
+          0.3
+        ],
+        [
+          "group_10103",
+          1,
+          0.3
+        ],
+        [
+          "group_10104",
+          1,
+          0.3
+        ],
+        [
+          "group_10105",
+          1,
+          0.3
+        ],
+        [
+          "group_10106",
+          1,
+          0.3
+        ],
+        [
+          "group_10107",
+          1,
+          0.3
+        ],
+        [
+          "group_10108",
+          1,
+          0.3
+        ],
+        [
+          "group_10109",
+          1,
+          0.3
+        ],
+        [
+          "group_10303",
+          1,
+          0.3
+        ],
+        [
+          "group_10304",
+          1,
+          0.3
+        ],
+        [
+          "group_10305",
+          1,
+          0.3
+        ],
+        [
+          "group_10306",
+          1,
+          0.3
+        ],
+        [
+          "group_10308",
+          1,
+          0.3
+        ],
+        [
+          "gpt",
+          1,
+          0.3
+        ],
+        [
+          "group_1016",
+          1,
+          0.3
+        ],
+        [
+          "group_10101",
+          1,
+          0.3
+        ],
+        [
+          "group_10295",
+          1,
+          0.3
+        ]
+      ]
+    },
+    "cefoxitin": {
+      "mean_by_tier": {
+        "T1": 0.9499999284744263,
+        "T3_only": 9.357624267472553e-14,
+        "rest": 9.357621556967122e-14
+      },
+      "open_gt_0.5_outside_T1": 0,
+      "T1_closed_lt_0.5": 0,
+      "top_outside_T1": [
+        [
+          "zigA",
+          0,
+          0.0
+        ],
+        [
+          "zinT",
+          0,
+          0.0
+        ],
+        [
+          "zipA",
+          0,
+          0.0
+        ],
+        [
+          "zitB",
+          0,
+          0.0
+        ],
+        [
+          "zntA",
+          0,
+          0.0
+        ],
+        [
+          "zntB~~~corA",
+          0,
+          0.0
+        ],
+        [
+          "zntR",
+          0,
+          0.0
+        ],
+        [
+          "znuA",
+          0,
+          0.0
+        ],
+        [
+          "yvrE",
+          0,
+          0.0
+        ],
+        [
+          "yybH",
+          0,
+          0.0
+        ],
+        [
+          "zapA",
+          0,
+          0.0
+        ],
+        [
+          "zapB",
+          0,
+          0.0
+        ],
+        [
+          "zapC",
+          0,
+          0.0
+        ],
+        [
+          "zapD",
+          0,
+          0.0
+        ],
+        [
+          "zapE",
+          0,
+          0.0
+        ],
+        [
+          "zapG",
+          1,
+          0.0
+        ],
+        [
+          "yubL",
+          0,
+          0.0
+        ],
+        [
+          "yubM",
+          0,
+          0.0
+        ],
+        [
+          "yubO",
+          0,
+          0.0
+        ],
+        [
+          "yubP",
+          0,
+          0.0
+        ],
+        [
+          "yubQ",
+          0,
+          0.0
+        ],
+        [
+          "yurZ",
+          0,
+          0.0
+        ],
+        [
+          "yusV~~~fepC",
+          0,
+          0.0
+        ],
+        [
+          "yut",
+          0,
+          0.0
+        ],
+        [
+          "yubB",
+          1,
+          0.0
+        ]
+      ]
+    },
+    "ceftazidime": {
+      "mean_by_tier": {
+        "T1": 0.9499999284744263,
+        "T3_only": 0.29999998211860657,
+        "rest": 0.05000000819563866
+      },
+      "open_gt_0.5_outside_T1": 0,
+      "T1_closed_lt_0.5": 0,
+      "top_outside_T1": [
+        [
+          "group_10113",
+          1,
+          0.3
+        ],
+        [
+          "group_1008",
+          1,
+          0.3
+        ],
+        [
+          "group_10099",
+          1,
+          0.3
+        ],
+        [
+          "aceA",
+          1,
+          0.3
+        ],
+        [
+          "aceB",
+          1,
+          0.3
+        ],
+        [
+          "aceK",
+          1,
+          0.3
+        ],
+        [
+          "yubB",
+          1,
+          0.3
+        ],
+        [
+          "yubE",
+          1,
+          0.3
+        ],
+        [
+          "group_10102",
+          1,
+          0.3
+        ],
+        [
+          "group_10103",
+          1,
+          0.3
+        ],
+        [
+          "group_10104",
+          1,
+          0.3
+        ],
+        [
+          "group_10105",
+          1,
+          0.3
+        ],
+        [
+          "group_10106",
+          1,
+          0.3
+        ],
+        [
+          "group_10107",
+          1,
+          0.3
+        ],
+        [
+          "group_10108",
+          1,
+          0.3
+        ],
+        [
+          "group_10109",
+          1,
+          0.3
+        ],
+        [
+          "group_10303",
+          1,
+          0.3
+        ],
+        [
+          "group_10304",
+          1,
+          0.3
+        ],
+        [
+          "group_10305",
+          1,
+          0.3
+        ],
+        [
+          "group_10306",
+          1,
+          0.3
+        ],
+        [
+          "group_10308",
+          1,
+          0.3
+        ],
+        [
+          "gpt",
+          1,
+          0.3
+        ],
+        [
+          "group_1016",
+          1,
+          0.3
+        ],
+        [
+          "group_10101",
+          1,
+          0.3
+        ],
+        [
+          "group_10295",
+          1,
+          0.3
+        ]
+      ]
+    },
+    "ceftriaxone": {
+      "mean_by_tier": {
+        "T1": 0.9499999284744263,
+        "T3_only": 0.29999998211860657,
+        "rest": 0.05000000819563866
+      },
+      "open_gt_0.5_outside_T1": 0,
+      "T1_closed_lt_0.5": 0,
+      "top_outside_T1": [
+        [
+          "group_10113",
+          1,
+          0.3
+        ],
+        [
+          "group_1008",
+          1,
+          0.3
+        ],
+        [
+          "group_10099",
+          1,
+          0.3
+        ],
+        [
+          "aceA",
+          1,
+          0.3
+        ],
+        [
+          "aceB",
+          1,
+          0.3
+        ],
+        [
+          "aceK",
+          1,
+          0.3
+        ],
+        [
+          "yubB",
+          1,
+          0.3
+        ],
+        [
+          "yubE",
+          1,
+          0.3
+        ],
+        [
+          "group_10102",
+          1,
+          0.3
+        ],
+        [
+          "group_10103",
+          1,
+          0.3
+        ],
+        [
+          "group_10104",
+          1,
+          0.3
+        ],
+        [
+          "group_10105",
+          1,
+          0.3
+        ],
+        [
+          "group_10106",
+          1,
+          0.3
+        ],
+        [
+          "group_10107",
+          1,
+          0.3
+        ],
+        [
+          "group_10108",
+          1,
+          0.3
+        ],
+        [
+          "group_10109",
+          1,
+          0.3
+        ],
+        [
+          "group_10303",
+          1,
+          0.3
+        ],
+        [
+          "group_10304",
+          1,
+          0.3
+        ],
+        [
+          "group_10305",
+          1,
+          0.3
+        ],
+        [
+          "group_10306",
+          1,
+          0.3
+        ],
+        [
+          "group_10308",
+          1,
+          0.3
+        ],
+        [
+          "gpt",
+          1,
+          0.3
+        ],
+        [
+          "group_1016",
+          1,
+          0.3
+        ],
+        [
+          "group_10101",
+          1,
+          0.3
+        ],
+        [
+          "group_10295",
+          1,
+          0.3
+        ]
+      ]
+    },
+    "cefuroxime_sodium": {
+      "mean_by_tier": {
+        "T1": 0.9499999284744263,
+        "T3_only": 0.29999998211860657,
+        "rest": 0.05000000819563866
+      },
+      "open_gt_0.5_outside_T1": 0,
+      "T1_closed_lt_0.5": 0,
+      "top_outside_T1": [
+        [
+          "group_10113",
+          1,
+          0.3
+        ],
+        [
+          "group_1008",
+          1,
+          0.3
+        ],
+        [
+          "group_10099",
+          1,
+          0.3
+        ],
+        [
+          "aceA",
+          1,
+          0.3
+        ],
+        [
+          "aceB",
+          1,
+          0.3
+        ],
+        [
+          "aceK",
+          1,
+          0.3
+        ],
+        [
+          "yubB",
+          1,
+          0.3
+        ],
+        [
+          "yubE",
+          1,
+          0.3
+        ],
+        [
+          "group_10102",
+          1,
+          0.3
+        ],
+        [
+          "group_10103",
+          1,
+          0.3
+        ],
+        [
+          "group_10104",
+          1,
+          0.3
+        ],
+        [
+          "group_10105",
+          1,
+          0.3
+        ],
+        [
+          "group_10106",
+          1,
+          0.3
+        ],
+        [
+          "group_10107",
+          1,
+          0.3
+        ],
+        [
+          "group_10108",
+          1,
+          0.3
+        ],
+        [
+          "group_10109",
+          1,
+          0.3
+        ],
+        [
+          "group_10303",
+          1,
+          0.3
+        ],
+        [
+          "group_10304",
+          1,
+          0.3
+        ],
+        [
+          "group_10305",
+          1,
+          0.3
+        ],
+        [
+          "group_10306",
+          1,
+          0.3
+        ],
+        [
+          "group_10308",
+          1,
+          0.3
+        ],
+        [
+          "gpt",
+          1,
+          0.3
+        ],
+        [
+          "group_1016",
+          1,
+          0.3
+        ],
+        [
+          "group_10101",
+          1,
+          0.3
+        ],
+        [
+          "group_10295",
+          1,
+          0.3
+        ]
+      ]
+    },
+    "ciprofloxacin": {
+      "mean_by_tier": {
+        "T1": 0.9499999284744263,
+        "T3_only": 0.29999998211860657,
+        "rest": 0.05000000819563866
+      },
+      "open_gt_0.5_outside_T1": 0,
+      "T1_closed_lt_0.5": 0,
+      "top_outside_T1": [
+        [
+          "group_10113",
+          1,
+          0.3
+        ],
+        [
+          "group_1008",
+          1,
+          0.3
+        ],
+        [
+          "group_10099",
+          1,
+          0.3
+        ],
+        [
+          "aceA",
+          1,
+          0.3
+        ],
+        [
+          "aceB",
+          1,
+          0.3
+        ],
+        [
+          "aceK",
+          1,
+          0.3
+        ],
+        [
+          "yubB",
+          1,
+          0.3
+        ],
+        [
+          "yubE",
+          1,
+          0.3
+        ],
+        [
+          "group_10102",
+          1,
+          0.3
+        ],
+        [
+          "group_10103",
+          1,
+          0.3
+        ],
+        [
+          "group_10104",
+          1,
+          0.3
+        ],
+        [
+          "group_10105",
+          1,
+          0.3
+        ],
+        [
+          "group_10106",
+          1,
+          0.3
+        ],
+        [
+          "group_10107",
+          1,
+          0.3
+        ],
+        [
+          "group_10108",
+          1,
+          0.3
+        ],
+        [
+          "group_10109",
+          1,
+          0.3
+        ],
+        [
+          "group_10303",
+          1,
+          0.3
+        ],
+        [
+          "group_10304",
+          1,
+          0.3
+        ],
+        [
+          "group_10305",
+          1,
+          0.3
+        ],
+        [
+          "group_10306",
+          1,
+          0.3
+        ],
+        [
+          "group_10308",
+          1,
+          0.3
+        ],
+        [
+          "gpt",
+          1,
+          0.3
+        ],
+        [
+          "group_1016",
+          1,
+          0.3
+        ],
+        [
+          "group_10101",
+          1,
+          0.3
+        ],
+        [
+          "group_10295",
+          1,
+          0.3
+        ]
+      ]
+    },
+    "gentamicin": {
+      "mean_by_tier": {
+        "T1": 0.9499999284744263,
+        "T3_only": 9.357624267472553e-14,
+        "rest": 9.357621556967122e-14
+      },
+      "open_gt_0.5_outside_T1": 0,
+      "T1_closed_lt_0.5": 0,
+      "top_outside_T1": [
+        [
+          "zigA",
+          0,
+          0.0
+        ],
+        [
+          "zinT",
+          0,
+          0.0
+        ],
+        [
+          "zipA",
+          0,
+          0.0
+        ],
+        [
+          "zitB",
+          0,
+          0.0
+        ],
+        [
+          "zntA",
+          0,
+          0.0
+        ],
+        [
+          "zntB~~~corA",
+          0,
+          0.0
+        ],
+        [
+          "zntR",
+          0,
+          0.0
+        ],
+        [
+          "znuA",
+          0,
+          0.0
+        ],
+        [
+          "yvrE",
+          0,
+          0.0
+        ],
+        [
+          "yybH",
+          0,
+          0.0
+        ],
+        [
+          "zapA",
+          0,
+          0.0
+        ],
+        [
+          "zapB",
+          0,
+          0.0
+        ],
+        [
+          "zapC",
+          0,
+          0.0
+        ],
+        [
+          "zapD",
+          0,
+          0.0
+        ],
+        [
+          "zapE",
+          0,
+          0.0
+        ],
+        [
+          "zapG",
+          1,
+          0.0
+        ],
+        [
+          "yubL",
+          0,
+          0.0
+        ],
+        [
+          "yubM",
+          0,
+          0.0
+        ],
+        [
+          "yubO",
+          0,
+          0.0
+        ],
+        [
+          "yubP",
+          0,
+          0.0
+        ],
+        [
+          "yubQ",
+          0,
+          0.0
+        ],
+        [
+          "yurZ",
+          0,
+          0.0
+        ],
+        [
+          "yusV~~~fepC",
+          0,
+          0.0
+        ],
+        [
+          "yut",
+          0,
+          0.0
+        ],
+        [
+          "yubB",
+          1,
+          0.0
+        ]
+      ]
+    },
+    "imipenem": {
+      "mean_by_tier": {
+        "T1": 0.9499999284744263,
+        "T3_only": 0.29999998211860657,
+        "rest": 0.05000000819563866
+      },
+      "open_gt_0.5_outside_T1": 0,
+      "T1_closed_lt_0.5": 0,
+      "top_outside_T1": [
+        [
+          "group_10113",
+          1,
+          0.3
+        ],
+        [
+          "group_1008",
+          1,
+          0.3
+        ],
+        [
+          "group_10099",
+          1,
+          0.3
+        ],
+        [
+          "aceA",
+          1,
+          0.3
+        ],
+        [
+          "aceB",
+          1,
+          0.3
+        ],
+        [
+          "aceK",
+          1,
+          0.3
+        ],
+        [
+          "yubB",
+          1,
+          0.3
+        ],
+        [
+          "yubE",
+          1,
+          0.3
+        ],
+        [
+          "group_10102",
+          1,
+          0.3
+        ],
+        [
+          "group_10103",
+          1,
+          0.3
+        ],
+        [
+          "group_10104",
+          1,
+          0.3
+        ],
+        [
+          "group_10105",
+          1,
+          0.3
+        ],
+        [
+          "group_10106",
+          1,
+          0.3
+        ],
+        [
+          "group_10107",
+          1,
+          0.3
+        ],
+        [
+          "group_10108",
+          1,
+          0.3
+        ],
+        [
+          "group_10109",
+          1,
+          0.3
+        ],
+        [
+          "group_10303",
+          1,
+          0.3
+        ],
+        [
+          "group_10304",
+          1,
+          0.3
+        ],
+        [
+          "group_10305",
+          1,
+          0.3
+        ],
+        [
+          "group_10306",
+          1,
+          0.3
+        ],
+        [
+          "group_10308",
+          1,
+          0.3
+        ],
+        [
+          "gpt",
+          1,
+          0.3
+        ],
+        [
+          "group_1016",
+          1,
+          0.3
+        ],
+        [
+          "group_10101",
+          1,
+          0.3
+        ],
+        [
+          "group_10295",
+          1,
+          0.3
+        ]
+      ]
+    },
+    "levofloxacin": {
+      "mean_by_tier": {
+        "T1": 0.9499999284744263,
+        "T3_only": 0.29999998211860657,
+        "rest": 0.05000000819563866
+      },
+      "open_gt_0.5_outside_T1": 0,
+      "T1_closed_lt_0.5": 0,
+      "top_outside_T1": [
+        [
+          "group_10113",
+          1,
+          0.3
+        ],
+        [
+          "group_1008",
+          1,
+          0.3
+        ],
+        [
+          "group_10099",
+          1,
+          0.3
+        ],
+        [
+          "aceA",
+          1,
+          0.3
+        ],
+        [
+          "aceB",
+          1,
+          0.3
+        ],
+        [
+          "aceK",
+          1,
+          0.3
+        ],
+        [
+          "yubB",
+          1,
+          0.3
+        ],
+        [
+          "yubE",
+          1,
+          0.3
+        ],
+        [
+          "group_10102",
+          1,
+          0.3
+        ],
+        [
+          "group_10103",
+          1,
+          0.3
+        ],
+        [
+          "group_10104",
+          1,
+          0.3
+        ],
+        [
+          "group_10105",
+          1,
+          0.3
+        ],
+        [
+          "group_10106",
+          1,
+          0.3
+        ],
+        [
+          "group_10107",
+          1,
+          0.3
+        ],
+        [
+          "group_10108",
+          1,
+          0.3
+        ],
+        [
+          "group_10109",
+          1,
+          0.3
+        ],
+        [
+          "group_10303",
+          1,
+          0.3
+        ],
+        [
+          "group_10304",
+          1,
+          0.3
+        ],
+        [
+          "group_10305",
+          1,
+          0.3
+        ],
+        [
+          "group_10306",
+          1,
+          0.3
+        ],
+        [
+          "group_10308",
+          1,
+          0.3
+        ],
+        [
+          "gpt",
+          1,
+          0.3
+        ],
+        [
+          "group_1016",
+          1,
+          0.3
+        ],
+        [
+          "group_10101",
+          1,
+          0.3
+        ],
+        [
+          "group_10295",
+          1,
+          0.3
+        ]
+      ]
+    },
+    "meropenem": {
+      "mean_by_tier": {
+        "T1": 0.9499999284744263,
+        "T3_only": 0.29999998211860657,
+        "rest": 0.05000000819563866
+      },
+      "open_gt_0.5_outside_T1": 0,
+      "T1_closed_lt_0.5": 0,
+      "top_outside_T1": [
+        [
+          "group_10113",
+          1,
+          0.3
+        ],
+        [
+          "group_1008",
+          1,
+          0.3
+        ],
+        [
+          "group_10099",
+          1,
+          0.3
+        ],
+        [
+          "aceA",
+          1,
+          0.3
+        ],
+        [
+          "aceB",
+          1,
+          0.3
+        ],
+        [
+          "aceK",
+          1,
+          0.3
+        ],
+        [
+          "yubB",
+          1,
+          0.3
+        ],
+        [
+          "yubE",
+          1,
+          0.3
+        ],
+        [
+          "group_10102",
+          1,
+          0.3
+        ],
+        [
+          "group_10103",
+          1,
+          0.3
+        ],
+        [
+          "group_10104",
+          1,
+          0.3
+        ],
+        [
+          "group_10105",
+          1,
+          0.3
+        ],
+        [
+          "group_10106",
+          1,
+          0.3
+        ],
+        [
+          "group_10107",
+          1,
+          0.3
+        ],
+        [
+          "group_10108",
+          1,
+          0.3
+        ],
+        [
+          "group_10109",
+          1,
+          0.3
+        ],
+        [
+          "group_10303",
+          1,
+          0.3
+        ],
+        [
+          "group_10304",
+          1,
+          0.3
+        ],
+        [
+          "group_10305",
+          1,
+          0.3
+        ],
+        [
+          "group_10306",
+          1,
+          0.3
+        ],
+        [
+          "group_10308",
+          1,
+          0.3
+        ],
+        [
+          "gpt",
+          1,
+          0.3
+        ],
+        [
+          "group_1016",
+          1,
+          0.3
+        ],
+        [
+          "group_10101",
+          1,
+          0.3
+        ],
+        [
+          "group_10295",
+          1,
+          0.3
+        ]
+      ]
+    },
+    "nitrofurantoin": {
+      "mean_by_tier": {
+        "T1": 0.9499999284744263,
+        "T3_only": 9.357624267472553e-14,
+        "rest": 9.357621556967122e-14
+      },
+      "open_gt_0.5_outside_T1": 0,
+      "T1_closed_lt_0.5": 0,
+      "top_outside_T1": [
+        [
+          "zigA",
+          0,
+          0.0
+        ],
+        [
+          "zinT",
+          0,
+          0.0
+        ],
+        [
+          "zipA",
+          0,
+          0.0
+        ],
+        [
+          "zitB",
+          0,
+          0.0
+        ],
+        [
+          "zntA",
+          0,
+          0.0
+        ],
+        [
+          "zntB~~~corA",
+          0,
+          0.0
+        ],
+        [
+          "zntR",
+          0,
+          0.0
+        ],
+        [
+          "znuA",
+          0,
+          0.0
+        ],
+        [
+          "yvrE",
+          0,
+          0.0
+        ],
+        [
+          "yybH",
+          0,
+          0.0
+        ],
+        [
+          "zapA",
+          0,
+          0.0
+        ],
+        [
+          "zapB",
+          0,
+          0.0
+        ],
+        [
+          "zapC",
+          0,
+          0.0
+        ],
+        [
+          "zapD",
+          0,
+          0.0
+        ],
+        [
+          "zapE",
+          0,
+          0.0
+        ],
+        [
+          "zapG",
+          1,
+          0.0
+        ],
+        [
+          "yubL",
+          0,
+          0.0
+        ],
+        [
+          "yubM",
+          0,
+          0.0
+        ],
+        [
+          "yubO",
+          0,
+          0.0
+        ],
+        [
+          "yubP",
+          0,
+          0.0
+        ],
+        [
+          "yubQ",
+          0,
+          0.0
+        ],
+        [
+          "yurZ",
+          0,
+          0.0
+        ],
+        [
+          "yusV~~~fepC",
+          0,
+          0.0
+        ],
+        [
+          "yut",
+          0,
+          0.0
+        ],
+        [
+          "yubB",
+          1,
+          0.0
+        ]
+      ]
+    },
+    "piperacillin_tazobactam": {
+      "mean_by_tier": {
+        "T1": 0.9499999284744263,
+        "T3_only": 0.29999998211860657,
+        "rest": 0.05000000819563866
+      },
+      "open_gt_0.5_outside_T1": 0,
+      "T1_closed_lt_0.5": 0,
+      "top_outside_T1": [
+        [
+          "group_10113",
+          1,
+          0.3
+        ],
+        [
+          "group_1008",
+          1,
+          0.3
+        ],
+        [
+          "group_10099",
+          1,
+          0.3
+        ],
+        [
+          "aceA",
+          1,
+          0.3
+        ],
+        [
+          "aceB",
+          1,
+          0.3
+        ],
+        [
+          "aceK",
+          1,
+          0.3
+        ],
+        [
+          "yubB",
+          1,
+          0.3
+        ],
+        [
+          "yubE",
+          1,
+          0.3
+        ],
+        [
+          "group_10102",
+          1,
+          0.3
+        ],
+        [
+          "group_10103",
+          1,
+          0.3
+        ],
+        [
+          "group_10104",
+          1,
+          0.3
+        ],
+        [
+          "group_10105",
+          1,
+          0.3
+        ],
+        [
+          "group_10106",
+          1,
+          0.3
+        ],
+        [
+          "group_10107",
+          1,
+          0.3
+        ],
+        [
+          "group_10108",
+          1,
+          0.3
+        ],
+        [
+          "group_10109",
+          1,
+          0.3
+        ],
+        [
+          "group_10303",
+          1,
+          0.3
+        ],
+        [
+          "group_10304",
+          1,
+          0.3
+        ],
+        [
+          "group_10305",
+          1,
+          0.3
+        ],
+        [
+          "group_10306",
+          1,
+          0.3
+        ],
+        [
+          "group_10308",
+          1,
+          0.3
+        ],
+        [
+          "gpt",
+          1,
+          0.3
+        ],
+        [
+          "group_1016",
+          1,
+          0.3
+        ],
+        [
+          "group_10101",
+          1,
+          0.3
+        ],
+        [
+          "group_10295",
+          1,
+          0.3
+        ]
+      ]
+    },
+    "tetracycline": {
+      "mean_by_tier": {
+        "T1": 0.9499999284744263,
+        "T3_only": 0.29999998211860657,
+        "rest": 0.05000000819563866
+      },
+      "open_gt_0.5_outside_T1": 0,
+      "T1_closed_lt_0.5": 0,
+      "top_outside_T1": [
+        [
+          "group_10113",
+          1,
+          0.3
+        ],
+        [
+          "group_1008",
+          1,
+          0.3
+        ],
+        [
+          "group_10099",
+          1,
+          0.3
+        ],
+        [
+          "aceA",
+          1,
+          0.3
+        ],
+        [
+          "aceB",
+          1,
+          0.3
+        ],
+        [
+          "aceK",
+          1,
+          0.3
+        ],
+        [
+          "yubB",
+          1,
+          0.3
+        ],
+        [
+          "yubE",
+          1,
+          0.3
+        ],
+        [
+          "group_10102",
+          1,
+          0.3
+        ],
+        [
+          "group_10103",
+          1,
+          0.3
+        ],
+        [
+          "group_10104",
+          1,
+          0.3
+        ],
+        [
+          "group_10105",
+          1,
+          0.3
+        ],
+        [
+          "group_10106",
+          1,
+          0.3
+        ],
+        [
+          "group_10107",
+          1,
+          0.3
+        ],
+        [
+          "group_10108",
+          1,
+          0.3
+        ],
+        [
+          "group_10109",
+          1,
+          0.3
+        ],
+        [
+          "group_10303",
+          1,
+          0.3
+        ],
+        [
+          "group_10304",
+          1,
+          0.3
+        ],
+        [
+          "group_10305",
+          1,
+          0.3
+        ],
+        [
+          "group_10306",
+          1,
+          0.3
+        ],
+        [
+          "group_10308",
+          1,
+          0.3
+        ],
+        [
+          "gpt",
+          1,
+          0.3
+        ],
+        [
+          "group_1016",
+          1,
+          0.3
+        ],
+        [
+          "group_10101",
+          1,
+          0.3
+        ],
+        [
+          "group_10295",
+          1,
+          0.3
+        ]
+      ]
+    },
+    "tobramycin": {
+      "mean_by_tier": {
+        "T1": 0.9499999284744263,
+        "T3_only": 0.29999998211860657,
+        "rest": 0.05000000819563866
+      },
+      "open_gt_0.5_outside_T1": 0,
+      "T1_closed_lt_0.5": 0,
+      "top_outside_T1": [
+        [
+          "group_10113",
+          1,
+          0.3
+        ],
+        [
+          "group_1008",
+          1,
+          0.3
+        ],
+        [
+          "group_10099",
+          1,
+          0.3
+        ],
+        [
+          "aceA",
+          1,
+          0.3
+        ],
+        [
+          "aceB",
+          1,
+          0.3
+        ],
+        [
+          "aceK",
+          1,
+          0.3
+        ],
+        [
+          "yubB",
+          1,
+          0.3
+        ],
+        [
+          "yubE",
+          1,
+          0.3
+        ],
+        [
+          "group_10102",
+          1,
+          0.3
+        ],
+        [
+          "group_10103",
+          1,
+          0.3
+        ],
+        [
+          "group_10104",
+          1,
+          0.3
+        ],
+        [
+          "group_10105",
+          1,
+          0.3
+        ],
+        [
+          "group_10106",
+          1,
+          0.3
+        ],
+        [
+          "group_10107",
+          1,
+          0.3
+        ],
+        [
+          "group_10108",
+          1,
+          0.3
+        ],
+        [
+          "group_10109",
+          1,
+          0.3
+        ],
+        [
+          "group_10303",
+          1,
+          0.3
+        ],
+        [
+          "group_10304",
+          1,
+          0.3
+        ],
+        [
+          "group_10305",
+          1,
+          0.3
+        ],
+        [
+          "group_10306",
+          1,
+          0.3
+        ],
+        [
+          "group_10308",
+          1,
+          0.3
+        ],
+        [
+          "gpt",
+          1,
+          0.3
+        ],
+        [
+          "group_1016",
+          1,
+          0.3
+        ],
+        [
+          "group_10101",
+          1,
+          0.3
+        ],
+        [
+          "group_10295",
+          1,
+          0.3
+        ]
+      ]
+    },
+    "trimethoprim_sulfamethoxazole": {
+      "mean_by_tier": {
+        "T1": 0.9499999284744263,
+        "T3_only": 9.357624267472553e-14,
+        "rest": 9.357621556967122e-14
+      },
+      "open_gt_0.5_outside_T1": 0,
+      "T1_closed_lt_0.5": 0,
+      "top_outside_T1": [
+        [
+          "zigA",
+          0,
+          0.0
+        ],
+        [
+          "zinT",
+          0,
+          0.0
+        ],
+        [
+          "zipA",
+          0,
+          0.0
+        ],
+        [
+          "zitB",
+          0,
+          0.0
+        ],
+        [
+          "zntA",
+          0,
+          0.0
+        ],
+        [
+          "zntB~~~corA",
+          0,
+          0.0
+        ],
+        [
+          "zntR",
+          0,
+          0.0
+        ],
+        [
+          "znuA",
+          0,
+          0.0
+        ],
+        [
+          "yvrE",
+          0,
+          0.0
+        ],
+        [
+          "yybH",
+          0,
+          0.0
+        ],
+        [
+          "zapA",
+          0,
+          0.0
+        ],
+        [
+          "zapB",
+          0,
+          0.0
+        ],
+        [
+          "zapC",
+          0,
+          0.0
+        ],
+        [
+          "zapD",
+          0,
+          0.0
+        ],
+        [
+          "zapE",
+          0,
+          0.0
+        ],
+        [
+          "zapG",
+          1,
+          0.0
+        ],
+        [
+          "yubL",
+          0,
+          0.0
+        ],
+        [
+          "yubM",
+          0,
+          0.0
+        ],
+        [
+          "yubO",
+          0,
+          0.0
+        ],
+        [
+          "yubP",
+          0,
+          0.0
+        ],
+        [
+          "yubQ",
+          0,
+          0.0
+        ],
+        [
+          "yurZ",
+          0,
+          0.0
+        ],
+        [
+          "yusV~~~fepC",
+          0,
+          0.0
+        ],
+        [
+          "yut",
+          0,
+          0.0
+        ],
+        [
+          "yubB",
+          1,
+          0.0
+        ]
+      ]
+    }
+  },
+  "mask_t1_drugs": [
+    "ampicillin_sulbactam",
+    "cefazolin",
+    "cefoxitin",
+    "gentamicin",
+    "nitrofurantoin",
+    "trimethoprim_sulfamethoxazole"
+  ]
+}
