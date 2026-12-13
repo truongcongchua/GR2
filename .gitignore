@@ -1,0 +1,277 @@
+# ============================================================
+# Repo nghiên cứu deep learning + tin sinh (Klebsiella MIC)
+# Nguyên tắc: git chỉ giữ code, cấu hình, tài liệu và bảng nhỏ
+# (split, nhãn, kết quả tổng hợp). Dữ liệu genome, trung gian lớn,
+# checkpoint và log không đưa vào git.
+# ============================================================
+
+# ---------- Python ----------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+
+# ---------- Môi trường ----------
+.venv/
+venv/
+env/
+.conda/
+# environment.yml được giữ lại; bản đóng băng chi tiết thì tùy chọn
+# (docs/gr2-conda-explicit.txt và docs/gr2-pip-freeze.txt đang được giữ)
+
+# ---------- Jupyter ----------
+.ipynb_checkpoints/
+*.nbconvert.ipynb
+
+# ---------- IDE, hệ điều hành ----------
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+.directory
+
+# ---------- Bí mật, khóa API ----------
+.env
+.env.*
+*.pem
+*.key
+credentials*.json
+secrets*
+
+# ---------- Công cụ Claude Code (cục bộ) ----------
+.claude/
+
+# ---------- Checkpoint và trọng số mô hình ----------
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+*.pkl
+*.pickle
+*.joblib
+*.h5
+*.hdf5
+*.bin
+best.pt
+last.pt
+
+# ---------- Mảng số lớn ----------
+*.npy
+*.npz
+*.parquet
+*.feather
+# ngoại lệ: bảng đặc trưng thuốc nhỏ, cần để chạy lại
+!mic_gnn/multidrug/drug_features.npz
+
+# ---------- Theo dõi thí nghiệm ----------
+wandb/
+mlruns/
+runs/**/events.out.tfevents.*
+tensorboard/
+lightning_logs/
+*.tfevents.*
+outputs/
+multirun/
+
+# ---------- Log và tiến trình ----------
+*.log
+nohup.out
+*.out
+*.err
+slurm-*.out
+logs/
+tmp/
+temp/
+scratch/
+.cache/
+
+# ---------- Kết quả chạy mô hình ----------
+# Giữ: results.json, analysis.md, REPORT.md, config.json, bảng tổng hợp nhỏ.
+# Bỏ: thư mục checkpoint theo seed chỉ chứa best.pt/history (đã chặn bởi *.pt)
+# Bỏ: dự đoán từng cặp (lớn, tái tạo được từ checkpoint).
+**/predictions.tsv
+**/predictions*.tsv
+**/attention_top.tsv
+**/history.tsv
+
+# ---------- Dữ liệu genome thô và định dạng trình tự ----------
+*.fna
+*.fa
+*.fasta
+*.fsa
+*.ffn
+*.faa
+*.fna.gz
+*.fa.gz
+*.fasta.gz
+*.gbk
+*.gbff
+*.gff
+*.gff3
+*.gtf
+*.sqn
+*.tbl
+*.embl
+*.2bit
+
+# ---------- Đọc giải trình tự và căn chỉnh ----------
+*.fastq
+*.fastq.gz
+*.fq
+*.fq.gz
+*.sra
+*.bam
+*.bai
+*.cram
+*.crai
+*.sam
+*.vcf
+*.vcf.gz
+*.bcf
+*.tbi
+*.csi
+*.bed.gz
+
+# ---------- Chỉ mục và cơ sở dữ liệu của công cụ ----------
+*.msh
+*.nhr
+*.nin
+*.nsq
+*.nog
+*.nsd
+*.nsi
+*.nal
+*.pdb
+*.phr
+*.pin
+*.psq
+*.dmnd
+*.mmi
+*.fai
+*.amb
+*.ann
+*.bwt
+*.pac
+*.sa
+blastdb/
+db/
+
+# ---------- Đầu ra của công cụ tin sinh (thư mục lớn, tái tạo được) ----------
+# Kleborate, Bakta, AMRFinderPlus, Panaroo, Mash, BLASTp, STRING
+mic_gnn/genome_processing/**/bakta*/
+mic_gnn/genome_processing/**/amrfinder*/
+mic_gnn/genome_processing/**/kleborate*/
+mic_gnn/genome_processing/**/mash*/
+mic_gnn/genome_processing/**/genomes/
+mic_gnn/genome_processing/**/fasta/
+mic_gnn/gene_family/**/panaroo*/
+mic_gnn/gene_family/**/blast*/
+mic_gnn/gene_family/**/reference*/
+mic_gnn/protein_inventory/**/*.tsv.gz
+mic_gnn/protein_inventory/**/*.fasta
+panaroo_output/
+final_graph.gml
+*.gml
+gene_presence_absence*
+pan_genome_reference*
+
+# ---------- Đồ thị và đặc trưng đã dựng (tái tạo bằng script) ----------
+mic_gnn/multidrug/ctx_*/
+mic_gnn/context_graph/**/graphs/
+mic_gnn/context_graph/**/*graph*.pt
+protein_graphs.pt
+*.gpickle
+*.graphml
+
+# ---------- Dữ liệu nguồn lớn và nén ----------
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.gz
+*.bz2
+*.xz
+*.7z
+*.rar
+*.zst
+
+# ---------- Tài liệu tham khảo dạng nhị phân (giữ ngoài git) ----------
+*.pdf
+*.docx
+*.pptx
+*.xlsx
+*.xls
+# ngoại lệ: bảng nguồn nhỏ đã dùng để xây nhãn
+!mic_gnn/data/sources/source_table_S3.xlsx
+
+# ---------- Hình ảnh sinh ra khi chạy ----------
+# Sơ đồ nguồn (.drawio) vẫn được giữ; ảnh xuất ra thì không.
+*.png
+*.jpg
+*.jpeg
+*.svg
+*.gif
+*.tiff
+!docs/diagrams/*.png
+!docs/diagrams/*.svg
+
+# ---------- Giữ lại (ghi chú, không phải mẫu bỏ qua) ----------
+# Các thư mục sau cần được theo dõi vì nhỏ và cần cho tái lập:
+#   mic_gnn/data/splits/       danh sách mẫu theo từng split
+#   mic_gnn/data/targets/      nhãn MIC, ngưỡng S/I/R, quy tắc tiền xử lý
+#   mic_gnn/data/manifests/    manifest mẫu
+#   docs/                      tài liệu kế hoạch và báo cáo
+#   environment.yml            môi trường
+
+# ============================================================
+# Bổ sung sau khi quét thư mục thực tế
+# ============================================================
+
+# ---------- Môi trường conda đặt trong dự án (hàng chục nghìn file) ----------
+# Giữ env_*_explicit.txt để dựng lại môi trường.
+mic_gnn/genome_processing/env_amr/
+mic_gnn/genome_processing/env_core/
+mic_gnn/genome_processing/env_kleborate/
+**/env_*/
+conda-meta/
+pkgs/
+
+# ---------- Cơ sở dữ liệu công cụ và kết quả annotation ----------
+mic_gnn/genome_processing/db/
+mic_gnn/genome_processing/annotation_amr/
+mic_gnn/genome_processing/species_qc/
+mic_gnn/genome_processing/*.lock
+mic_gnn/genome_processing/mash_pairs_*.tsv
+
+# ---------- Bảng trung gian lớn (tái tạo được bằng script) ----------
+baselines/m6_variant_features*/
+baselines/m6_*_seed42_44/
+baselines/m6_composition_diagnostics_trainval/
+baselines/presence_seed42/
+mic_gnn/protein_inventory/inventory_v*/
+mic_gnn/gene_family/panaroo_*/
+mic_gnn/shared_encoder/**/family_hits.tsv
+mic_gnn/shared_encoder/**/hits.tsv
+mic_gnn/shared_encoder/**/embeddings/
+mic_gnn/shared_encoder/**/features/
+# ---- bảng rất lớn còn sót ----
+mic_gnn/graph_model/completed_snapshot/
+mic_gnn/protein_inventory/amr_shards/
+
+# ---------- Bản sao dữ liệu để tải lên Modal (tạo lại bằng modal_pm/upload.sh) ----------
+mic_gnn/multidrug/modal_pm/stage/

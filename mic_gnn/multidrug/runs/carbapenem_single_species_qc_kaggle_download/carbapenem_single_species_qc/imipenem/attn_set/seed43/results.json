@@ -1,0 +1,85 @@
+{
+  "config": "attn_set",
+  "pooling": "attn",
+  "context": "set_only",
+  "drug_representation": "onehot",
+  "seed": 43,
+  "best_epoch": 12,
+  "epochs_run": 32,
+  "seconds": 191.15671699500035,
+  "parameters": 341972,
+  "metrics": {
+    "train": {
+      "macro_nll": 0.5049100518226624,
+      "macro_nll_excluding_mostly_censored": 0.5049100518226624,
+      "micro_nll": 0.5049100518226624,
+      "pairs": 1141,
+      "macro_exact_mae_log2": 1.8530521392822266,
+      "macro_exact_EA": 0.45121949911117554,
+      "drugs_in_exact_macro": 1,
+      "per_drug": {
+        "imipenem": {
+          "samples": 1141,
+          "nll": 0.5049100518226624,
+          "exact_samples": 164,
+          "exact_mae_log2": 1.8530521392822266,
+          "exact_rmse_log2": 2.772925853729248,
+          "exact_EA": 0.45121949911117554,
+          "censored_bound_agreement": 0.9672466516494751,
+          "censored_mean_bound_violation_log2": 0.1396886259317398,
+          "nll_by_kind": {
+            "0": 2.1538548469543457,
+            "1": 0.14869046211242676,
+            "2": 0.4248456358909607
+          }
+        }
+      }
+    },
+    "validation": {
+      "macro_nll": 0.4524361193180084,
+      "macro_nll_excluding_mostly_censored": 0.4524361193180084,
+      "micro_nll": 0.4524361193180084,
+      "pairs": 164,
+      "macro_exact_mae_log2": null,
+      "macro_exact_EA": null,
+      "drugs_in_exact_macro": 0,
+      "per_drug": {
+        "imipenem": {
+          "samples": 164,
+          "nll": 0.4524361193180084,
+          "exact_samples": 12,
+          "exact_mae_log2": 1.5481696128845215,
+          "exact_rmse_log2": 2.264660120010376,
+          "exact_EA": 0.5,
+          "censored_bound_agreement": 0.9407894611358643,
+          "censored_mean_bound_violation_log2": 0.2891111969947815,
+          "nll_by_kind": {
+            "0": 2.0382025241851807,
+            "1": 0.16912202537059784,
+            "2": 1.17056143283844
+          }
+        }
+      }
+    }
+  },
+  "context_stats": {},
+  "attention": {
+    "imipenem": {
+      "attention_mass_on_context_nodes": 0.15641709594283162,
+      "context_node_fraction": 0.12036197237306978,
+      "attention_mass_on_amr_nodes": 0.05780255509981965,
+      "amr_node_fraction": 0.0020829812213977255,
+      "attention_mass_on_mge_nodes": 0.02421935068488848,
+      "top1_labels_in_context": [
+        [
+          "blaKPC-2",
+          35
+        ],
+        [
+          "blaKPC-3",
+          2
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,79 @@
+
+## 1. ST composition
+exploratory_lineage_st_seed42 train 1140 n_ST 45 top [('ST307', 575), ('ST258', 401), ('ST45', 27), ('ST37', 26), ('ST2975', 16)] 
+exploratory_lineage_st_seed42 validation 163 n_ST 8 top [('ST16', 87), ('ST15', 55), ('ST20', 10), ('ST133', 4), ('ST1412', 3)] ST also in train: 0
+exploratory_lineage_st_seed42 test 327 n_ST 96 top [('ST280', 27), ('ST13', 23), ('ST147', 22), ('ST17', 20), ('ST14', 16)] ST also in train: 0
+exploratory_species_qc_seed42 train 1144 n_ST 79 top [('ST307', 548), ('ST258', 272), ('ST16', 78), ('ST15', 43), ('ST147', 20)] 
+exploratory_species_qc_seed42 validation 164 n_ST 19 top [('ST258', 103), ('ST280', 27), ('ST405', 10), ('ST307', 3), ('ST3792', 3)] ST also in train: 119
+exploratory_species_qc_seed42 test 328 n_ST 93 top [('ST258', 26), ('ST307', 24), ('ST13', 21), ('ST45', 17), ('ST37', 14)] ST also in train: 185
+
+## 2. % R per drug x environment
+drug	ST307	ST258	other_train	other_validation	other_test
+amikacin	1%	43%	5%	1%	3%
+ampicillin	100%	100%	99%	99%	99%
+ampicillin_sulbactam	100%	100%	82%	93%	83%
+aztreonam	92%	98%	63%	86%	76%
+cefazolin	100%	100%	79%	94%	85%
+cefepime	61%	88%	64%	80%	62%
+cefoxitin	74%	79%	25%	25%	23%
+ceftazidime	100%	100%	67%	91%	80%
+ceftriaxone	100%	100%	78%	96%	86%
+cefuroxime_sodium	100%	99%	79%	95%	82%
+ciprofloxacin	100%	100%	60%	92%	64%
+gentamicin	66%	16%	45%	21%	43%
+imipenem	34%	59%	10%	4%	6%
+levofloxacin	100%	100%	40%	88%	32%
+meropenem	36%	62%	9%	4%	6%
+nitrofurantoin	98%	100%	82%	91%	81%
+piperacillin_tazobactam	85%	92%	45%	48%	39%
+tetracycline	59%	18%	63%	62%	66%
+tobramycin	23%	97%	49%	49%	52%
+trimethoprim_sulfamethoxazole	77%	82%	66%	83%	67%
+
+## 3. P(R | mechanism) per environment
+drug	mech	ST307	ST258	other_train	other_validation	other_test
+meropenem	+	95% (n=190)	96% (n=241)	67% (n=15)	38% (n=13)	67% (n=21)
+meropenem	-	5% (n=360)	4% (n=142)	3% (n=146)	1% (n=149)	2% (n=303)
+ceftazidime	+	100% (n=570)	100% (n=291)	88% (n=106)	94% (n=145)	95% (n=217)
+ceftazidime	-	-	98% (n=110)	19% (n=47)	60% (n=15)	42% (n=88)
+ciprofloxacin	+	100% (n=575)	100% (n=401)	95% (n=61)	100% (n=141)	100% (n=75)
+ciprofloxacin	-	-	-	38% (n=98)	29% (n=17)	52% (n=225)
+tobramycin	+	36% (n=247)	98% (n=272)	89% (n=70)	91% (n=55)	95% (n=135)
+tobramycin	-	1% (n=159)	94% (n=113)	3% (n=61)	4% (n=51)	4% (n=121)
+gentamicin	+	99% (n=365)	90% (n=41)	92% (n=78)	89% (n=36)	94% (n=137)
+gentamicin	-	4% (n=198)	7% (n=336)	2% (n=85)	2% (n=126)	3% (n=174)
+amikacin	+	4% (n=72)	49% (n=123)	7% (n=68)	1% (n=103)	6% (n=157)
+amikacin	-	0% (n=485)	31% (n=64)	3% (n=95)	0% (n=57)	0% (n=163)
+tetracycline	+	89% (n=240)	92% (n=26)	98% (n=89)	98% (n=92)	98% (n=169)
+tetracycline	-	34% (n=274)	12% (n=322)	19% (n=72)	7% (n=60)	26% (n=137)
+trimethoprim_sulfamethoxazole	+	99% (n=307)	99% (n=303)	98% (n=105)	100% (n=135)	97% (n=203)
+trimethoprim_sulfamethoxazole	-	51% (n=268)	30% (n=98)	8% (n=59)	4% (n=28)	17% (n=124)
+
+## 4. Elements enriched in ST258 & R & mechanism-negative (vs non-ST258 S)
+tobramycin 106 [('ompK35_E42RfsTer47', 1.0, 0.0), ('oqxB', 0.99, 0.18), ('blaSHV-12', 0.75, 0.02), ('aadA2', 0.68, 0.08), ('arsB', 0.94, 0.34), ('arsA', 0.94, 0.34)]
+ceftazidime 108 [('ompK35_E42RfsTer47', 1.0, 0.02), ('gyrA_S83I', 1.0, 0.09), ('parC_S80I', 1.0, 0.11), ("aac(6')-Ib", 0.78, 0.01), ('blaSHV-12', 0.73, 0.02), ('catA1', 0.64, 0.02)]
+amikacin 20 [('ompK35_E42RfsTer47', 1.0, 0.0), ('catA1', 0.9, 0.03), ('aadA2', 0.95, 0.13), ('blaSHV-12', 0.8, 0.02), ('oqxB', 0.95, 0.2), ('dfrA12', 0.85, 0.14)]
+
+## 5. Coverage ratio (copy-number proxy) vs log2 MIC lower bound, train of species_qc split
+carbapenemase meropenem all n 398 median ratio 1.12 rho -0.04
+carbapenemase imipenem all n 397 median ratio 1.13 rho -0.05
+carbapenemase meropenem ST258 n 194 median ratio 1.22 rho 0.08
+carbapenemase imipenem ST258 n 194 median ratio 1.22 rho 0.05
+carbapenemase meropenem ST307 n 171 median ratio 1.0 rho -0.07
+carbapenemase imipenem ST307 n 171 median ratio 1.0 rho -0.09
+carbapenemase meropenem otherST n 33 median ratio 0.99 rho -0.05
+carbapenemase imipenem otherST n 32 median ratio 1.02 rho -0.03
+blaCTX-M ceftazidime all n 714 median ratio 2.1 rho 0.1
+blaCTX-M cefepime all n 659 median ratio 2.09 rho -0.19
+blaCTX-M ceftazidime ST307 n 506 median ratio 2.51 rho 0.07
+blaCTX-M cefepime ST307 n 467 median ratio 2.5 rho -0.12
+blaCTX-M ceftazidime otherST n 198 median ratio 1.24 rho -0.01
+blaCTX-M cefepime otherST n 183 median ratio 1.23 rho -0.05
+aac(6')-Ib* tobramycin all n 424 median ratio 2.98 rho 0.06
+aac(6')-Ib* amikacin all n 424 median ratio 2.98 rho 0.64
+aac(6')-Ib* tobramycin ST258 n 188 median ratio 8.9 rho -0.2
+aac(6')-Ib* amikacin ST258 n 188 median ratio 8.9 rho -0.15
+aac(6')-Ib* tobramycin ST307 n 79 median ratio 2.08 rho 0.32
+aac(6')-Ib* amikacin ST307 n 79 median ratio 2.08 rho 0.62
+aac(6')-Ib* tobramycin otherST n 157 median ratio 1.21 rho 0.16
+aac(6')-Ib* amikacin otherST n 157 median ratio 1.21 rho 0.29

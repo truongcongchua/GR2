@@ -1,0 +1,322 @@
+{
+  "configs": {
+    "meanmax_set": [
+      "meanmax",
+      "set_only",
+      "onehot"
+    ],
+    "attn_set": [
+      "attn",
+      "set_only",
+      "onehot"
+    ],
+    "attn_noedges": [
+      "attn",
+      "no_edges",
+      "onehot"
+    ],
+    "attn_shuffled": [
+      "attn",
+      "shuffled",
+      "onehot"
+    ],
+    "attn_real": [
+      "attn",
+      "real",
+      "onehot"
+    ],
+    "meanmax_real": [
+      "meanmax",
+      "real",
+      "onehot"
+    ],
+    "attn_real_group": [
+      "attn",
+      "real",
+      "group"
+    ],
+    "attn_real_mol": [
+      "attn",
+      "real",
+      "mol"
+    ],
+    "gate1_noedges": [
+      "attn",
+      "no_edges",
+      "onehot"
+    ],
+    "gate2ir_noedges": [
+      "attn",
+      "no_edges",
+      "onehot"
+    ],
+    "gate1_shuffled": [
+      "attn",
+      "shuffled",
+      "onehot"
+    ],
+    "gate2ir_shuffled": [
+      "attn",
+      "shuffled",
+      "onehot"
+    ],
+    "gate1_real": [
+      "attn",
+      "real",
+      "onehot"
+    ],
+    "gate2ir_real": [
+      "attn",
+      "real",
+      "onehot"
+    ],
+    "attn_set_mol": [
+      "attn",
+      "set_only",
+      "mol"
+    ],
+    "attn_set_molid": [
+      "attn",
+      "set_only",
+      "molid"
+    ],
+    "mlgcn_class": [
+      "attn",
+      "set_only",
+      "molid"
+    ],
+    "mlgcn_shuffled": [
+      "attn",
+      "set_only",
+      "molid"
+    ],
+    "mlgcn_learned": [
+      "attn",
+      "set_only",
+      "molid"
+    ],
+    "attn_set_pm": [
+      "attn",
+      "set_only",
+      "onehot"
+    ],
+    "gate2ir_noedges_pm": [
+      "attn",
+      "no_edges",
+      "onehot"
+    ],
+    "gate2ir_real_pm": [
+      "attn",
+      "real",
+      "onehot"
+    ],
+    "gate2ir_shuffled_pm": [
+      "attn",
+      "shuffled",
+      "onehot"
+    ],
+    "attn_set_molid_pm": [
+      "attn",
+      "set_only",
+      "molid"
+    ],
+    "mlgcn_class_pm": [
+      "attn",
+      "set_only",
+      "molid"
+    ],
+    "mlgcn_shuffled_pm": [
+      "attn",
+      "set_only",
+      "molid"
+    ]
+  },
+  "extra": {
+    "gate1_noedges": {
+      "fusion": "gated",
+      "ctx_layers": 1,
+      "ctx_alpha": 0.0
+    },
+    "gate2ir_noedges": {
+      "fusion": "gated",
+      "ctx_layers": 2,
+      "ctx_alpha": 0.2
+    },
+    "gate1_shuffled": {
+      "fusion": "gated",
+      "ctx_layers": 1,
+      "ctx_alpha": 0.0
+    },
+    "gate2ir_shuffled": {
+      "fusion": "gated",
+      "ctx_layers": 2,
+      "ctx_alpha": 0.2
+    },
+    "gate1_real": {
+      "fusion": "gated",
+      "ctx_layers": 1,
+      "ctx_alpha": 0.0
+    },
+    "gate2ir_real": {
+      "fusion": "gated",
+      "ctx_layers": 2,
+      "ctx_alpha": 0.2
+    },
+    "mlgcn_class": {
+      "drug_graph_spec": "class"
+    },
+    "mlgcn_shuffled": {
+      "drug_graph_spec": "class_shuffled"
+    },
+    "mlgcn_learned": {
+      "drug_graph_spec": "learned"
+    },
+    "attn_set_pm": {
+      "point": true
+    },
+    "gate2ir_noedges_pm": {
+      "fusion": "gated",
+      "ctx_layers": 2,
+      "ctx_alpha": 0.2,
+      "point": true
+    },
+    "gate2ir_real_pm": {
+      "fusion": "gated",
+      "ctx_layers": 2,
+      "ctx_alpha": 0.2,
+      "point": true
+    },
+    "gate2ir_shuffled_pm": {
+      "fusion": "gated",
+      "ctx_layers": 2,
+      "ctx_alpha": 0.2,
+      "point": true
+    },
+    "attn_set_molid_pm": {
+      "point": true
+    },
+    "mlgcn_class_pm": {
+      "drug_graph_spec": "class",
+      "point": true
+    },
+    "mlgcn_shuffled_pm": {
+      "drug_graph_spec": "class_shuffled",
+      "point": true
+    }
+  },
+  "drug_graph_shuffle_seed": 0,
+  "args": {
+    "inputs": "/media/data3/users/luongdth/KLEBSIELLA/mic_gnn/shared_encoder/exploratory_seed42",
+    "context": "mic_gnn/multidrug/ctx_r5_seed42",
+    "output": "mic_gnn/multidrug/runs/point_species_qc",
+    "device": "cuda:0",
+    "configs": "['attn_set_pm', 'gate2ir_noedges_pm', 'gate2ir_real_pm', 'gate2ir_shuffled_pm', 'attn_set_molid_pm', 'mlgcn_class_pm', 'mlgcn_shuffled_pm']",
+    "seeds": "[42]",
+    "epochs": "120",
+    "patience": "20",
+    "batch_size": "16",
+    "width": "64",
+    "lr": "0.001"
+  },
+  "pairs": 25338,
+  "train_isolates": 1142,
+  "validation_isolates": 164,
+  "context_metadata_sha256": "01c467c6f2a62bc1d8c3c2f1ecebf77a1b6bc2001dac07944625e124b8760c35",
+  "split": "exploratory_species_qc_seed42 (Mash groups; near-duplicate safe)",
+  "test_evaluated": false,
+  "point_mutation_features": [
+    "blaSHV_C-112A",
+    "cirA_A251EfsTer26",
+    "cirA_I159SfsTer8",
+    "crrB_G183V",
+    "crrB_L94M",
+    "crrB_P151L",
+    "gyrA_D87A",
+    "gyrA_D87G",
+    "gyrA_D87N",
+    "gyrA_S83F",
+    "gyrA_S83I",
+    "gyrA_S83Y",
+    "mgrB_C28F",
+    "mgrB_D31N",
+    "mgrB_F35SfsTer37",
+    "mgrB_F44Ter",
+    "mgrB_G37S",
+    "mgrB_K43Ter",
+    "mgrB_L8FfsTer14",
+    "mgrB_Q30Ter",
+    "mgrB_W20R",
+    "mgrB_W20Ter",
+    "mgrB_W47R",
+    "mgrB_W6Ter",
+    "ompK35_A346VfsTer23",
+    "ompK35_D159AfsTer8",
+    "ompK35_E132K",
+    "ompK35_E42RfsTer47",
+    "ompK35_G208VfsTer5",
+    "ompK35_I25KfsTer39",
+    "ompK35_K185Ter",
+    "ompK35_N139EfsTer18",
+    "ompK35_T232RfsTer22",
+    "ompK35_T47DfsTer43",
+    "ompK35_W316Ter",
+    "ompK35_Y155Ter",
+    "ompK35_Y197TfsTer56",
+    "ompK35_Y329Ter",
+    "ompK36_A12LfsTer3",
+    "ompK36_D135DD",
+    "ompK36_D135DGD",
+    "ompK36_Q170Ter",
+    "ompK36_Q196Ter",
+    "ompK36_S45LfsTer1",
+    "ompK36_W125Ter",
+    "parC_E84K",
+    "parC_S80I",
+    "phoP_D191Y",
+    "phoQ_D438N",
+    "phoQ_G385S",
+    "phoQ_R16C",
+    "pmrA_G53S",
+    "pmrB_L82R",
+    "pmrB_T157P",
+    "ramR_A19V",
+    "ramR_A27PfsTer43",
+    "ramR_A34WfsTer31",
+    "ramR_A40PfsTer30",
+    "ramR_A72RfsTer47",
+    "ramR_D117SfsTer8",
+    "ramR_D152Y",
+    "ramR_E113PfsTer7",
+    "ramR_E118Ter",
+    "ramR_E140Ter",
+    "ramR_E53Ter",
+    "ramR_E78PfsTer75",
+    "ramR_E83Ter",
+    "ramR_G38PfsTer54",
+    "ramR_G96AfsTer27",
+    "ramR_H103PfsTer16",
+    "ramR_H103PfsTer52",
+    "ramR_H103RfsTer15",
+    "ramR_I106SfsTer10",
+    "ramR_I115KfsTer5",
+    "ramR_I115SfsTer8",
+    "ramR_I176DfsTer6",
+    "ramR_I62PfsTer116",
+    "ramR_K10SfsTer16",
+    "ramR_L111PfsTer11",
+    "ramR_L111PfsTer17",
+    "ramR_L66AfsTer5",
+    "ramR_M101PfsTer61",
+    "ramR_Q122Ter",
+    "ramR_Q23Ter",
+    "ramR_S29RfsTer39",
+    "ramR_T43M",
+    "ramR_W185Ter",
+    "ramR_W89Ter",
+    "ramR_Y47CfsTer26",
+    "ramR_Y47HfsTer3",
+    "ramR_Y59_M133del",
+    "ramR_Y92Ter",
+    "rpsJ_V57L"
+  ]
+}

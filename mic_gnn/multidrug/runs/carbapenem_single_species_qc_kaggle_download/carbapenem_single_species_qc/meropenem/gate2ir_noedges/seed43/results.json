@@ -1,0 +1,101 @@
+{
+  "config": "gate2ir_noedges",
+  "pooling": "attn",
+  "context": "no_edges",
+  "drug_representation": "onehot",
+  "seed": 43,
+  "best_epoch": 9,
+  "epochs_run": 29,
+  "seconds": 402.4715245919997,
+  "parameters": 354388,
+  "metrics": {
+    "train": {
+      "macro_nll": 0.5338790416717529,
+      "macro_nll_excluding_mostly_censored": 0.5338790416717529,
+      "micro_nll": 0.5338790416717529,
+      "pairs": 1137,
+      "macro_exact_mae_log2": 4.129159927368164,
+      "macro_exact_EA": 0.5306122303009033,
+      "drugs_in_exact_macro": 1,
+      "per_drug": {
+        "meropenem": {
+          "samples": 1137,
+          "nll": 0.5338790416717529,
+          "exact_samples": 147,
+          "exact_mae_log2": 4.129159927368164,
+          "exact_rmse_log2": 7.204723834991455,
+          "exact_EA": 0.5306122303009033,
+          "censored_bound_agreement": 0.8585858345031738,
+          "censored_mean_bound_violation_log2": 0.23749123513698578,
+          "nll_by_kind": {
+            "0": 2.4464151859283447,
+            "1": 0.09156444668769836,
+            "2": 0.6038147211074829
+          }
+        }
+      }
+    },
+    "validation": {
+      "macro_nll": 0.3686509132385254,
+      "macro_nll_excluding_mostly_censored": 0.3686509132385254,
+      "micro_nll": 0.3686509132385254,
+      "pairs": 164,
+      "macro_exact_mae_log2": null,
+      "macro_exact_EA": null,
+      "drugs_in_exact_macro": 0,
+      "per_drug": {
+        "meropenem": {
+          "samples": 164,
+          "nll": 0.3686509132385254,
+          "exact_samples": 13,
+          "exact_mae_log2": 1.6762534379959106,
+          "exact_rmse_log2": 2.5281178951263428,
+          "exact_EA": 0.5384615659713745,
+          "censored_bound_agreement": 0.9337748289108276,
+          "censored_mean_bound_violation_log2": 0.3071643114089966,
+          "nll_by_kind": {
+            "0": 2.1706151962280273,
+            "1": 0.047117117792367935,
+            "2": 1.013504147529602
+          }
+        }
+      }
+    }
+  },
+  "context_stats": {
+    "adjacent_cosine_before": 0.42128176242113113,
+    "adjacent_cosine_after": 0.45563676953315735,
+    "mean_gate": 0.2593718245625496
+  },
+  "attention": {
+    "meropenem": {
+      "attention_mass_on_context_nodes": 0.5499458397488769,
+      "context_node_fraction": 0.12036197237306978,
+      "attention_mass_on_amr_nodes": 0.0704957112867283,
+      "amr_node_fraction": 0.0020829812213977255,
+      "attention_mass_on_mge_nodes": 0.08620350823805827,
+      "top1_labels_in_context": [
+        [
+          "Prophage protein",
+          43
+        ],
+        [
+          "blaKPC-2",
+          35
+        ],
+        [
+          "Transmembrane protein",
+          28
+        ],
+        [
+          "Phosphoribosyltransferase domain",
+          28
+        ],
+        [
+          "Transcriptional repressor",
+          11
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "config": "gate2ir_noedges",
+  "pooling": "attn",
+  "context": "no_edges",
+  "drug_representation": "onehot",
+  "seed": 42,
+  "best_epoch": 10,
+  "epochs_run": 30,
+  "seconds": 448.89925625800015,
+  "parameters": 354388,
+  "metrics": {
+    "train": {
+      "macro_nll": 0.6100893616676331,
+      "macro_nll_excluding_mostly_censored": 0.6100893616676331,
+      "micro_nll": 0.6100893616676331,
+      "pairs": 1137,
+      "macro_exact_mae_log2": 1.6553995609283447,
+      "macro_exact_EA": 0.646258533000946,
+      "drugs_in_exact_macro": 1,
+      "per_drug": {
+        "meropenem": {
+          "samples": 1137,
+          "nll": 0.6100893616676331,
+          "exact_samples": 147,
+          "exact_mae_log2": 1.6553995609283447,
+          "exact_rmse_log2": 3.1426775455474854,
+          "exact_EA": 0.646258533000946,
+          "censored_bound_agreement": 0.8040404319763184,
+          "censored_mean_bound_violation_log2": 0.4736308753490448,
+          "nll_by_kind": {
+            "0": 2.3280625343322754,
+            "1": 0.3026660978794098,
+            "2": 0.47196999192237854
+          }
+        }
+      }
+    },
+    "validation": {
+      "macro_nll": 0.6999627947807312,
+      "macro_nll_excluding_mostly_censored": 0.6999627947807312,
+      "micro_nll": 0.6999627947807312,
+      "pairs": 164,
+      "macro_exact_mae_log2": null,
+      "macro_exact_EA": null,
+      "drugs_in_exact_macro": 0,
+      "per_drug": {
+        "meropenem": {
+          "samples": 164,
+          "nll": 0.6999627947807312,
+          "exact_samples": 13,
+          "exact_mae_log2": 2.7073023319244385,
+          "exact_rmse_log2": 3.8205180168151855,
+          "exact_EA": 0.38461539149284363,
+          "censored_bound_agreement": 0.7549669146537781,
+          "censored_mean_bound_violation_log2": 0.7248525619506836,
+          "nll_by_kind": {
+            "0": 2.541673183441162,
+            "1": 0.32377171516418457,
+            "2": 1.5877187252044678
+          }
+        }
+      }
+    }
+  },
+  "context_stats": {
+    "adjacent_cosine_before": 0.4303983375430107,
+    "adjacent_cosine_after": 0.7157653272151947,
+    "mean_gate": 0.3400002121925354
+  },
+  "attention": {
+    "meropenem": {
+      "attention_mass_on_context_nodes": 0.005192126631082876,
+      "context_node_fraction": 0.12036197237306978,
+      "attention_mass_on_amr_nodes": 1.8258883310532097e-07,
+      "amr_node_fraction": 0.0020829812213977255,
+      "attention_mass_on_mge_nodes": 0.005179712951755168,
+      "top1_labels_in_context": []
+    }
+  }
+}
