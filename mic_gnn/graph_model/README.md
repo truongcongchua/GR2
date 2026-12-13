@@ -2,7 +2,7 @@
 
 | File | Việc |
 |---|---|
-| `mic_loss.py`, `test_mic_loss.py` | **Loss có xét cận dùng chung cho mọi mô hình**: `normal_mic_nll`, `macro_drug_nll` (xem [tài liệu 03, mục 2](../../docs/03_MO_HINH_KET_QUA.md#2-loss-và-huấn-luyện)) |
+| `mic_loss.py`, `test_mic_loss.py` | **Loss có xét cận dùng chung cho mọi mô hình**: `normal_mic_nll`, `macro_drug_nll` (xem [tài liệu 03, mục 2](../../docs/03_MO_HINH_DANH_GIA.md#2-hàm-mất-mát)) |
 | `pilot_mapping.py` | BLASTp protein AMR/VIRULENCE vào STRING (identity ≥ 90%, coverage hai phía ≥ 80%, E ≤ 1e-10); cần `genome_processing/env_amr/` |
 | `build_graphs_gpu.py` | Dựng graph STRING mỗi mẫu từ mapping `unique_top` (gộp protein cùng STRING ID), có thể chạy GPU |
 | `build_amr_vectors.py` | Vector presence AMR, từ điển chỉ train |

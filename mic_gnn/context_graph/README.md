@@ -1,6 +1,6 @@
 # context_graph: đồ thị bối cảnh gene G1 v1 (lịch sử, chỉ meropenem)
 
-Thiết kế G1: [tài liệu 02, mục 6.2](../../docs/02_XU_LY_GENOME_DAC_TRUNG.md#62-g1-bối-cảnh-gene); kết quả: [tài liệu 03, mục 5.1](../../docs/03_MO_HINH_KET_QUA.md#51-giai-đoạn-chỉ-meropenem-lịch-sử-trước-11112026). Bản đa thuốc G1 v2 ở [multidrug](../multidrug/README.md).
+Thiết kế G1: [tài liệu 02, mục 5.2](../../docs/02_XU_LY_GENOME_DAC_TRUNG.md#52-g1-gene-nằm-cạnh-nhau-trên-dna-đồ-thị-hiện-dùng); kết quả: [tài liệu 04, mục 1](../../docs/04_KET_QUA.md#1-giai-đoạn-chỉ-meropenem-trước-11112026). Bản đa thuốc G1 v2 ở [multidrug](../multidrug/README.md).
 
 Node là mọi protein của isolate (cùng thứ tự với `shared_encoder/exploratory_seed42/samples/<id>.pt`); cạnh nối gene cùng contig cách nhau ≤ k = 3. Không dùng nhãn, STRING hay family; chỉ train và validation.
 

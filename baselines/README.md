@@ -1,6 +1,6 @@
 # baselines: M6 (STRING + gate) và presence (lịch sử, chỉ meropenem)
 
-Vị trí trong dòng thời gian: [tài liệu 03, mục 5.1](../docs/03_MO_HINH_KET_QUA.md#51-giai-đoạn-chỉ-meropenem-lịch-sử-trước-11112026). Đặc trưng biến thể v2: [tài liệu 02, mục 5](../docs/02_XU_LY_GENOME_DAC_TRUNG.md#5-đặc-trưng-của-từng-protein-đầu-vào-encoder).
+Vị trí trong dòng thời gian: [tài liệu 04, mục 1](../docs/04_KET_QUA.md#1-giai-đoạn-chỉ-meropenem-trước-11112026). Đặc trưng biến thể v2: [tài liệu 02, mục 4](../docs/02_XU_LY_GENOME_DAC_TRUNG.md#4-đặc-trưng-của-từng-protein).
 
 ## M6
 

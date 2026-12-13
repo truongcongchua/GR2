@@ -1,6 +1,6 @@
 # shared_encoder: đặc trưng protein, E1–E4 và hai nhánh A–D
 
-Phương pháp: [tài liệu 02, mục 5](../../docs/02_XU_LY_GENOME_DAC_TRUNG.md#5-đặc-trưng-của-từng-protein-đầu-vào-encoder); kết quả: [tài liệu 03, mục 5.1](../../docs/03_MO_HINH_KET_QUA.md#51-giai-đoạn-chỉ-meropenem-lịch-sử-trước-11112026). Phần huấn luyện ở đây **chỉ dùng nhãn meropenem** (lịch sử); đầu vào `exploratory_seed42/` vẫn được mô hình đa thuốc dùng.
+Phương pháp: [tài liệu 02, mục 4](../../docs/02_XU_LY_GENOME_DAC_TRUNG.md#4-đặc-trưng-của-từng-protein); kết quả: [tài liệu 04, mục 1](../../docs/04_KET_QUA.md#1-giai-đoạn-chỉ-meropenem-trước-11112026). Phần huấn luyện ở đây **chỉ dùng nhãn meropenem** (lịch sử); đầu vào `exploratory_seed42/` vẫn được mô hình đa thuốc dùng.
 
 ## Tạo đầu vào
 

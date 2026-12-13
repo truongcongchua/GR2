@@ -1,6 +1,6 @@
 # protein_inventory: danh sách protein theo isolate
 
-Phương pháp: [tài liệu 02, mục 2](../../docs/02_XU_LY_GENOME_DAC_TRUNG.md#2-annotation-và-inventory-protein).
+Phương pháp: [tài liệu 02, mục 2](../../docs/02_XU_LY_GENOME_DAC_TRUNG.md#2-protein-và-nối-kết-quả-amrfinder).
 
 Một dòng mỗi protein Bakta (v1.12.0, database v6.0) của 1.630 isolate: **8.451.484 protein**. Khóa `(sample_id, protein_id)`; không gộp protein cùng STRING ID; số bản ghi không phải số bản sao plasmid.
 
