@@ -260,6 +260,8 @@ def main():
     p.add_argument('--configs', nargs='+', choices=list(CONFIGS), default=list(CONFIGS))
     p.add_argument('--seeds', nargs='+', type=int, default=[42, 43, 44])
     p.add_argument('--drugs', nargs='+', default=None, help='train only these drugs (e.g. one carbapenem); default all 20')
+    p.add_argument('--cv', type=Path, default=None, help='folds.tsv directory (make_mash_folds.py): run each --fold with validation = that fold')
+    p.add_argument('--fold', nargs='+', type=int, default=None)
     p.add_argument('--epochs', type=int, default=120); p.add_argument('--patience', type=int, default=20)
     p.add_argument('--batch-size', type=int, default=16); p.add_argument('--width', type=int, default=64); p.add_argument('--lr', type=float, default=.001)
     a = p.parse_args(); torch.set_num_threads(2)
@@ -287,11 +289,24 @@ def main():
         cfg.write_text(json.dumps({'drugs': data['drugs'], 'configs': CONFIGS, 'extra': EXTRA, 'drug_graph_shuffle_seed': SHUFFLE_SEED, 'args': {k: str(v) for k, v in vars(a).items()}, 'pairs': data['pairs'],
             'train_isolates': len(data['parts']['train']), 'validation_isolates': len(data['parts']['validation']),
             'context_metadata_sha256': hashlib.sha256((a.context/'metadata.json').read_bytes()).hexdigest(),
-            'split': 'exploratory_species_qc_seed42 (Mash groups; near-duplicate safe)', 'test_evaluated': False,
+            'split': 'exploratory_species_qc_seed42 (Mash groups; near-duplicate safe)', 'cv': str(a.cv) if a.cv else None, 'test_evaluated': False,
             'point_mutation_features': data.get('point_names')}, indent=2)+'\n')
-    for name in a.configs:
-        for seed in a.seeds:
-            train_one(a, name, seed, data, drug_features)
+    if a.cv is None:
+        for name in a.configs:
+            for seed in a.seeds:
+                train_one(a, name, seed, data, drug_features)
+        return
+    # group CV (added 2026-11-18): same isolates (train + validation of the split), validation = fold k; the per-drug
+    # mean used as mu offset is recomputed from each fold's train part; sequence/variant normalisation stays as built.
+    folds = {r['sample_id']: int(r['fold']) for r in csv.DictReader((a.cv / 'folds.tsv').open(), delimiter='\t')}
+    root, ids = a.output, [s for s in data['labels'] if s in folds]
+    for k in a.fold if a.fold is not None else sorted({f for f in folds.values() if f >= 0}):
+        data['parts'] = {'train': sorted(s for s in ids if folds[s] != k), 'validation': sorted(s for s in ids if folds[s] == k)}
+        a.output = root / f'fold{k}'
+        for name in a.configs:
+            for seed in a.seeds:
+                train_one(a, name, seed, data, drug_features)
+    a.output = root
 
 
 if __name__ == '__main__':
