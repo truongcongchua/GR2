@@ -1,6 +1,6 @@
 # Từ điển thuật ngữ
 
-Cập nhật: **18/11/2026**. Giải thích các thuật ngữ dùng trong ba tài liệu luồng chính ([01](01_BAI_TOAN_DU_LIEU.md), [02](02_XU_LY_GENOME_DAC_TRUNG.md), [03](03_MO_HINH_KET_QUA.md)) và các file Idea. Mỗi mục gồm định nghĩa ngắn và, khi có, ví dụ trong đồ án. Số liệu lấy từ dữ liệu của đồ án.
+Cập nhật: **13/12/2026**. Giải thích thuật ngữ dùng trong các tài liệu luồng chính ([01](01_BAI_TOAN_DU_LIEU.md), [02](02_XU_LY_GENOME_DAC_TRUNG.md), [03](03_MO_HINH_DANH_GIA.md), [04](04_KET_QUA.md), [05](05_HUONG_TIEP_THEO.md)). Mỗi mục gồm định nghĩa ngắn và, khi có, ví dụ trong đồ án. Số liệu lấy từ dữ liệu của đồ án.
 
 Mục lục:
 1. [Vi khuẩn, genome và gene](#1-vi-khuẩn-genome-và-gene)
@@ -10,14 +10,20 @@ Mục lục:
 5. [Dòng vi khuẩn và chia dữ liệu](#5-dòng-vi-khuẩn-và-chia-dữ-liệu)
 6. [Học máy cơ bản](#6-học-máy-cơ-bản)
 7. [Đồ thị và GNN](#7-đồ-thị-và-gnn)
-8. [Kiến trúc và tên cấu hình trong đồ án](#8-kiến-trúc-và-tên-cấu-hình-trong-đồ-án)
+8. [Kiến trúc và tên cấu hình](#8-kiến-trúc-và-tên-cấu-hình)
 9. [Đánh giá và thống kê](#9-đánh-giá-và-thống-kê)
-10. [Ý tưởng từ lĩnh vực khác](#10-ý-tưởng-từ-lĩnh-vực-khác)
-11. [Xếp hạng node (Idea 9)](#11-xếp-hạng-node-idea-9)
+10. [Phân tích lỗi và hồ sơ cơ chế](#10-phân-tích-lỗi-và-hồ-sơ-cơ-chế)
+11. [Ý tưởng mượn từ lĩnh vực khác](#11-ý-tưởng-mượn-từ-lĩnh-vực-khác)
+12. [Vài lưu ý hay nhầm](#12-vài-lưu-ý-hay-nhầm)
+13. [Mã hóa trình tự DNA](#13-mã-hóa-trình-tự-dna-cho-mô-hình-học-máy)
 
 ---
 
 ## 1. Vi khuẩn, genome và gene
+
+**Nhuộm Gram.** Kỹ thuật nhuộm tiêu bản vi khuẩn do Hans Christian Gram phát minh năm 1884, thuộc vi sinh học lâm sàng (chẩn đoán phòng xét nghiệm). Các bước: nhuộm crystal violet (tím) kèm iodine, tẩy màu bằng cồn hoặc aceton, rồi nhuộm đối chiếu safranin (hồng/đỏ). Vi khuẩn giữ màu tím là Gram dương, mất màu tím và bắt màu hồng là Gram âm. Thường là bước đầu khi có mẫu bệnh phẩm, trước khi nuôi cấy và làm kháng sinh đồ (nguồn nhãn MIC của đồ án), giúp chọn kháng sinh theo kinh nghiệm. Với đồ án chỉ cần nắm ở mức khái niệm.
+
+**Vi khuẩn Gram âm.** Nhóm vi khuẩn không giữ màu tím khi nhuộm Gram, do vách tế bào có lớp peptidoglycan mỏng và bên ngoài còn có **màng ngoài** chứa lipopolysaccharide (LPS). Vi khuẩn Gram dương thì peptidoglycan dày và không có màng ngoài. Màng ngoài là hàng rào làm nhiều kháng sinh khó thấm vào, nên Gram âm thường kháng thuốc tốt hơn. Thuốc đi vào qua các lỗ **porin** trên màng ngoài, nên mất porin là một cơ chế kháng carbapenem (xem mục Porin ở phần 2). *K. pneumoniae* là Gram âm, cùng nhóm với *E. coli*, *Pseudomonas*, *Acinetobacter*.
 
 **Isolate (chủng phân lập).** Một mẫu vi khuẩn lấy từ một bệnh nhân rồi nuôi riêng. Mỗi isolate có một genome và một bộ nhãn MIC. Đồ án có 1.630 isolate *Klebsiella pneumoniae*.
 
@@ -27,15 +33,90 @@ Mục lục:
 
 **Plasmid.** Phân tử DNA nhỏ, vòng, nằm ngoài nhiễm sắc thể. Có thể truyền giữa các vi khuẩn. Nhiều gene kháng thuốc (ví dụ blaKPC, blaCTX-M) nằm trên plasmid.
 
+**Giải trình tự (sequencing).** Quá trình đọc ra thứ tự các nucleotide (A, T, G, C) của DNA. Quy trình điển hình: tách DNA từ vi khuẩn, cắt thành nhiều đoạn nhỏ, rồi cho máy đọc từng đoạn. Máy không đọc được cả genome liền một mạch, nên đầu ra là một đống đoạn đọc chưa có thứ tự, cần bước ghép genome để nối lại.
+
+**Nucleotide (base).** Đơn vị cấu thành DNA, có bốn loại A, T, G, C. "Dài 150 nucleotide" hay "150 bp (base pair, cặp base)" là cách đo độ dài trình tự. Genome *K. pneumoniae* khoảng 5 triệu bp.
+
+**Read (đoạn đọc).** Một đoạn DNA ngắn do máy giải trình tự đọc ra, là đơn vị dữ liệu thô. Máy đọc ngắn cho các read khoảng 150 nucleotide, một genome có vài triệu read. Mỗi read có thể sai vài base (lỗi đọc). Chưa biết read nằm ở đâu trong genome; phần mềm ghép phải tự tìm chỗ các read chồng lên nhau.
+
+**Độ phủ (coverage, depth).** Trung bình mỗi vị trí trong genome được các read phủ qua bao nhiêu lần. Công thức xấp xỉ: độ phủ = (số read × độ dài read) / độ dài genome. Ví dụ 1 triệu read × 150 bp / 5 triệu bp = 30×, tức mỗi base được đọc khoảng 30 lần. Độ phủ cao thì sửa được lỗi đọc (so nhiều lần) và ít vùng bị bỏ sót, nhưng tốn chi phí hơn. Độ phủ thấp thì ghép dễ bị đứt, nhiều contig hơn. Trong tiêu đề contig của SPAdes, `cov_77.3174` là độ phủ trung bình của contig đó. Contig có độ phủ cao bất thường so với phần còn lại thường là plasmid nhiều bản sao hoặc đoạn lặp. **Độ phủ mục tiêu và độ phủ thực tế khác nhau.** Người làm thí nghiệm chọn gián tiếp độ phủ mục tiêu qua lượng dữ liệu cần đọc (ví dụ muốn 30× với genome 5 triệu bp, read 150 bp thì cần khoảng 1 triệu read). Đó chỉ là kỳ vọng. Thực tế read rơi ngẫu nhiên nên vùng được phủ nhiều, vùng ít; vùng giàu GC bị đọc kém hơn; plasmid nhiều bản sao được phủ cao hơn nhiễm sắc thể; khi nhiều mẫu chạy chung một lượt thì số read mỗi mẫu cũng khác nhau. Công cụ ghép genome không đặt độ phủ mà chỉ **đo** lại từ dữ liệu, riêng cho từng contig (con số `cov_...` trong tên contig), nên các contig của cùng một genome có độ phủ khác nhau. Theo mô hình Lander–Waterman (nhớ từ kiến thức chung, chưa kiểm tra), tỉ lệ vị trí không được phủ lần nào xấp xỉ e^(−độ phủ): khoảng 37% ở 1×, cỡ 10⁻¹³ ở 30×.
+
 **Giải trình tự đọc ngắn (short-read).** Máy đọc DNA thành các đoạn ngắn (khoảng 150 nucleotide), rồi phần mềm ghép lại. Vùng lặp lại (như phần tử di động) khó ghép, nên genome thường vỡ thành nhiều đoạn.
+
+**Quy trình giải trình tự Illumina (đọc ngắn).** Mô tả theo hiểu biết chung, chưa đối chiếu tài liệu kỹ thuật.
+1. *Chuẩn bị mẫu (library prep):* tách DNA, cắt thành mảnh vài trăm base, gắn **adapter** (đoạn DNA đã biết) vào hai đầu để bám lên chip và làm chỗ bắt đầu đọc.
+2. *Tạo cụm (cluster):* mảnh DNA bám lên mặt kính (flow cell) rồi được nhân lên tại chỗ (bridge amplification) thành một cụm vài nghìn bản sao giống hệt. Một phân tử đơn lẻ phát tín hiệu quá yếu; cả cụm cùng phát một màu thì chụp được. Mỗi cụm cho đúng một read; một flow cell có hàng trăm triệu cụm.
+3. *Đọc bằng cách tổng hợp (sequencing by synthesis):* mỗi chu kỳ đọc một base của mọi cụm cùng lúc. Cho vào bốn loại nucleotide, mỗi loại gắn thuốc huỳnh quang khác màu và một nhóm chặn ở đầu nối; polymerase gắn đúng một nucleotide vào mỗi bản sao theo nguyên tắc bắt cặp; rửa sạch; chụp ảnh, màu của cụm cho biết base; hóa chất cắt thuốc nhuộm và nhóm chặn; lặp lại. 150 chu kỳ cho read 150 base.
+
+**Lệch pha (phasing, pre-phasing) và giới hạn độ dài read.** Mọi bản sao trong cụm phải đồng bộ. Nhưng ở mỗi chu kỳ, một số bản sao không gắn được nucleotide (tụt lại một base, *phasing*) hoặc nhóm chặn bong sớm nên gắn thêm một nucleotide (chạy trước một base, *pre-phasing*). Các lệch này cộng dồn, màu của cụm bị lẫn và máy khó gọi đúng base. Ví dụ giả định: nếu mỗi chu kỳ 0,5% bản sao lệch thì sau 150 chu kỳ còn khoảng 0,995¹⁵⁰ ≈ 47% còn đồng bộ, sau 300 chu kỳ còn khoảng 22% (con số minh họa, không phải tỉ lệ thật). Thêm vào đó thuốc nhuộm và enzyme gây hư hại, một số mạch mất khỏi kính, nên tín hiệu yếu dần. Vì vậy đầu read chính xác, cuối read kém; máy cho mỗi base một điểm chất lượng và phần mềm thường cắt đoạn cuối chất lượng thấp. Đây là lý do read chỉ khoảng 150–300 base.
+
+**Đọc cặp (paired-end).** Máy đọc cả hai đầu của mảnh DNA, mỗi đầu khoảng 150 base, cho hai read cách nhau một khoảng đã biết. Nhờ đó đọc được mảnh dài hơn giới hạn của một read, và thông tin cặp giúp ghép genome nối contig tốt hơn. Chưa biết dữ liệu của đồ án dùng đọc cặp hay đọc đơn.
+
+**Giải trình tự ngẫu nhiên (shotgun) và điều kiện nối read.** Genome được cắt ngẫu nhiên nên các read bắt đầu ở vị trí ngẫu nhiên, không có bước nhảy cố định. Hai read nối được nếu chồng lên nhau ít nhất một đoạn tối thiểu (với đồ thị de Bruijn là ≥ k−1). Độ phủ quyết định khoảng cách trung bình giữa các điểm bắt đầu read: bằng độ dài read chia cho độ phủ (150 bp ở 30× thì cỡ 5 base một read; ở 1× thì cỡ 150, bằng độ dài read nên nhiều chỗ không có chồng lấn). Độ phủ cao không giải quyết được **vùng lặp dài hơn read** (như phần tử di động): mọi read nằm trọn trong vùng đó trông giống hệt nhau nên không biết nối vào đâu, vì thế genome thường đứt ở vùng lặp.
+
+**Vì sao máy không đọc được cả genome liền một mạch.** Máy đọc ngắn giới hạn bởi hóa học (lệch pha và tín hiệu yếu như trên); DNA dài cũng dễ gãy khi tách chiết và được cắt chủ động ở bước chuẩn bị mẫu. Genome *K. pneumoniae* khoảng 5 triệu bp, một read 150 bp chỉ bằng khoảng 1/33.000. Máy đọc dài (PacBio, Nanopore) đọc được hàng chục nghìn base nhưng đắt hơn hoặc lỗi nhiều hơn (tùy loại) và vẫn chưa đọc nổi cả nhiễm sắc thể. Dữ liệu của đồ án dùng đọc ngắn nên có nhiều contig.
 
 **Contig.** Một đoạn DNA liền mạch đã ghép được. Một genome đọc ngắn có thể có hàng chục đến hàng trăm contig. Đồ thị G1 chỉ nối các gene **trên cùng contig**, nên contig ngắn làm bối cảnh bị cắt cụt.
 
+**Ghép genome (genome assembly).** Bước nối hàng triệu đoạn đọc ngắn (reads) chồng lấn nhau thành các contig, vì máy không đọc được cả genome liền một mạch. Chất lượng ghép quyết định genome vỡ thành bao nhiêu contig, từ đó quyết định gene nào được coi là "cùng contig" trong G1.
+
+**k-mer.** Chuỗi gồm k ký tự liên tiếp trong một trình tự (DNA: k nucleotide; protein: k amino acid). Ví dụ k = 4, đoạn `ATGCGT` cho ba k-mer `ATGC`, `TGCG`, `GCGT`; một trình tự dài L có L − k + 1 k-mer. k nhỏ thì ít đặc hiệu (nhiều chỗ trùng ngẫu nhiên), k lớn thì đặc hiệu nhưng nhạy với một đột biến đơn (một base đổi làm hỏng k k-mer chứa nó). Ý nghĩa tùy ngữ cảnh:
+- *Sinh học:* k-mer là "chữ" của trình tự. Một k-mer đủ dài (khoảng 21–31 nucleotide) gần như chỉ xuất hiện ở một vị trí trong genome, nên có thể coi như **dấu vân tay**: isolate mang k-mer của gene kháng thuốc thì rất có thể mang gene đó, không cần ghép hay chú giải genome. Hai genome càng chia sẻ nhiều k-mer thì càng cùng dòng. Số lần một k-mer xuất hiện trong reads còn cho biết độ phủ và số bản sao.
+- *Ghép genome:* k-mer là cạnh và đỉnh của đồ thị de Bruijn (SPAdes). Đồ thị này sinh ra từ reads, không có gene hay ý nghĩa sinh học sẵn.
+- *Đo khoảng cách:* Mash (MinHash) chỉ giữ một mẫu nhỏ các k-mer đã băm làm "bản phác" của genome, rồi so tỉ lệ k-mer chung để ước lượng khoảng cách. Đồ án dùng cách này để chia fold theo nhóm Mash.
+- *Mô hình dạng bảng (cây quyết định, hồi quy, MLP):* mỗi k-mer là một đặc trưng (đếm hoặc có/không), rất nhiều chiều (4^k có thể), nên thường lọc hoặc băm. Đã dùng nhiều trong dự đoán kháng thuốc trực tiếp từ genome (không cần chú giải gene), nhưng khó diễn giải vì một gene bị chia thành nhiều k-mer và k-mer của vùng nền (dòng) lẫn với k-mer cơ chế.
+- *Mô hình chuỗi (CNN, Transformer, mô hình ngôn ngữ DNA):* k-mer làm **token**. CNN dùng bộ lọc rộng k như một máy dò motif, một số mô hình ngôn ngữ DNA tách chuỗi thành k-mer làm từ vựng. Chuỗi cả genome quá dài (khoảng 5 triệu base) nên thường chỉ áp dụng lên từng gene hoặc từng vùng.
+- *Mô hình đồ thị:* k-mer có thể là node (đồ thị de Bruijn, đồ thị k-mer chung giữa các genome) hoặc dùng làm đặc trưng cho node. Khác với G1 của đồ án: node của G1 là gene (protein), không phải k-mer, nên G1 giữ được ý nghĩa sinh học của từng node.
+- *Đồ án:* không dùng k-mer làm đầu vào, mà dùng gene/family/biến thể đã chú giải (AMRFinder, Panaroo). Lý do: dễ diễn giải và gắn với cơ chế. Đánh đổi là bỏ sót những gì AMRFinder không biết (cơ chế mới, đột biến ngoài danh mục), vì k-mer thì không phụ thuộc danh mục.
+
+**Nguồn gốc khái niệm k-mer và vì sao phải chọn k.** Ba bài toán độc lập dẫn đến k-mer (lịch sử tôi nhớ từ kiến thức chung, chưa kiểm tra bài gốc, năm và tên tác giả cần đối chiếu nếu đưa vào báo cáo):
+1. *So khớp nhanh (thập niên 1980).* So khớp đầy đủ hai trình tự quá chậm với cơ sở dữ liệu lớn. FASTA và BLAST chỉ tìm các đoạn k ký tự trùng nhau ở cả hai trình tự (**seed**, "hạt mầm"), rồi mới mở rộng quanh đó. BLAST dùng k khoảng 11 với DNA, 3 với protein.
+2. *Giải trình tự bằng lai hóa (cuối thập niên 1980).* Chip cho biết trình tự chứa những đoạn k nào, từ đó dựng lại trình tự. Pevzner (1989) và Idury–Waterman (1995) cho thấy đó là bài toán tìm đường trong đồ thị de Bruijn (tên lấy từ de Bruijn, 1946, nghiên cứu các dãy chứa mọi chuỗi dài k). Từ đây có cách ghép genome của SPAdes.
+3. *Thống kê chuỗi.* Đếm tần suất n-gram (Shannon, 1948) được sinh tin học dùng lại để so sánh genome, phân loại loài, như Mash.
+
+Tham số k quyết định bốn thứ cùng lúc:
+
+| | k nhỏ | k lớn |
+|---|---|---|
+| Đặc hiệu | 4^k ít, nhiều chỗ trùng ngẫu nhiên | gần như mỗi k-mer chỉ có một vị trí |
+| Vùng lặp | đồ thị rối | tách được lặp ngắn |
+| Lỗi đọc | chịu lỗi tốt, cần phủ ít | một base sai hỏng k k-mer, cần phủ cao |
+| Nối reads | dễ nối, ít contig | cần read chồng ≥ k−1, dễ đứt thành nhiều contig |
+
+Ước lượng thô: genome 5 triệu bp mà 4^12 ≈ 16 triệu, nên k từ 12–13 trở lên mới bắt đầu có k-mer gần như duy nhất; thực tế dùng khoảng 21–31 để chừa dư địa cho lặp và lỗi (ước lượng của tôi, không phải quy tắc chuẩn). Không có k tốt cho mọi tình huống nên SPAdes thử nhiều k, còn Mash cho chọn k và kích thước bản phác.
+
+**Seed (hạt mầm).** Một đoạn k ký tự liền nhau trùng hệt ở hai trình tự, dùng làm điểm xuất phát để tìm cặp giống nhau. **Vì sao k lớn bỏ sót:** seed chỉ tính khi k ký tự liền nhau đều khớp, nên hai trình tự giống nhau nhiều nhưng có đột biến rải rác có thể không còn đoạn liền nào đủ dài. Ví dụ `ATGCATGCATGC` và `ATGGATGGATGG` (12 ký tự, khác nhau ở vị trí 4, 8, 12, giống 75%): đoạn trùng liền dài nhất chỉ 3 ký tự (`ATG`). Với k = 3 có 3 seed, với k = 4 không có seed nào, nên cặp này bị bỏ qua. Ước lượng thô, nếu mỗi vị trí giống nhau với xác suất p và độc lập: một vị trí cho seed với xác suất p^k; p = 0,8 thì k = 4 cho khoảng 0,41, k = 11 cho 0,086, k = 21 cho 0,009. Giả định độc lập là đơn giản hóa, đột biến thật thường dồn cụm. Vì vậy với protein cùng họ nhưng xa nhau (giống 30–40%) BLAST phải dùng k = 3, còn DNA giống nhau cao thì k = 11 trở lên là đủ và nhanh hơn. Hệ quả: k lớn đổi độ nhạy lấy tốc độ và độ đặc hiệu; một đột biến đơn cũng làm hỏng k k-mer chứa nó.
+
+**WGS (whole genome sequencing, giải trình tự toàn bộ genome).** Đọc DNA của cả genome (nhiễm sắc thể và plasmid) bằng phương pháp shotgun, thay vì chỉ đọc vài gene riêng lẻ. Dữ liệu của đồ án đến từ WGS. EUCAST có tiểu ban WGS (xem mục EUCAST).
+
+**Đếm k-mer (k-mer counting).** Trượt một cửa sổ dài k dọc từng contig, mỗi lần một base, và ghi mỗi k-mer xuất hiện bao nhiêu lần. Cửa sổ chỉ trượt trong từng contig, không vắt qua ranh giới hai contig. Ví dụ k = 3, đoạn `ATGATG` cho ATG = 2, TGA = 1, GAT = 1. Làm cho nhiều genome rồi xếp thành bảng (mỗi hàng một genome, mỗi cột một k-mer, mỗi ô là số lần đếm) thì một genome khoảng 5 triệu base trở thành một vector số có độ dài cố định, đưa thẳng vào mô hình học máy mà không cần chú giải gene. Ví dụ trong một bài báo: 1.667 genome *Klebsiella*, đếm 10-mer, được 524.800 cột.
+
+**Canonical k-mer.** DNA có hai mạch bổ sung nhau, nên một đoạn ở mạch này ứng với đoạn **đảo ngược bổ sung** (reverse complement) ở mạch kia (ví dụ `ATGC` ↔ `GCAT`); đó là cùng một đoạn vật lý đọc từ hai phía. Khi đếm k-mer, hai dạng này được gộp làm một, thường lấy dạng nhỏ hơn theo thứ tự bảng chữ cái, gọi là canonical k-mer. Gộp như vậy gần một nửa số k-mer khả dĩ.
+
+**Vector đếm k-mer so với gene đã chú giải.** Bảng đếm k-mer chỉ giữ tần số nên **mất** thứ tự (hai genome cùng tập k-mer và số đếm nhưng sắp xếp khác cho vector giống hệt), vị trí (nhiễm sắc thể hay plasmid, contig nào, cạnh gene nào) và danh tính (không còn khái niệm "đây là blaKPC"; gene chỉ còn là vài trăm cột bị cộng thêm). Nhưng không mất hoàn toàn: nếu isolate có gene X thì các k-mer của X vẫn xuất hiện nên mô hình vẫn học được, và có thể truy ngược cột quan trọng về gene sau khi huấn luyện; số lần đếm còn giữ số bản sao; thành phần k-mer phản ánh dòng (Mash dựa trên ý này). Với k nhỏ, tín hiệu gene bị loãng: genome 5 triệu base có 524.800 loại 10-mer nên trung bình mỗi 10-mer đã xuất hiện khoảng 9–10 lần do ngẫu nhiên, trong khi một gene 1.000 base chỉ cộng thêm khoảng 1 vào mỗi k-mer của nó (ước lượng của tôi). Số cột (524.800) lại lớn hơn số mẫu (khoảng 1.600) rất nhiều nên dễ quá khớp. Với k = 21–31 tín hiệu rõ hơn nhưng số cột nhiều hơn. Đồ án chọn gene và biến thể đã chú giải (AMRFinder, Panaroo) vì giữ danh tính gene (dễ diễn giải, gắn với cơ chế), giữ cấu trúc vị trí (G1 dùng cạnh giữa các gene trên cùng contig) và ít cột hơn nhiều (246 locus so với 524.800 k-mer); cái giá là bỏ sót những gì AMRFinder không có trong danh mục.
+
+**Các cách xử lý k-mer để đưa vào mô hình (ngoài đếm tần suất).** Bảng đếm k-mer rất nhiều cột và thưa, nên có nhiều hướng biến đổi. Tổng hợp từ tìm kiếm tài liệu (11/2026), chỉ đọc phần tóm tắt, chưa đọc kỹ từng bài; các nghiên cứu khác nhau về loài, thuốc và mô hình nên không so sánh trực tiếp được.
+- *Biến đổi bảng đếm:* dùng tần suất tương đối hoặc có/không (nhị phân) thay cho số đếm thô; lọc bỏ k-mer quá hiếm vì lỗi giải trình tự tạo ra nhiều k-mer hiếm, khó học (Vector representation of DNA using LSH, bioRxiv, https://www.biorxiv.org/content/10.1101/726729.full.pdf). Việc dùng nhị phân là hiểu biết chung của tôi, tài liệu tìm được không nói trực tiếp.
+- *Chọn lọc đặc trưng:* chỉ giữ một phần nhỏ k-mer quan trọng. Với *Acinetobacter baumannii*, mô hình chỉ dùng vài k-mer được chọn cho kết quả tốt hơn và rẻ hơn trong nhiều trường hợp (https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10808480/). Set covering machine tìm tập k-mer ngắn gọn nhất vẫn dự đoán đúng kiểu hình (*Actinobacillus pleuropneumoniae*, https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7016212/).
+- *Nén chiều bằng băm hoặc chiếu ngẫu nhiên:* feature hashing gom nhiều k-mer vào số "thùng" cố định, chấp nhận va chạm; chiếu ngẫu nhiên đưa vector tần suất k-mer xuống chiều thấp (BioSequence2Vec, https://arxiv.org/abs/2304.00291v1). Cùng ý với "băm đặc trưng" ở phần học máy cơ bản.
+- *Kernel:* spectrum kernel coi mỗi trình tự là vector đếm k-mer và lấy tích vô hướng làm độ tương tự, không cần dựng bảng nhiều chiều; có biến thể cho phép k-mer lệch tối đa m ký tự (mismatch kernel) (https://arxiv.org/pdf/q-bio/0510032).
+- *Embedding học được:* kiểu word2vec, mỗi k-mer thành một vector ngắn; bảng tra có thể rất lớn vì có quá nhiều k-mer (https://arxiv.org/html/2411.02125v1).
+- *K-mer làm token cho mô hình chuỗi:* DNABERT dùng k-mer làm token, DNABERT-2 thay bằng BPE và báo BPE tốt hơn trung bình, rẻ hơn nhiều lần (https://arxiv.org/html/2306.15006v2); nhưng một nghiên cứu về barcode thấy k-mer tốt hơn BPE ở mọi cấu hình vì BPE cắt rất khác nhau cho hai chuỗi chỉ lệch vài base (BarcodeBERT, https://arxiv.org/pdf/2311.02401). Kết quả phụ thuộc bài toán, chưa có kết luận chung.
+- *Đổi bảng chữ cái, k-mer amino acid (oligopeptide):* dùng k-mer trên protein thay vì DNA; một nghiên cứu báo dễ diễn giải hơn và độ chính xác bằng hoặc hơn k-mer nucleotide (https://pmc.ncbi.nlm.nih.gov/articles/PMC7694136). Kết hợp k-mer amino acid với MLST, marker kháng thuốc và chỉ số chất lượng cải thiện độ chính xác cân bằng (https://frontiersin.org/journals/microbiology/articles/10.3389/fmicb.2023.1320312/text). Một nghiên cứu với *S. pneumoniae* so k-mer nucleotide, k-mer amino acid, SNP và các tổ hợp (https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11731958/).
+
+**Đồ thị de Bruijn.** Cấu trúc dữ liệu mà nhiều phần mềm ghép genome dùng. Mỗi đoạn đọc được cắt thành các đoạn ngắn k nucleotide (**k-mer**); hai k-mer chồng lên nhau (khác nhau một nucleotide ở đầu và cuối) được nối bằng một cạnh, và contig được đọc ra bằng cách đi dọc theo đường trong đồ thị. Đây không phải đồ thị gene của G1.
+
+**SPAdes.** Phần mềm ghép genome mã nguồn mở **độc lập** (St. Petersburg genome Assembler, do Algorithmic Biology Lab phát triển), không phải dịch vụ của PATRIC; PATRIC chỉ đóng gói nó thành một dịch vụ web để người dùng khỏi cài. SPAdes dùng đồ thị de Bruijn, thử nhiều giá trị k rồi kết hợp kết quả. Đã dùng để ghép genome của bộ dữ liệu (trong bài báo gốc, câu "SPAdes20" có số 20 là số thứ tự tài liệu tham khảo, không phải phiên bản). Dấu vết trong dữ liệu: tiêu đề contig dạng `NODE_1_length_702824_cov_77.3174` là kiểu đặt tên của SPAdes, gồm số thứ tự, độ dài và độ phủ trung bình (cov).
+
+**PATRIC.** Cơ sở dữ liệu và nền tảng phân tích vi khuẩn gây bệnh (Pathosystems Resource Integration Center), lưu genome cùng dữ liệu kháng sinh đồ (MIC) của từng isolate và cung cấp các dịch vụ chạy công cụ trực tuyến, trong đó có dịch vụ ghép genome. Phần `573.12858` trong tên contig là mã genome của PATRIC (573 là mã taxon của *K. pneumoniae*). Về sau PATRIC được gộp với IRD (Influenza Research Database) và ViPR (Virus Pathogen Resource) thành **BV-BRC** (Bacterial and Viral Bioinformatics Resource Center), khoảng năm 2022. Điểm gộp này và mã taxon 573 tôi nhớ từ kiến thức chung, chưa kiểm tra với nguồn.
+
 **Gene và protein.** Gene là đoạn DNA mang mã của một protein. Mỗi isolate có khoảng 5.000 protein. Mô hình làm việc ở mức protein.
 
-**Chiều phiên mã (strand).** Gene có thể được đọc theo chiều xuôi (+) hoặc ngược (−) trên DNA. Hai gene kề nhau cùng chiều thường được bật/tắt cùng nhau.
+**Chiều phiên mã (strand).** DNA có hai mạch bắt cặp với nhau, chạy ngược chiều. Gene nằm trên mạch nào thì được đọc theo chiều của mạch đó: mạch **+** đọc từ tọa độ nhỏ sang tọa độ lớn (trái sang phải), mạch **−** đọc từ tọa độ lớn sang nhỏ (phải sang trái). Cột `strand` (+/−) trong file `.gff3`/`.tsv` của Bakta ghi gene nằm trên mạch nào. Hai gene kề nhau cùng chiều thường được bật/tắt cùng nhau. Hai gene ngược chiều thì gần như chắc chắn không cùng operon. Ví dụ: `A(+) B(+) C(−)` thì A và B có thể cùng operon, còn C thì không.
 
-**Operon.** Nhóm gene kề nhau, cùng chiều, được phiên mã cùng một lúc.
+**Khoảng trống giữa hai gene (intergenic gap).** Số base DNA nằm **giữa** đầu cuối của gene trước và đầu đầu của gene sau, tức vùng không mã hóa protein. Công thức trong code: `gap = start(gene sau) − end(gene trước) − 1`. Ví dụ: gene A ở 1.000–1.900, gene B ở 1.951–2.800 thì gap = 1.951 − 1.900 − 1 = 50 bp. Hai gene chồng lên nhau (thường gặp trong operon, chồng vài base) cho gap âm. Gene cùng operon thường cách nhau rất ngắn (dưới khoảng 50–100 bp). Gap vài trăm bp trở lên thường chứa promoter riêng, tức gene sau được bật độc lập. Ngưỡng ≤ 200 bp trong prior (`--operon-gap`) là quy ước, chưa tối ưu. Đừng nhầm với "khoảng cách theo vị trí" (đếm số gene, như k = 3 của cạnh G1).
+
+**Operon.** Khái niệm sinh học: một đoạn DNA liền mạch gồm một hoặc nhiều gene cùng chiều, dùng chung một promoter và được phiên mã thành một mRNA, nên các gene trong đó được bật và tắt cùng nhau. Không có gene của đơn vị phiên mã khác xen giữa. Operon thật chỉ xác định được bằng thực nghiệm (hoặc dự đoán từ promoter và terminator); dự án không làm vậy mà dùng một quy tắc xấp xỉ, xem mục "Chuỗi kiểu operon" bên dưới.
 
 **Promoter.** Đoạn DNA ngay trước gene, quyết định gene được bật mạnh hay yếu. Phần tử IS chèn vào trước một gene có thể mang promoter mạnh, làm gene kháng thuốc biểu hiện nhiều hơn.
 
@@ -49,9 +130,39 @@ Mục lục:
 
 **Đột biến điểm (point mutation).** Biến thể ở một vị trí, ví dụ gyrA_S83I là amino acid thứ 83 của gyrA đổi từ S sang I, gây kháng quinolone.
 
+**Locus (số nhiều: loci).** Một "vị trí có tên" trên genome mà ta muốn hỏi isolate có gì ở đó. Locus có thể là cả một gene (ví dụ blaKPC: có hay không), hoặc một vị trí cụ thể bên trong gene (ví dụ gyrA ở amino acid 83: là S nguyên bản hay đã đổi thành I). Hình dung: genome là cuốn sách, locus là "trang 83 của chương gyrA". Hai isolate có thể có cùng danh sách locus nhưng khác **trạng thái** ở từng locus. "Tập locus" là danh sách ~246 locus được chọn trên train (gene AMRFinder + đột biến điểm); mỗi isolate được mô tả bằng một vector 0/1 cho biết từng locus có hay không. Khác với "node" trong đồ thị G1: node là một gene cụ thể của một isolate cùng bối cảnh quanh nó, còn locus chỉ là câu hỏi "có/không" và không có cạnh.
+
+**Vector trạng thái locus.** Dãy 246 số 0/1 của một isolate (có gene/đột biến ở locus đó hay không). Đầu vào duy nhất của mô hình 1d; không có trình tự, vị trí trên contig hay family nào khác.
+
 **Allele.** Một phiên bản cụ thể của gene, ví dụ blaKPC-2 và blaKPC-3 là hai allele của KPC. Trong đồ án, allele chỉ lấy khi AMRFinder xác định chính xác 100%.
 
 **Bakta.** Công cụ chú thích genome: tìm gene và đặt tên/mô tả chức năng. Cờ phần tử di động trong G1 tìm từ khóa trên mô tả của Bakta.
+
+**Các định dạng file genome (FASTA, GFF3, ...).** Tất cả đều là **văn bản thuần (ASCII), mỗi dòng đọc được bằng mắt**; khác nhau ở *thứ được lưu* (DNA hay protein, đoạn nào của genome) và ở *cách tổ chức* (chuỗi thuần hay bảng tọa độ). Bảng dưới lấy ví dụ từ isolate `573.12858`.
+
+| Đuôi | Là gì | Lưu cái gì | Ví dụ nội dung | Đồ án dùng để |
+|---|---|---|---|---|
+| `.fna` | FASTA nucleotide (**f**asta **n**ucleic **a**cid) | Trình tự **DNA** của contig (cả genome ghép được) | `>573.12858.con.0001 ...` rồi `ggtcccacctgacc...` | Đầu vào của Bakta và AMRFinder (`-n contigs.fna`) |
+| `.ffn` | FASTA nucleotide của **f**eature | DNA của **từng gene/RNA** đã cắt ra khỏi contig (CDS, rRNA, tRNA...) | `>EKIOPC_00001 5S ribosomal RNA` rồi `GGTCCC...` | Phân tích trên mức nucleotide của CDS (sự kiện nucleotide, SNP đồng nghĩa) |
+| `.faa` | FASTA **a**mino **a**cid | Trình tự **protein** (dịch từ CDS) | `>EKIOPC_00002 Lipoprotein` rồi `MKKYLIVALL...` | Protein cho Panaroo, BLASTp, CNN; mỗi protein = một dòng trong inventory |
+| `.gff` / `.gff3` | General Feature Format, bản 3 | **Bảng tọa độ và chú thích**, không chứa trình tự (trừ khi nối thêm phần FASTA ở cuối) | `contig_1  Pyrodigal  CDS  505  726  .  -  0  ID=...;product=Lipoprotein` | Biết gene nào nằm ở đâu, chiều nào, kề gene nào → dựng cạnh đồ thị; đầu vào Panaroo |
+| `.gbff` / `.embl` | GenBank / EMBL | Trình tự **và** chú thích trong một file, định dạng cổ điển của NCBI/EBI | `LOCUS ...`, `FEATURES`, `ORIGIN` | Không dùng; Bakta xuất để nộp NCBI/EBI |
+| `.tsv` | Bảng tab | Một dòng mỗi feature, cột phẳng | cột contig, loại, start, stop, strand, gene, product | Đọc nhanh trong bảng tính |
+| `.json` | Cấu trúc lồng nhau | Toàn bộ kết quả Bakta (đầy đủ nhất) | | Không dùng |
+
+`.gff` và `.gff3` là cùng họ; `.gff3` ghi rõ là phiên bản 3 (dòng đầu `##gff-version 3`), phiên bản duy nhất còn dùng. Trong đồ án chúng giống nhau.
+
+**Cấu trúc FASTA (`.fna`, `.ffn`, `.faa`).** Mỗi bản ghi gồm một dòng tiêu đề bắt đầu bằng `>` (tên + mô tả), theo sau là trình tự được ngắt dòng (thường 60-80 ký tự). Ba đuôi chỉ khác **bảng chữ cái**: `.fna`/`.ffn` dùng 4 base `ACGT` (DNA, 1 ký tự = 1 nucleotide), `.faa` dùng 20 chữ cái amino acid (1 ký tự = 1 amino acid, 3 nucleotide cho 1 amino acid theo bảng mã di truyền). FASTA không có tọa độ, chiều, hay chú thích có cấu trúc; chỉ có tên và trình tự.
+
+**Cấu trúc GFF3.** Bảng 9 cột ngăn bằng tab, một dòng mỗi feature: `seqid` (contig), `source` (công cụ gọi, ví dụ Pyrodigal), `type` (CDS, rRNA, tRNA...), `start`, `end` (tọa độ 1-based, gồm cả hai đầu), `score`, `strand` (+/−), `phase` (0/1/2, khung đọc của CDS) và `attributes` (cặp `khóa=giá trị` ngăn bằng `;`: `ID`, `product`, `gene`, `Dbxref`). Dòng bắt đầu `#` là chú thích (phiên bản Bakta, database). GFF3 chỉ chứa *vị trí và mô tả*, không chứa chuỗi base hay amino acid.
+
+**Vì sao phải chia nhiều file.** Ba loại dữ liệu khác nhau về bản chất, và mỗi công cụ chỉ cần một loại:
+- **Trình tự** (chuỗi ký tự) và **chú thích** (bảng tọa độ) có cấu trúc khác nhau. Nhét chung thì file khó đọc bằng công cụ chung; tách ra thì BLAST chỉ cần FASTA, còn trình duyệt genome chỉ cần GFF.
+- **DNA và protein** là hai bảng chữ cái khác nhau. BLASTp, CNN trên protein, Panaroo cần `.faa`; AMRFinder chế độ nucleotide và phân tích SNP đồng nghĩa cần DNA (`.fna`/`.ffn`).
+- **Contig** (`.fna`) là bản gốc, còn `.ffn`/`.faa` là **suy ra** từ contig + tọa độ trong `.gff3`: cắt đoạn `start..end`, đảo bù nếu strand `−`, rồi dịch mã (`.faa`). Vì vậy `.gff3` là cầu nối: nhờ tọa độ mà gene nằm cạnh gene nào, và mới nối được lời gọi AMRFinder (theo vị trí trên contig) sang protein.
+- Kích thước (isolate `573.12858`, 5.095 CDS): `.faa` 1,9 MB, `.ffn` 5,1 MB, `.fna` 5,6 MB (~5,5 triệu base), `.gff3` 7,5 MB. GFF3 lớn nhất vì mỗi dòng mang cả chuỗi chú thích (`Dbxref` tới UniRef, KEGG, COG...); protein nhỏ nhất vì 3 base chỉ còn 1 ký tự.
+
+**Hai bản `.fna` của một isolate.** (1) **Contig thô** do bước ghép genome tạo ra, dùng làm đầu vào: `/media/data/biodataset/KlebsiellaPneumoniae/raw_data/<sample_id>.fna` (1.670 file, tiêu đề dạng `>573.12858.con.0001 NODE_1_length_702824_cov_77.3174 ...`). (2) **Bản Bakta ghi lại** trong thư mục kết quả `/media/data3/users/nguyendp/raw_data/results_bakta/<sample_id>/` cùng `.faa`, `.ffn`, `.gff3`, `.gbff`, `.embl`, `.tsv`, `.json`... Bakta đặt lại tên contig (ví dụ `contig_1`); `.gff3` của Bakta dùng tên này. Khi đối chiếu với kết quả AMRFinder (dùng tên contig gốc) phải nối theo trình tự giống hệt, như `link_amrfinder.py` làm.
 
 ---
 
@@ -81,15 +192,37 @@ Mục lục:
 
 **Chất ức chế β-lactamase.** Sulbactam, tazobactam đi kèm penicillin để chặn enzyme. Vì vậy ampicillin/sulbactam là một thuốc khác với ampicillin.
 
-**Porin (OmpK35, OmpK36).** "Cổng" trên màng ngoài cho thuốc đi vào tế bào. Đột biến làm mất porin giúp vi khuẩn kháng carbapenem kể cả khi không có carbapenemase, nhất là khi đi kèm ESBL/AmpC.
+**Porin (OmpK35, OmpK36).** "Cổng" trên màng ngoài (đặc trưng của vi khuẩn Gram âm) cho thuốc đi vào tế bào. Đột biến làm mất porin giúp vi khuẩn kháng carbapenem kể cả khi không có carbapenemase, nhất là khi đi kèm ESBL/AmpC.
 
 **Bơm đẩy (efflux pump).** Protein bơm thuốc ra khỏi tế bào, ví dụ oqxAB, acrAB. Thường gây kháng nhẹ với nhiều nhóm thuốc.
+
+**Gene kháng thuốc nội tại (intrinsic).** Gene kháng thuốc thuộc bộ gene lõi của loài, truyền dọc theo dòng dõi chứ không nhận từ ngoài. Dấu hiệu: (1) có ở gần như mọi isolate của loài (tần suất ≥ ~90%); (2) nằm trên nhiễm sắc thể, cùng bối cảnh gene lân cận ở mọi isolate; (3) không có phần tử di động (transposase, IS) bao quanh, trong đồ án gene nội tại có MGE trong 3 gene lân cận ~0% (xem mục 3); (4) cây phát sinh gene khớp với cây phát sinh loài; (5) tài liệu chuẩn (EUCAST, CARD) ghi nhận là nội tại của loài. Tần suất cao chỉ là dấu hiệu gián tiếp; dấu hiệu (3) kiểm chứng được trực tiếp trên dữ liệu. Tính nội tại là của loài đang nghiên cứu: emrD có ở 100% isolate *K. pneumoniae* của đồ án nên là gene nội tại ở đây, không cần nói tới cả họ Enterobacteriaceae.
+
+**Gene kháng thuốc mắc phải (acquired).** Gene nhận từ bên ngoài, thường qua plasmid, transposon hoặc phần tử di động khác, nên chỉ có ở một số isolate. Ví dụ: blaKPC, blaCTX-M, blaNDM, aac(3), sul1, tet(A).
+
+**Một tên gene, hai thân phận (allele).** Cùng tên gene nhưng allele khác nhau có thể là nội tại hoặc mắc phải, nên tên gene một mình chưa đủ kết luận. blaSHV: SHV-1, SHV-11, SHV-28 là allele nội tại trên nhiễm sắc thể, chỉ phá penicillin; SHV-12, SHV-5, SHV-7 là allele ESBL, hay nằm trên plasmid, làm kháng cephalosporin thế hệ 3. Một isolate có thể mang cả hai (SHV-11 trên nhiễm sắc thể và SHV-12 trên plasmid). Trong đồ án mọi allele SHV nằm chung một family, nên tên family không cho biết isolate mang loại nào. Tương tự fosA: *K. pneumoniae* có sẵn một bản trên nhiễm sắc thể (allele fosA5, fosA9, fosA10 trong dữ liệu), còn fosA3 hay gặp trên plasmid ở *E. coli* là bản mắc phải. Số lần gọi trong `amrfinder_exact_links.tsv` (26/11/2026, đếm theo protein, không theo isolate): SHV-28 636, SHV-12 291, SHV-11 283, SHV-1 186, SHV-5 28, SHV-7 18.
+
+**Chức năng bốn gene nội tại hay gặp (mỗi gene một câu).**
+- **emrD:** bơm đẩy thuộc họ MFS trên nhiễm sắc thể, đẩy một số hợp chất độc ra khỏi tế bào (kháng thuốc mức thấp, không gây kháng riêng lẻ).
+- **oqxA:** thành phần nối (membrane fusion protein) của bơm đa thuốc OqxAB, ghép bơm với kênh ngoài màng.
+- **oqxB:** thành phần vận chuyển trên màng trong của bơm OqxAB, bơm quinolone, nitrofurantoin, chloramphenicol ra ngoài và gây kháng mức thấp.
+- **fosA:** enzyme gắn glutathione vào fosfomycin làm thuốc mất tác dụng (fosfomycin không nằm trong 20 thuốc của đồ án).
+
+**Hai con số "family" khác nhau.** Đồ án có **16.107 family** (mọi gene của mọi isolate train, gồm cả gene thường) và **16.200 node** khi cộng 93 node đột biến điểm `pm:*`. Chỉ **61 family** (không tính đột biến điểm) được AMRFinder gọi là gene kháng thuốc ở ít nhất một isolate train; seed mở rộng chỉ lấy từ 61 family này. Trong 61 family có 6 family xuất hiện ở trên 90% isolate train (1.142 isolate): emrD 100%, blaSHV 98%, oqxB 98%, oqxA 98%, fosA 93% và family 0 100% (family 0 không phải gene, xem mục 11).
 
 **Enzyme biến đổi aminoglycoside.** Gắn thêm nhóm hóa học vào aminoglycoside để thuốc mất tác dụng. Tên theo kiểu aac (acetyl), aph (phosphate), ant/aad (nucleotide), ví dụ aac(6')-Ib, aac(3)-IIe.
 
 **16S methylase (armA, rmt).** Biến đổi đích của aminoglycoside trên ribosome, gây kháng rất mạnh với cả nhóm.
 
-**AMRFinder (AMRFinderPlus, NCBI).** Công cụ quét genome, so với thư viện các gene và đột biến kháng thuốc đã biết. Kết quả là một bảng, mỗi dòng là một lần phát hiện.
+**AMRFinder (AMRFinderPlus, NCBI).** Công cụ quét genome, so với thư viện các gene và đột biến kháng thuốc đã biết. Kết quả là một bảng, mỗi dòng là một lần phát hiện. Đồ án này dùng cơ sở dữ liệu đi kèm công cụ AMRFinderPlus làm nguồn gene kháng thuốc duy nhất (không dùng CARD).
+
+**CARD (Comprehensive Antibiotic Resistance Database).** Cơ sở dữ liệu kháng thuốc do Đại học McMaster (Canada) duy trì, được chuyên gia rà soát. Mỗi gene hoặc đột biến kháng thuốc là một mục trong ontology ARO (Antibiotic Resistance Ontology), ghi kèm trình tự tham chiếu, cơ chế kháng (bơm đẩy, bất hoạt thuốc, biến đổi đích, giảm thấm...), nhóm thuốc bị ảnh hưởng và loài mang gene. Công cụ đi kèm là RGI (Resistance Gene Identifier); ABRicate cũng có thể quét genome với bộ dữ liệu CARD. CARD và AMRFinder là hai nguồn gọi AMR độc lập, tên gene và phạm vi không trùng hoàn toàn. Trong đồ án: **cơ sở dữ liệu gene kháng thuốc được dùng là cơ sở dữ liệu đi kèm công cụ AMRFinderPlus (NCBI)**, không phải CARD; CARD chỉ có trong dữ liệu kế thừa (kết quả ABRicate CARD của `nguyendp/raw_data/`, không dùng làm nguồn chính) và làm tài liệu tham chiếu khi xác định gene nội tại (xem mục Gene kháng thuốc nội tại).
+
+**ORF (open reading frame, khung đọc mở).** Đoạn DNA có thể được dịch thành protein: bắt đầu bằng mã khởi đầu (thường ATG), đọc từng bộ ba nucleotide liên tiếp và kết thúc ở mã dừng. Trong genome vi khuẩn, gần như mọi ORF dài đủ mức là một gene mã hóa protein, nên "tìm gene" thực chất là tìm ORF thật trong contig. Genome thô chỉ là chuỗi A/T/G/C liền mạch, chưa có chỗ nào ghi "ở đây là một gene".
+
+**Prodigal.** Công cụ dự đoán gene (gene finder) cho vi khuẩn và archaea, không cần dữ liệu huấn luyện sẵn: tự học đặc điểm của chính genome đang xét (thành phần GC, vị trí gắn ribosome...) rồi quyết định ORF nào là gene thật. Đầu vào là contig, đầu ra là danh sách gene với vị trí và trình tự protein. Là bước tìm gene trước khi so với cơ sở dữ liệu kháng thuốc. Mô tả theo kiến thức chung, chưa đối chiếu tài liệu.
+
+**RGI (Resistance Gene Identifier).** Công cụ chính thức của CARD để gọi gene kháng thuốc từ contig. Quy trình: Prodigal tìm ORF, dịch ra protein, so với CARD bằng BLAST hoặc DIAMOND, rồi xếp mỗi lần khớp vào hạng Perfect (trùng hệt trình tự tham chiếu), Strict (vượt ngưỡng bit-score của gene đó) hoặc Loose (giống ở mức thấp, chỉ là ứng viên). RGI còn có mô hình biến thể để gọi **đột biến điểm** như gyrA, parC. Khác với AMRFinderPlus (cơ sở dữ liệu NCBI) mà đồ án dùng; hai công cụ độc lập, kết quả không trùng hoàn toàn. Mô tả theo kiến thức chung, chưa đối chiếu tài liệu.
 
 **Lần phát hiện (call, "lời gọi").** Một dòng của AMRFinder: gene X ở vị trí Y trên contig Z. Ví dụ: "contig 0002, vị trí 44373–45230: blaSHV-11, Class BETA-LACTAM". Cả 1.667 isolate có 26.137 lần phát hiện kháng thuốc. Khoảng 19% không gán được duy nhất cho một protein trong đồ án, nên không có cờ.
 
@@ -149,9 +282,21 @@ Lưu ý: Subclass CARBAPENEM gồm cả đột biến mất porin, không chỉ 
 
 **Cờ MGE trong G1 (4).** Integrase, transposase/IS, recombinase, tiếp hợp. Lấy bằng tìm từ khóa trên mô tả của Bakta, nên có thể sót hoặc nhầm. Khoảng 8,7% node có cờ transposase/IS, 8,0% có cờ tiếp hợp.
 
+**Plasmid.** Vòng DNA nhỏ nằm ngoài nhiễm sắc thể, tự sao chép, truyền ngang giữa các tế bào qua tiếp hợp. Phần lớn gene kháng thuốc **mắc phải** của *K. pneumoniae* nằm trên plasmid.
+
+**Ngữ cảnh gene (gene context).** Các gene nằm kề một gene trên cùng contig. Trong G1, ngữ cảnh được biểu diễn bằng cạnh "hai gene kề nhau trong vòng 3 gene" của đồ thị to, chứ không bằng đặc trưng riêng.
+
+**Đồng định vị với MGE (co-localization).** Gene kháng thuốc nằm gần một MGE. Đo trên bộ dữ liệu này: gene AMR **mắc phải** có MGE trong vòng 3 gene ở **84%** trường hợp, so với nền **12,6%**; gene nội tại và đột biến điểm gần như 0%.
+
+**Vì sao ngữ cảnh có thể quan trọng.** Cùng một gene bla, nếu phía trước có IS mang promoter mạnh (ví dụ ISEcp1 trước blaCTX-M) thì biểu hiện cao và kháng mạnh; ở vị trí khác có thể yếu hoặc gần như im lặng. Đây là một cách giải thích **bất đồng kiểu gene – kiểu hình**, tức isolate mang gene mà vẫn nhạy. Ý này đến từ **dịch tễ học phân tử và gen học vi khuẩn**, không phải từ học máy. Trong đồ án, hướng "đưa đặc trưng MGE vào mô hình" **chưa được kiểm chứng**: mới có thống kê mô tả ở trên, chưa đo được nó có tách được nhóm ME còn lại hay không.
+
+---
+
 ---
 
 ## 4. MIC, nhãn và chỉ số lâm sàng
+
+**Kháng sinh đồ (antibiogram, AST).** Xét nghiệm thử một chủng vi khuẩn với nhiều kháng sinh để biết thuốc nào ức chế hoặc diệt được nó. Kết quả mỗi thuốc là MIC, sau đó quy ra nhãn S/I/R theo ngưỡng. Đây là nguồn nhãn của đồ án (20 thuốc mỗi isolate), và PATRIC lưu kèm genome nên mới ghép được genome với nhãn.
 
 **MIC (nồng độ ức chế tối thiểu).** Nồng độ thuốc thấp nhất (mg/L) làm vi khuẩn không mọc được. MIC càng cao thì vi khuẩn càng kháng.
 
@@ -173,6 +318,16 @@ Phần lớn nhãn bị cắt. Ví dụ ampicillin có 1.598/1.629 nhãn là `> 
 **S / I / R.** Nhạy (susceptible), trung gian (intermediate), kháng (resistant). Khi tính VME/ME, đồ án **bỏ nhóm I**.
 
 **CLSI.** Viện tiêu chuẩn xét nghiệm lâm sàng Hoa Kỳ, ban hành ngưỡng S/I/R. Ngưỡng thay đổi theo năm.
+
+**FDA.** Cục Quản lý Thực phẩm và Dược phẩm Hoa Kỳ (U.S. Food and Drug Administration). Cấp phép thiết bị xét nghiệm kháng sinh đồ (AST) bán ở Mỹ; hướng dẫn 2009 đặt ngưỡng chấp nhận: ME < 3%, VME xét bằng khoảng tin cậy 95% (cận trên ≤ 7,5%, cận dưới ≤ 1,5%). Ngưỡng này dành cho thiết bị kiểu hình, các bài dự đoán từ genome mượn làm mục tiêu.
+
+**EUCAST.** Ủy ban châu Âu về xét nghiệm kháng sinh đồ, ban hành ngưỡng S/I/R của châu Âu (khác CLSI) và ECOFF. Báo cáo 2017 của tiểu ban WGS: chưa đủ bằng chứng để dùng genome thay kháng sinh đồ.
+
+**ECOFF.** Ngưỡng dịch tễ: MIC cao nhất của quần thể "hoang dại" (không có cơ chế kháng mắc phải). Khác ngưỡng lâm sàng: phân biệt có/không cơ chế, không phải điều trị được hay không.
+
+**ISO 20776-2.** Chuẩn quốc tế đánh giá hiệu năng xét nghiệm AST so với vi pha loãng trong canh thang; bản 2021 ưu tiên EA và độ lệch, không lấy CA làm tiêu chí chính.
+
+**CA (categorical agreement).** Tỉ lệ isolate mà lớp S/I/R dự đoán trùng lớp thật.
 
 **VME (very major error).** Isolate thật sự **kháng** nhưng bị đoán là **nhạy**, chia cho tổng isolate kháng. Lỗi nguy hiểm nhất: bác sĩ có thể dùng thuốc không có tác dụng.
 
@@ -321,77 +476,47 @@ Tính chất:
 
 ---
 
-## 8. Kiến trúc và tên cấu hình trong đồ án
+## 8. Kiến trúc và tên cấu hình
 
-Đánh số khối theo sơ đồ kiến trúc ở [tài liệu 03, mục 1](03_MO_HINH_KET_QUA.md#1-kiến-trúc-đa-thuốc-hiện-hành).
+Sơ đồ và tên đầy đủ: [03, mục 1 và 5](03_MO_HINH_DANH_GIA.md).
 
-**① Encoder protein.** Biến 5 loại thông tin của mỗi protein (biến thể, embedding chuỗi, 12 cờ chất lượng, family, allele) thành vector \(h_p\) 64 chiều. Dùng chung cho mọi protein.
+**Encoder protein.** Biến 5 loại thông tin của mỗi protein (vector biến thể, embedding chuỗi, 12 cờ chất lượng, family, allele) thành một vector 64 chiều. Dùng chung cho mọi protein.
 
-**Nhánh tập (set branch, `*_set`).** Coi isolate là một **tập** protein, không quan tâm vị trí: \(u_p = h_p\). Mô hình nền.
+**Nhánh tập (set branch).** Coi chủng là một **tập** protein, không quan tâm vị trí. Mô hình nền để so sánh.
 
-**② Nhánh đồ thị G1 (đồ thị bối cảnh gene).** Đồ thị con của từng isolate. Hạt giống là gene AMR (AMRFinder) và gene di động. Node là gene trong bán kính 5 gene quanh hạt giống, cạnh nối gene cách nhau ≤ 3 vị trí trên cùng contig. Nhánh này **sửa vector** của các gene trong đồ thị con, không tạo vector riêng.
+**Nhánh đồ thị.** Truyền tin trên đồ thị của chủng rồi **sửa vector node**, không tạo vector riêng. Hiện dùng G1 (gene nằm cạnh nhau trên DNA, cách nhau ≤ 3 gene).
 
-**Đặc trưng cạnh G1 (4).**
+**Đặc trưng cạnh G1 (4):** cách nhau mấy gene; khoảng trống DNA (log bp); có cùng chiều phiên mã không; gene nào đứng trước trên contig.
 
-| Đặc trưng | Ý nghĩa |
-|---|---|
-| Khoảng cách thứ hạng | Cách nhau 1, 2 hay 3 gene (chia cho 3) |
-| Khoảng cách bp | Khoảng trống DNA giữa hai gene (log, 0 nếu chồng lấn) |
-| Cùng chiều phiên mã | 1 nếu cùng chiều |
-| Gene nguồn nằm trước | 1 nếu cạnh đi từ vị trí nhỏ sang lớn trên contig (vị trí tọa độ, không phải chiều phiên mã) |
+**Đặc trưng node (22):** khoảng cách tới hai mép contig (2); lớp AMRFinder (11); phân lớp carbapenem/cephalosporin (2); là đột biến điểm (1); chống stress, độc lực (2); MGE: integrase, transposase/IS, recombinase, tiếp hợp (4). Các cờ không loại trừ nhau; 76% node không có cờ AMR hay MGE nào.
 
-**Đặc trưng node G1 (22).**
+**Ba chế độ cạnh (đối chứng).** *Cạnh thật*: gene thật sự kề nhau. *Cạnh xáo trộn*: giữ khung cạnh nhưng hoán vị vector gene trong chủng. *Không cạnh*: bỏ hết cạnh, các lớp vẫn chạy với cùng số tham số. Cạnh thật chỉ có ích khi tốt hơn **cả** hai.
 
-| Nhóm | Số cờ | Giá trị |
-|---|---|---|
-| Khoảng cách tới đầu trái / đầu phải contig (tối đa 5 gene, chia 5) | 2 | 0; 0,2; 0,4; 0,6; 0,8; 1 |
-| Class AMRFinder (10 nhóm) + "lớp khác" | 11 | 0 hoặc 1 |
-| Subclass carbapenem, cephalosporin | 2 | 0 hoặc 1 |
-| Đột biến điểm | 1 | 0 hoặc 1 |
-| Stress, độc lực | 2 | 0 hoặc 1 |
-| MGE: integrase, transposase/IS, recombinase, tiếp hợp | 4 | 0 hoặc 1 |
+**Hai cách ghép.** *Thay thế*: u = c, vector gốc mất (đã bị bỏ: làm mịn quá mức). *Cổng*: u = h + σ(W[h‖c]) ⊙ proj(c), vector gốc được giữ, bối cảnh chỉ cộng thêm.
 
-Các cờ không loại trừ nhau. 76% node không có cờ AMR hay MGE nào. Khoảng 29% node có ít nhất một đầu sát mép contig.
+**Gộp theo thuốc (attention pooling).** Mỗi thuốc có một "câu hỏi" riêng, chấm điểm mọi node rồi lấy trung bình có trọng số, ra 20 vector cho mỗi chủng.
 
-**Ba chế độ cạnh (đối chứng).**
-- **Cạnh thật (`real`):** cạnh nối gene kề nhau trên contig.
-- **Cạnh xáo trộn (`shuffled`):** giữ khung cạnh, nhưng hoán vị ngẫu nhiên vector gene trong đồ thị con, nên láng giềng là gene bất kỳ của cùng isolate.
-- **Không cạnh (`noedges`):** bỏ hết cạnh; các lớp vẫn chạy với cùng số tham số, mỗi gene chỉ tự biến đổi.
+**DropNode.** Lúc học, giấu ngẫu nhiên một tỉ lệ node của mỗi chủng (0,2 = 20%) để mô hình không dựa vào một node duy nhất; lúc dự đoán không giấu. Luôn giữ ít nhất 1 node.
 
-Cạnh thật chỉ có ích khi tốt hơn **cả** xáo trộn **và** không cạnh.
+**Đầu ra theo nấc (bins).** Thay vì một phân phối Normal, mô hình cho **xác suất của từng nấc pha loãng** của thuốc. Nhãn kiểm duyệt là tổng xác suất của các nấc tương ứng. Lợi: MIC có thể có hai đỉnh, Normal một đỉnh không biểu diễn được.
 
-**Hai cách ghép.**
-- **Thay thế (`replace`, bản đầu):** \(u_p = c_p\); vector gốc mất.
-- **Cổng (`gated`, bản sửa):** \(u_p = h_p + \sigma(W[h_p\|c_p]) \odot \text{proj}(c_p)\); vector gốc được giữ, bối cảnh chỉ cộng thêm.
+**Đồ thị to (đồ thị chung + mặt nạ).** Một đồ thị dùng cho mọi chủng: tập node và tập cạnh cố định, đánh số một lần; mỗi chủng chỉ **bật** phần của mình. Node là family (không phải protein, vì mỗi protein chỉ thuộc một chủng), nên cùng một gene luôn có cùng số hiệu node ở mọi chủng.
 
-**③ Pooling theo thuốc.** Mỗi thuốc có một câu hỏi attention riêng, ra 20 vector \(z_{i,d}\) cho mỗi isolate.
+**Cạnh lạ.** Cạnh của chủng validation/test mà hai family chưa từng kề nhau ở train (1% cạnh validation). Vẫn dùng bình thường, vì mô hình không học tham số riêng cho từng cạnh.
 
-**④ Biểu diễn thuốc.** One-hot (`onehot`), one-hot nhóm (`group`), fingerprint (`mol`), fingerprint + one-hot (`molid`).
+**Tập node T0–T3 (prior sinh học, không dùng nhãn).** T0 = gene AMRFinder gọi + đột biến điểm; T0c = T0 + 44 gene chọn tay; **T1** = T0c + gene cùng cụm phiên mã; T2, T3 = T1 + gene cách ≤ 5 kb, ≤ 15 kb. Trung vị 15/66/71/78/83 node mỗi chủng. T1 là tập đang dùng.
 
-**⑤ ML-GCN (đồ thị thuốc).** Đồ thị 20 node thuốc. Cạnh 1 giữa thuốc cùng nhóm, 0,5 giữa các nhóm β-lactam. Vector thuốc đi qua GCN 2 lớp có residual. Biến thể: theo nhóm (`mlgcn_class`), hoán vị tên thuốc (`mlgcn_shuffled`), tự học (`mlgcn_learned`, kiểu A-GCN).
+**Node đột biến điểm (`pm:`).** Một node cho mỗi đột biến cụ thể, ví dụ `pm:gyrA_S83I`. Cần vì gene như gyrA có ở mọi chủng: biết "có gyrA" không giúp gì, thông tin nằm ở chỗ gyrA có bị đột biến không. Hình dung gyrA là ổ khóa mà thuốc tra vào: chủng nào cũng có ổ khóa, nhưng nếu mảnh ở vị trí 83 bị thay thì chìa không vừa nữa. Không có cạnh (đột biến nằm bên trong một gene, không có hàng xóm trên DNA).
 
-**⑥ Head.** MLP trên \([z_{i,d} \| e_d]\), ra μ (cộng với MIC trung bình train của thuốc) và σ.
+**Family số 0.** Chỗ giữ tạm cho protein chưa gán được family. Không phải một gene, nên bị loại khi dùng family làm node.
 
-**⑦ Loss.** NLL có xét cận, trung bình trong từng thuốc rồi qua 20 thuốc.
+**Mặt nạ node theo thuốc; núm mở mềm.** *Lọc cứng*: xóa hẳn node ngoài tập T. *Mặt nạ theo thuốc*: mỗi thuốc được quy định trước tập node nó nhìn. *Núm mở mềm (cổng)*: giữ mọi node, nhân mỗi node với một số 0–1 học được, khởi tạo theo tầng prior, kèm **phí mở cổng** (phạt cộng vào loss theo độ mở) để mô hình chỉ mở node khi đáng. Cả ba đều đã thử và chỉ hòa mốc.
 
-**Tên cấu hình.**
+**M0.** Mốc đơn giản nhất: đoán theo phân bố MIC train của từng thuốc, không nhìn genome.
 
-| Tên | Ý nghĩa |
-|---|---|
-| `meanmax_set` | Nhánh tập, pooling mean/max |
-| `attn_set` | Nhánh tập, attention theo thuốc, one-hot |
-| `attn_real` / `attn_shuffled` / `attn_noedges` | G1 bản đầu (thay thế, 2 lớp), 3 chế độ cạnh |
-| `attn_real_mol`, `attn_real_group` | G1 bản đầu, cạnh thật, thuốc là fingerprint / one-hot nhóm |
-| `gate1_*` | G1 cổng, 1 lớp, 3 chế độ cạnh |
-| `gate2ir_*` | G1 cổng, 2 lớp + initial residual, 3 chế độ cạnh |
-| `attn_set_mol`, `attn_set_molid` | Nhánh tập, thuốc là fingerprint / fingerprint + one-hot |
-| `mlgcn_class` / `mlgcn_shuffled` / `mlgcn_learned` | Nhánh tập + ML-GCN |
+**STRING.** Cơ sở dữ liệu tương tác protein–protein; nhánh STRING cũ đã bỏ vì không chứa carbapenemase và cạnh gần như cố định.
 
-**M0.** Mốc đơn giản nhất: dự đoán theo phân bố MIC train của từng thuốc, không nhìn genome. Macro NLL 0,844.
-
-**G2–G7.** Các loại đồ thị khác trong kế hoạch: pangenome (G2), tri thức cơ chế (G3), STRING mở rộng (G4), đồng chọn lọc (G5), plasmid (G6), isolate–isolate (G7, không dùng vì rò rỉ dòng).
-
-**STRING.** Cơ sở dữ liệu tương tác protein–protein. Nhánh STRING cũ (A–D) bỏ sót carbapenemase vì chúng không có trong STRING.
+**Cạnh cố định so với cạnh học được.** *Cố định*: quyết định trước khi học, từ nguồn ngoài hay quy tắc (STRING, G1, đồ thị 20 thuốc); trong dự án chúng gần như giống nhau ở mọi chủng nên truyền tin không phân biệt được chủng. *Học được*: mô hình tự học cặp node nào ảnh hưởng lẫn nhau; cấu trúc tương tác chung, còn trạng thái node khác nhau theo chủng.
 
 ---
 
@@ -399,66 +524,114 @@ Cạnh thật chỉ có ích khi tốt hơn **cả** xáo trộn **và** không 
 
 **NLL (negative log-likelihood).** Đo mô hình đặt bao nhiêu xác suất vào nhãn thật; thấp hơn là tốt hơn. Phạt cả đoán sai lẫn tự tin quá mức.
 
-**Macro / micro NLL.** Macro: trung bình trong từng thuốc rồi trung bình đều 20 thuốc (thuốc nào cũng quan trọng như nhau). Micro: trung bình trên mọi cặp isolate–thuốc. **Chỉ số chính là macro.**
+**Macro / micro.** Macro: trung bình trong từng thuốc rồi trung bình đều 20 thuốc (thuốc nào cũng quan trọng như nhau). Micro: trung bình trên mọi cặp. **Chỉ số chính là macro.**
 
-**Cặp isolate–thuốc.** Một ô trong bảng 1.630 × 20. Validation có 3.161 cặp có nhãn.
+**NLL theo khoảng.** Nhãn exact z được tính như khoảng (z−1, z]. Bắt buộc khi so đầu ra theo nấc với đầu ra Normal, vì mật độ xác suất và xác suất không so trực tiếp được.
 
-**Độ lệch chuẩn giữa seed.** Kết quả thay đổi bao nhiêu khi chỉ đổi seed. Hiện khoảng 0,03–0,07, lớn hơn phần lớn sai khác giữa các cấu hình.
+**Cặp chủng–thuốc.** Một ô trong bảng 1.630 × 20.
 
-**Paired bootstrap.** Lấy mẫu lại các isolate validation có hoàn lại nhiều lần, mỗi lần tính hiệu hai cấu hình **trên cùng các isolate**. Cho khoảng tin cậy của hiệu. Chỉ phản ánh nhiễu do chọn isolate, không gồm nhiễu do seed.
+**Nhãn kiểm duyệt (censored).** Nhãn chỉ nói MIC nằm về một phía của giới hạn đo (`> 8`, `≤ 1`), không nói giá trị chính xác. Chiếm phần lớn dữ liệu.
 
-**Khoảng tin cậy 95% (CI).** Khoảng chứa hiệu thật với độ tin cậy 95% (theo bootstrap). Nếu CI chứa 0 thì chưa phân biệt được hai cấu hình.
+**Độ lệch chuẩn giữa seed.** Kết quả đổi bao nhiêu khi chỉ đổi seed: khoảng 0,03–0,07, lớn hơn phần lớn khác biệt giữa các cấu hình. Vì vậy mọi kết luận cần 3 seed và nhiều fold.
 
-**Kết quả âm.** Thí nghiệm cho thấy ý tưởng không giúp. Vẫn có giá trị khi có đối chứng đầy đủ.
+**Paired bootstrap.** Lấy mẫu lại các chủng có hoàn lại nhiều lần, mỗi lần tính hiệu hai cấu hình **trên cùng các chủng**, cho khoảng tin cậy của hiệu. Chỉ phản ánh nhiễu do chọn chủng, **không** gồm nhiễu seed.
+
+**Khoảng tin cậy 95%.** Nếu khoảng chứa 0 thì chưa phân biệt được hai cấu hình.
+
+**AUC.** Đo khả năng **xếp hạng**: lấy ngẫu nhiên một chủng kháng và một chủng nhạy, AUC là xác suất mô hình cho chủng kháng điểm cao hơn. 0,5 là tung đồng xu. AUC không phụ thuộc vạch gọi R/S, nên dùng để phân biệt "mô hình phân biệt tốt hơn" với "chỉ dời vạch".
+
+**Điểm cắt (vạch gọi kháng).** Hạ vạch thì VME giảm, ME tăng; nâng vạch thì ngược lại. Giống chỉnh độ nhạy chuông báo cháy: càng nhạy càng ít bỏ sót, nhưng càng hay kêu nhầm lúc nấu ăn.
+
+**Chọn chéo fold.** Chọn một tham số sau huấn luyện (ví dụ vạch gọi kháng) trên dự đoán validation của 4 fold, rồi áp lên fold thứ 5, lần lượt cho cả 5 fold. Không chọn trên train, vì mô hình đã thuộc train.
+
+**Fold trong (nested CV).** Chặt hơn: chỉ dùng phần train của một fold để chọn, chia tiếp phần đó thành các fold nhỏ hơn. Cần khi thứ được chọn là một quyết định thiết kế, không chỉ một ngưỡng.
+
+**Xáo trộn đầu vào (input ablation).** Giữ nguyên mô hình đã học, làm hỏng một loại đầu vào **lúc dự đoán** rồi đo chỉ số tệ đi bao nhiêu. Đo **mức mô hình dựa vào** đầu vào đó; **không** đo thông tin còn thiếu, và không cho biết nếu huấn luyện lại mà không có nó thì mô hình bù được bao nhiêu.
+
+**Cộng tính so với thay thế nhau.** Khi làm hỏng hai đầu vào: nếu tổn thất khi hỏng cả hai **bằng tổng** hai tổn thất riêng thì hai đầu vào bổ sung cho nhau. Nếu **lớn hơn tổng** thì chúng thay thế nhau (mất cái này, cái kia bù được). Đo được: vector biến thể và node `pm:` cộng tính (0,048 + 0,012 = 0,060); các khối **trong** vector biến thể thì thay thế nhau.
+
+**Độ thuần khiết (purity).** Kiểm một đặc trưng có xác định được đặc trưng khác không: nhóm theo cái thứ nhất, mỗi nhóm đoán theo giá trị đa số của cái thứ hai, tính tỉ lệ đúng. Bằng 1,000 nghĩa là thông tin **trùng lặp hoàn toàn**. Phải so với mốc đoán theo đa số.
+
+**Đối chứng xáo trộn (permutation control).** Chạy lại đúng cấu hình nhưng với thông tin **sai** (hồ sơ, láng giềng, nhóm thuốc bị hoán vị giữa các chủng). Cùng số tham số, nên nếu cấu hình mới chỉ thắng nhờ thêm tham số thì đối chứng cũng thắng. Kết quả chỉ được tính khi đối chứng gần như không cải thiện.
+
+**Ngưỡng đặt trước (pre-registered).** Viết điều kiện "đạt / dừng" ra giấy **trước khi xem số**. Nhận định rút ra sau khi thấy số phải ghi rõ là phân tích bổ sung.
+
+**Kết quả âm.** Thí nghiệm cho thấy ý tưởng không giúp. Vẫn có giá trị khi có đối chứng đầy đủ, và vẫn phải báo cáo.
+
+**Lượt giả (pseudo-run).** Thư mục có cùng định dạng với một lượt huấn luyện (`predictions.tsv`, `probs.tsv`) nhưng do script tính lại từ dự đoán có sẵn, để dùng chung các script báo cáo.
 
 ---
 
-## 10. Ý tưởng từ lĩnh vực khác
+## 10. Phân tích lỗi và hồ sơ cơ chế
 
-**Recommender (hệ gợi ý).** Bài toán điền ma trận user × item. Trong đồ án: isolate là user, thuốc là item, MIC là rating. Chi tiết: [Idea 1a](../Idea%201a%20-%20Recommender%20isolate%20x%20thuoc.md).
+**Yếu tố cần nhưng chưa đủ.** Lời gọi AMRFinder khớp thuốc nhưng một mình không gây kháng: mất porin ompK35 (cần thêm enzyme), đột biến vùng khởi động blaSHV, gene nội tại oqxAB, chỉ một trong hai gene của thuốc phối hợp (sul mà không có dfrA), enzyme yếu với thuốc đó (aac(6')-Ib với amikacin). Đây là phần lớn trường hợp "chủng nhạy mà mang gene kháng".
 
-**Cold-start.** User mới chưa có tương tác nào. Isolate test là cold-start hoàn toàn vì không có nhãn nào.
+**Lối tắt theo dòng.** Mô hình dùng dấu hiệu của dòng (ST, gene nền, số gene kháng nhóm khác) thay cho cơ chế thật. Giống đoán một người hút thuốc vì cả nhà người đó hút: thường đúng, nhưng sai với người không hút. Trên dòng mới, lối tắt này dễ sai.
 
-**Hai tháp (two-tower).** Một tháp biểu diễn user, một tháp biểu diễn item, rồi ghép lại. Mô hình hiện tại thuộc dạng này (tháp isolate và tháp thuốc).
+**Hướng lỗi.** Tỉ lệ giữa số lỗi R→S (VME) và S→R (ME) **tính bằng số tuyệt đối**. Cùng một số lỗi, thuốc có ít chủng nhạy sẽ có ME rất cao.
 
-**ML-GCN.** Phân loại ảnh đa nhãn (CVPR 2019): dựng đồ thị trên các nhãn để các nhãn liên quan chia sẻ thông tin. Đồ án dùng ý này cho 20 thuốc.
+**Hồ sơ cơ chế (của một cặp chủng–thuốc).** Tập gene và đột biến AMRFinder **liên quan tới đúng thuốc đó** mà chủng mang, gộp thành một "nhãn dán". Ví dụ với TMP/SMX: chủng A có `dfrA12 + sul1`, chủng B chỉ có `sul1`, chủng C không có gì. Hai chủng cùng hồ sơ khi mang đúng cùng tập gene đó.
 
-**A-GCN.** Biến thể của ML-GCN: đồ thị giữa nhãn do mô hình tự học.
+**Bảng tra theo hồ sơ.** Với mỗi thuốc, đếm trong các chủng **của 4 fold còn lại** xem mỗi hồ sơ có bao nhiêu chủng kháng, bao nhiêu nhạy; lấy tỉ lệ đó làm xác suất kháng cho chủng mới cùng hồ sơ. Hồ sơ có dưới 3 chủng ở fold khác là **hồ sơ hiếm**, bảng không trả lời được. Bảng chỉ cho xác suất, **không cho MIC**, nên không tính được NLL. Dùng làm thước đo "nếu chỉ biết gene khớp thuốc thì đoán được tới đâu".
 
-**MMoE / PLE.** Học đa nhiệm trong quảng cáo: nhiều "chuyên gia", mỗi nhiệm vụ một cổng chọn chuyên gia. Đề xuất cho tuần tới: mỗi thuốc tự chọn có dùng nhánh đồ thị hay không.
+**Ngân sách lỗi.** Chia các lỗi còn lại thành ô theo nguyên nhân, để biết phần nào sửa được: hồ sơ ≥ 90% kháng thì dữ liệu gene không phân biệt được; hồ sơ < 50% kháng thì bảng tra đã đoán đúng mà mô hình sai, nên còn sửa được.
 
-**Seesaw / negative transfer.** Trong học đa nhiệm: nhiệm vụ này tốt lên thì nhiệm vụ kia tệ đi. Ví dụ cạnh thật hại carbapenem nhưng giúp aminoglycoside.
+**Kho tra (store).** Các chủng train (hồ sơ + MIC đã biết) được giữ để tra lúc dự đoán. Kho của fold g không chứa fold g. Lúc chạy test: kho = toàn bộ train + validation.
 
-**MIL (multiple instance learning).** Từ giải phẫu bệnh số: một ảnh lớn cắt thành nhiều mảnh, chỉ có một nhãn cho cả ảnh. Tương ứng: genome là "túi" 5.000 protein, chỉ vài gene quyết định.
-
-**V-REx / GroupDRO / EERM.** Phương pháp tổng quát hóa ngoài phân phối: ép mô hình làm tốt đều trên mọi "môi trường" (ở đây là các ST), để học cơ chế thay vì dấu vết dòng.
+**Mã hóa đích (target encoding).** Biến một đặc trưng hạng mục thành tỉ lệ nhãn của hạng mục đó. Dễ rò rỉ: phải đếm chỉ trên train của từng fold, không bao giờ trên chủng đang chấm.
 
 ---
 
-## 11. Xếp hạng node (Idea 9)
+## 11. Ý tưởng mượn từ lĩnh vực khác
 
-**Xếp hạng node (node ranking).** Chấm điểm từng gene family của một isolate rồi chỉ giữ top-k, để giảm ~5.000 node mỗi isolate xuống một tập nhỏ trước khi dựng graph mới. Hai độ đo đã làm: B (thông tin tương hỗ, có nhãn) và F (prior sinh học, không nhãn). Xem [Độ đo xếp hạng node protein](../Độ%20đo%20xếp%20hạng%20node%20protein.md).
+**Recommender (hệ gợi ý).** Điền ma trận user × item. Ở đây: chủng là user, thuốc là item, MIC là rating. Mô hình hiện tại đã là một recommender **dựa trên nội dung** (hai tháp: tháp genome và tháp thuốc). Lưu ý: ma trận MIC gần như đầy (97% ô có nhãn), nên lý do chính để dùng matrix completion không đúng với bộ dữ liệu này; cái khó thật là chủng test hoàn toàn mới (**cold-start**) và nhãn bị kiểm duyệt nặng.
 
-**NMI (normalized mutual information).** Mức gene có/không liên quan tới nhãn R/S, chia cho entropy của nhãn để so được giữa các thuốc. Tính chỉ trên tập train.
+**Wide & Deep, DIN, SIM, MMoE/PLE (quảng cáo, gợi ý).** Nhớ tổ hợp đặc trưng thưa cộng với khái quát hóa; gene nào quan trọng tùy thuốc; nhiều "chuyên gia" với cổng chọn theo nhiệm vụ. Đã thử các bản tương ứng (nhánh locus, attention kiểu DIN, độ lệch lớp gene × thuốc): đều không hơn mốc.
 
-**Prior sinh học (độ đo F).** Chọn node bằng kiến thức đã biết, không dùng nhãn. Năm tập lồng nhau: T0 = gene AMRFinder gọi + đột biến điểm; T0c = T0 + danh sách curated (44 gene, do người viết soạn, là giả định); T1 = T0c + gene cùng operon; T2 = T1 + gene cách ≤ 5 kb; T3 = T1 + gene cách ≤ 15 kb (T3 chứa T2). Trung vị 15/66/71/78/83 node mỗi isolate. Mã: `mic_gnn/multidrug/rank_nodes_prior.py`; kết quả ở mục 6 của [Idea 9](../Idea%209%20-%20Xep%20hang%20node%20theo%20MI.md).
+**Fi-GNN, AutoInt, DCN-V2 (tương tác đặc trưng).** Mỗi đặc trưng là một node, mô hình tự học cặp nào ảnh hưởng lẫn nhau. Là nền của hướng "đồ thị tương tác học được" ([05, mục 2](05_HUONG_TIEP_THEO.md)). Bài gốc chạy trên dữ liệu hàng chục triệu chiều, không phải ~1.100 mẫu.
 
-**Đồ thị to (đồ thị chung + masking).** Một đồ thị dùng cho mọi isolate: tập đỉnh và tập cạnh cố định, đánh số một lần; mỗi isolate bật một phần (masking). Đỉnh là family (không phải protein vật lý, vì protein chỉ thuộc một isolate), nên cùng một gene luôn có cùng chỉ số đỉnh ở mọi isolate; protein cùng family trong một isolate gộp thành một đỉnh. Tập cạnh = mọi cặp family từng kề nhau ở isolate train; mỗi isolate chỉ bật cạnh mà hai gene thật sự kề nhau trong genome của nó ("mặt nạ cạnh theo isolate"). Nếu bật theo có mặt hai đầu thì cạnh lại gần như hằng số. Trên train: 16.107 đỉnh, 78.227 cạnh, mỗi isolate dùng ~32% đỉnh.
+**ML-GCN, A-GCN (phân loại ảnh đa nhãn).** Dựng đồ thị trên các nhãn để nhãn liên quan chia sẻ thông tin; A-GCN tự học đồ thị đó. Đã thử cho 20 thuốc: đồ thị đúng ngang đồ thị hoán vị.
 
-**Family số 0.** Chỗ giữ tạm cho protein chưa gán được family (không đạt ngưỡng BLAST hoặc Panaroo không giữ). Không phải một gene; bị loại khi dùng family làm đỉnh.
+**MIL (multiple instance learning), từ giải phẫu bệnh số.** Một ảnh lớn cắt thành nhiều mảnh nhưng chỉ có một nhãn. Tương ứng: genome là "túi" 5.000 protein, chỉ vài gene quyết định.
 
-**Cạnh lạ.** Cạnh của isolate validation/test mà hai family chưa từng kề nhau ở train. Ở G1 vẫn dùng bình thường, vì mô hình không học tham số riêng cho từng cạnh.
+**Seesaw / negative transfer.** Trong học đa nhiệm: nhiệm vụ này tốt lên thì nhiệm vụ kia tệ đi. Quan sát được nhiều lần ở đây (cạnh thật hại carbapenem nhưng giúp aminoglycoside; tập node tốt cho aminoglycoside lại xấu cho cephalosporin).
 
-**Đỉnh đột biến điểm (`pm:`).** Một đỉnh cho mỗi đột biến điểm cụ thể do AMRFinder gọi, ví dụ `pm:gyrA_S83I`. Cần vì gene như gyrA có ở mọi chủng: biết "có gyrA" không giúp gì, thông tin nằm ở chỗ gyrA có bị đột biến không. Hình dung gyrA là ổ khóa mà thuốc (chìa) tra vào: chủng nào cũng có ổ khóa, nhưng nếu một mảnh ở vị trí 83 bị thay thì chìa không vừa nữa; đỉnh `pm:gyrA_S83I` là bóng đèn sáng khi có đúng kiểu thay đó. Trên G1 hiện để cô lập (không cạnh), vì đột biến là "lỗi chính tả" bên trong một gene chứ không phải gene nằm cạnh gene khác.
+**V-REx / GroupDRO / IRM (tổng quát hóa ngoài phân phối).** Ép mô hình làm tốt đều trên mọi "môi trường" (ở đây là dòng vi khuẩn), để học cơ chế thay vì dấu vết dòng. Tài liệu cho thấy ERM tinh chỉnh kỹ thường đã ngang các phương pháp này.
 
-**Cạnh cũ (cạnh cố định).** Cạnh được quyết định trước khi học, từ nguồn ngoài hoặc quy tắc cố định: STRING (cơ sở dữ liệu tương tác protein), G1 (gene nằm cạnh nhau trên DNA), ML-GCN (đồ thị giữa 20 thuốc). Trong đồ án chúng gần như giống nhau ở mọi isolate, nên truyền tin qua chúng không giúp phân biệt mẫu.
+**Truy hồi (retrieval): TabR, ModernNCA, kNN-KD.** Mô hình tra láng giềng trong một kho lúc dự đoán. Nguyên tắc rút ra: truy hồi **lúc huấn luyện phải giống lúc triển khai**, nên khi muốn tổng quát hóa sang dòng mới thì phải che cả nhóm dòng của chính mẫu đang học.
 
-**Cạnh học được (tương tác học được).** Không vẽ dây trước; mô hình tự học cặp node nào cùng có mặt thì ảnh hưởng tới kháng thuốc (hướng Idea 1d). Cấu trúc tương tác chung cho mọi isolate, còn trạng thái node (có/không gene, đột biến) khác nhau theo isolate.
+**RCA+ (Root Conflict Analysis, TRIZ).** Phân tích nguyên nhân có đánh dấu nguyên nhân **vừa có lợi vừa có hại** (mâu thuẫn). Mâu thuẫn được giải bằng cách **tách** (theo điều kiện, thời gian, không gian), không bằng cách bỏ nguyên nhân. Dùng khi phân tích "lọc node giúp nhóm thuốc này, hại nhóm kia".
 
-**Operon.** Chuỗi gene liền nhau, cùng strand, cách nhau ngắn (ở đây ≤200 bp), thường được phiên mã cùng nhau. Gene nằm cạnh một gene kháng thuốc cùng operon được coi là có liên quan.
+**Phân tích sống còn, kinh tế lượng.** Nguồn gốc của likelihood có kiểm duyệt (nhãn `> x`, `≤ x`), thứ dự án dùng làm hàm mất mát.
 
-**Seed mở rộng.** Gene AMR dùng làm điểm xuất phát để kéo thêm gene lân cận vào tập. Chỉ gene AMR không phải đột biến điểm và có family ở ≤90% isolate train mới được làm seed; gene nội tại (blaSHV, fosA, oqxAB) bị loại vì sẽ kéo cùng một nhóm gene lõi vào mọi isolate.
+---
 
-**Bảng nối chính xác (`amrfinder_exact_links.tsv`).** Bảng nối lời gọi AMRFinder với `(sample_id, protein_id)` theo quy tắc bảo thủ (trình tự, tọa độ và strand phải khớp). Có 45.473 lời gọi, nhưng 10.980 lời gọi gốc không nối được. Chỉ có 2.597 dòng POINT.
+## 12. Vài lưu ý hay nhầm
 
-**Lỗi lấy đột biến điểm (pm-node bug).** Trong `rank_nodes_prior.py`, node đột biến điểm (`pm:parC_S80I`, `pm:gyrA_S83I`...) được lấy từ bảng nối chính xác. Bảng này thiếu phần lớn lời gọi POINT, nên nhiều isolate thực tế mang đột biến lại bị tính là không mang. Hệ quả: tập prior thiếu node đột biến điểm, và các dòng ciprofloxacin, levofloxacin, cefazolin, ceftriaxone trong bảng so với MI sai (hiện `nan%` hoặc 11%). Cách sửa: đọc `pm:` từ file `*_amr.txt` gốc của AMRFinder (Subtype bắt đầu bằng POINT), như `rank_nodes_mi.py` đã làm. Phát hiện 16/11/2026, đã sửa 18/11/2026 (kết quả mới ở `runs/rank_prior_v2/`).
+**`Protein id` = NA trong kết quả AMRFinder.** Cột này trống ở mọi dòng, vì AMRFinder chạy trên DNA của contig, không kèm danh sách protein. Nó chỉ biết lời gọi nằm ở contig nào, từ base nào đến base nào; muốn biết thuộc protein nào thì phải nối theo vị trí.
+
+**Nối chính xác và nối chồng lấn.** *Chính xác*: tọa độ phải trùng đúng tọa độ gene; an toàn nhưng hỏng khi AMRFinder báo đoạn gióng ngắn hoặc dài hơn (parC 0%, ompK35 1%). *Chồng lấn*: chọn gene phủ lên đoạn AMRFinder nhiều base nhất; nối được hầu hết đột biến điểm. Hình dung: nối chính xác đòi hai cây thước dài bằng nhau và khớp mép; nối chồng lấn chỉ hỏi cây thước nào đè lên nhiều nhất.
+
+**Method của AMRFinder.** `EXACTX` trùng 100% protein tham chiếu; `ALLELEX` trùng 100% một allele đã đặt tên; `BLASTX` giống nhưng không trùng hẳn; `PARTIALX`, `PARTIAL_CONTIG_ENDX` chỉ khớp một phần hoặc bị cắt ở mép contig (có thể do lắp ráp chứ không phải gene hỏng); `INTERNAL_STOP` có codon dừng sớm; `POINTX` / `POINTN` là đột biến tìm bằng gióng protein / gióng DNA.
+
+**POINT và POINT_DISRUPT.** `POINT`: thay đổi cụ thể có trong danh mục (gyrA_S83I). `POINT_DISRUPT`: gene bị phá (codon dừng sớm, lệch khung), ví dụ `ompK35_E42RfsTer47`.
+
+**Danh mục đột biến.** AMRFinder chỉ gọi đột biến **có trong danh mục** (với *K. pneumoniae*: 124 đột biến protein trên 26 gene và 1 đột biến DNA). Đột biến mới không được gọi.
+
+**Lỗi lấy đột biến điểm (đã sửa 18/11/2026).** Node `pm:` từng được lấy từ bảng nối chính xác, vốn thiếu phần lớn lời gọi POINT, nên nhiều chủng mang đột biến bị tính là không mang. Nay đọc thẳng từ file `*_amr.txt` gốc.
+
+**Chuỗi kiểu operon (quy tắc xấp xỉ của dự án).** Từ một gene AMR, đi từng bước sang gene kề trên cùng contig; chỉ nhận gene **cùng chiều** và cách gene trước ≤ 200 bp; dừng ở bước đầu tiên vi phạm, hoặc sau 6 bước, hoặc hết contig. Đây là heuristic theo chiều và khoảng cách, **không** phải dự đoán operon thật: ngưỡng chọn trước, chưa đối chiếu với operon đã biết. Gene AMR trên plasmid hay transposon thường đứng cạnh nhau mà không cùng operon.
+
+**Seed mở rộng.** Gene AMR dùng làm điểm xuất phát để kéo thêm gene lân cận vào tập node. Chỉ gene AMR không phải đột biến điểm và có family ở ≤ 90% chủng train mới được làm seed; gene nội tại (blaSHV, fosA, oqxAB, emrD) bị loại vì sẽ kéo cùng một nhóm gene lõi vào mọi chủng. Đã kiểm: bỏ ngưỡng thì phần node thêm vào gần như giống nhau giữa các chủng (Jaccard 0,64–0,71), nên không giúp phân biệt.
+
+---
+## 13. Mã hóa trình tự DNA cho mô hình học máy
+
+Mạng nơ-ron không đọc được chữ A/C/G/T, nên trình tự phải đổi thành số. Cách đổi quyết định mô hình nhìn thấy thông tin gì. Ví dụ dưới đây dùng chuỗi **ACGGA**.
+
+**One-hot theo từng nucleotide.** Mỗi nucleotide là một hàng, 4 cột A, C, G, T, mỗi hàng đúng một số 1. Chuỗi n nucleotide thành ma trận (n × 4). **Không mất thông tin**: số lần xuất hiện và vị trí của từng nucleotide đều giữ nguyên, dựng lại được chuỗi gốc. Ví dụ A xuất hiện hai lần thì hai hàng khác nhau có số 1 ở cột A. Khác với đếm k-mer, là cách mới mất thứ tự và vị trí. Số hàng của ma trận chính là **độ dài chuỗi**, không phải số gene.
+
+**Độ dài đầu vào cố định và đệm (padding).** Nhiều mạng (CNN, transformer) cần mọi mẫu cùng độ dài. Chuỗi ngắn hơn được **đệm** bằng ký tự N, chuỗi dài hơn bị **cắt**. Hệ quả: ma trận có thể chứa nhiều hàng đệm không mang thông tin. Khi ghép nhiều đoạn (ví dụ nhiều gene) vào một ma trận, cần chú ý ranh giới giữa các đoạn, thứ tự đoạn (thường tùy ý) và việc mất vị trí gốc trên genome.
+
+**Ký tự N (không rõ, hoặc chỗ đệm).** Hai cách thường gặp: mã hóa N thành hàng toàn 0 `[0, 0, 0, 0]` (vẫn 4 cột), hoặc thêm cột thứ 5 riêng cho N để phân biệt "đệm" với "không biết", nhưng tốn thêm một kênh.
+
