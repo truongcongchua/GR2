@@ -1,0 +1,40 @@
+{
+  "date": "2026-10-27",
+  "directory_renames": {
+    "mic_gnn/stage2": "mic_gnn/genome_processing",
+    "mic_gnn/stage3": "mic_gnn/graph_model",
+    "improved_mic_gnn": "amr_experiments"
+  },
+  "path_metadata_changes": [
+    {
+      "file": "mic_gnn/genome_processing/pilot_protein_coordinates.tsv",
+      "before_sha256": "6e1e263465a1e7ffdb2b69e0df53b60115529f685f9831bb61aeb1a3f9466bce",
+      "after_sha256": "3dc48f864d72054fa7108bd28c132241c2d65d1dc848bd08d32d87af0500b453"
+    },
+    {
+      "file": "mic_gnn/graph_model/pilot_baseline_seed42/config.json",
+      "before_sha256": "d8d6df9f098d9e50479a8198b48d81a12867320f7e77770c84c95b15c766e6bc",
+      "after_sha256": "8a6fee29e29f23db5eff31600bdafc31672b9d6d6b803802b758d435f43c4ebb"
+    },
+    {
+      "file": "baitoan.md",
+      "before_sha256": "0ad12250b0034c04d6496c1529b4107c79bf36fd4e03b4ddc96a52acb9cefc7b",
+      "after_sha256": "5d1cfc966a17ba1986af75817212414e3202a3ff35cf30d11ecdcd4ff1f1d194"
+    }
+  ],
+  "historical_logs": "Preserved verbatim; old paths describe previous runs.",
+  "environments": "Relocated with conda-pack --dest-prefix; no compatibility symlinks required.",
+  "validation": [
+    "MIC source/target validation: 1667 genomes, 32313 pairs, 20 drugs",
+    "Two MIC loss unit tests passed",
+    "All baseline input paths exist and SHA-256 matches",
+    "90 unique protein coordinate file references resolve",
+    "AMRFinderPlus 4.2.7 and BLAST 2.17.0+ execute at new prefix",
+    "Kleborate single-genome species/N50 result matches previous output",
+    "No old directory aliases remain; all Python source paths use current names",
+    "Prokka 1.14.6 completed --noanno on genome 573.12858 without old aliases; 5078 protein sequences match previous output",
+    "Kleborate single-genome species/N50 result reproduced without aliases",
+    "AMRFinder protein-only query completed BLAST/HMM search with relocated environment and existing database"
+  ],
+  "compatibility_aliases_removed": true
+}

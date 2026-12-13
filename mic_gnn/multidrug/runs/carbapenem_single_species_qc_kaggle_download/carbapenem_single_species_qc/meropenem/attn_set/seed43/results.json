@@ -1,0 +1,97 @@
+{
+  "config": "attn_set",
+  "pooling": "attn",
+  "context": "set_only",
+  "drug_representation": "onehot",
+  "seed": 43,
+  "best_epoch": 14,
+  "epochs_run": 34,
+  "seconds": 446.82252334500026,
+  "parameters": 341972,
+  "metrics": {
+    "train": {
+      "macro_nll": 0.5630888342857361,
+      "macro_nll_excluding_mostly_censored": 0.5630888342857361,
+      "micro_nll": 0.5630888342857361,
+      "pairs": 1137,
+      "macro_exact_mae_log2": 2.150362491607666,
+      "macro_exact_EA": 0.3945578336715698,
+      "drugs_in_exact_macro": 1,
+      "per_drug": {
+        "meropenem": {
+          "samples": 1137,
+          "nll": 0.5630888342857361,
+          "exact_samples": 147,
+          "exact_mae_log2": 2.150362491607666,
+          "exact_rmse_log2": 3.5207788944244385,
+          "exact_EA": 0.3945578336715698,
+          "censored_bound_agreement": 0.9090909361839294,
+          "censored_mean_bound_violation_log2": 0.6223818063735962,
+          "nll_by_kind": {
+            "0": 2.217909097671509,
+            "1": 0.25200358033180237,
+            "2": 0.463493287563324
+          }
+        }
+      }
+    },
+    "validation": {
+      "macro_nll": 0.6691367030143738,
+      "macro_nll_excluding_mostly_censored": 0.6691367030143738,
+      "micro_nll": 0.6691367030143738,
+      "pairs": 164,
+      "macro_exact_mae_log2": null,
+      "macro_exact_EA": null,
+      "drugs_in_exact_macro": 0,
+      "per_drug": {
+        "meropenem": {
+          "samples": 164,
+          "nll": 0.6691367030143738,
+          "exact_samples": 13,
+          "exact_mae_log2": 9.617866516113281,
+          "exact_rmse_log2": 12.138901710510254,
+          "exact_EA": 0.1538461595773697,
+          "censored_bound_agreement": 0.807947039604187,
+          "censored_mean_bound_violation_log2": 1.1406863927841187,
+          "nll_by_kind": {
+            "0": 3.632932186126709,
+            "1": 0.12404896318912506,
+            "2": 1.807853102684021
+          }
+        }
+      }
+    }
+  },
+  "context_stats": {},
+  "attention": {
+    "meropenem": {
+      "attention_mass_on_context_nodes": 0.22877578103415122,
+      "context_node_fraction": 0.12036197237306978,
+      "attention_mass_on_amr_nodes": 0.0025167407930428275,
+      "amr_node_fraction": 0.0020829812213977255,
+      "attention_mass_on_mge_nodes": 0.11886550358882765,
+      "top1_labels_in_context": [
+        [
+          "trbJ",
+          35
+        ],
+        [
+          "DUF262 domain-containing protein",
+          23
+        ],
+        [
+          "DUF3592 domain-containing protei",
+          2
+        ],
+        [
+          "aac(3)-IIe",
+          1
+        ],
+        [
+          "gcvR",
+          1
+        ]
+      ]
+    }
+  }
+}

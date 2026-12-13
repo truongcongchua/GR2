@@ -1,0 +1,67 @@
+{
+  "variant_dim": 242,
+  "quality_names": [
+    "allele_verified",
+    "allele_id_unknown_with_call",
+    "allele_ambiguous",
+    "near_contig_edge_30bp",
+    "assembly_flagged",
+    "internal_stop",
+    "unknown_aa_fraction",
+    "family_known",
+    "family_ambiguous",
+    "family_sequence_match",
+    "cds_translation_verified",
+    "variant_alignment_unknown"
+  ],
+  "scalar_names": [
+    "observed",
+    "reference_available",
+    "cds_translation_verified",
+    "alignment_unambiguous",
+    "length_ratio",
+    "reference_coverage",
+    "aligned_identity",
+    "substitution_fraction",
+    "inserted_fraction",
+    "deleted_fraction",
+    "n_terminal_gap_fraction",
+    "c_terminal_gap_fraction",
+    "unknown_aa_fraction",
+    "log1p_protein_length",
+    "log1p_protein_count",
+    "internal_stop_observed",
+    "n_terminal_missing_observed",
+    "c_terminal_missing_observed"
+  ],
+  "event_hash_bins": 128,
+  "event_hash": "signed BLAKE2b(family,type,exact_position,offset,ref,alt); collisions possible",
+  "position_summary": "6 event types x 8 relative-position bins; ref/alt AA/NT summaries; sqrt event-count normalization",
+  "reference_alignment_call_policy": "unique global optimum, identity >=80%, reference and query coverage >=80%; length <=4000 AA; otherwise events unknown",
+  "counts": {
+    "train": 5892753,
+    "validation": 873953
+  },
+  "unique_family_cds_pairs": 281363,
+  "event_counts": {
+    "NT_SNV": 2152923,
+    "AA_SUB": 439919,
+    "AA_DEL": 70062,
+    "NT_DEL": 210186,
+    "AA_INS": 18811,
+    "NT_INS": 56433
+  },
+  "states": {
+    "reference_available": 260754,
+    "alignment_known": 228707
+  },
+  "scaler": "fit all physical train protein observations only",
+  "edge_policy": "existing STRING edge projected to Cartesian product of physical endpoint copies; self loops omitted; duplicate pair channels combined by maximum",
+  "limits": [
+    "train Panaroo families are similarity groups, not universally validated orthology",
+    "AA/CDS events relative to modal train family reference, not biological wild type",
+    "codon indels only; no frameshift or regulatory events inferred",
+    "not-submitted proteins are not claimed to have failed STRING mapping",
+    "frozen CNN quality is an experimental choice; no guarantee of MIC sensitivity"
+  ]
+}

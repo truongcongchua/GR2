@@ -1,0 +1,61 @@
+{
+  "files": {
+    "mic_gnn/shared_encoder/exploratory_seed42/corpus.pt": "17908e87c62aa35bbe122d72717e584e5cd1e2f39d9fe2c2a7eaa45ce3bc6f11",
+    "mic_gnn/shared_encoder/exploratory_seed42/protein_graphs.pt": "45d9f9137ddde8030f02f14e9c898c478d8150bdc47b6e61064fbef2727f8fdb",
+    "mic_gnn/shared_encoder/exploratory_seed42/variant_features.npy": "ab71b06a4f421721b5998426687aaecd04a60bb008c4b3384b71e14bbc7329e0",
+    "mic_gnn/shared_encoder/exploratory_seed42/variant_scaler.npz": "740a20dc09c9615c168a4c95a04b07dcdfda6b3b4480ba4badb5dcf4f1e638e2",
+    "mic_gnn/shared_encoder/exploratory_seed42/sequence_embeddings.npy": "cac307038ce988481ff6bb0da8e54e648dd935e5a73e6c5b7c8f090fa88436c9",
+    "mic_gnn/shared_encoder/exploratory_seed42/sequence_cnn.pt": "87eb677413dc74f72515b82c833aad1bc7e9419be3ffe648c15df9bbced19a99",
+    "mic_gnn/shared_encoder/exploratory_seed42/features_complete.json": "fb1e6330ec42284c28ff0be286f05ab653697db042ea91c2bd2122a6184f911a",
+    "mic_gnn/shared_encoder/exploratory_seed42/inventory_audit.json": "676878d09ea999b4cc60dac9924addb4a950275b49c9174d97eb505c18cf7f83",
+    "mic_gnn/shared_encoder/exploratory_seed42/family_assignment.json": "48c62fcede2f466a36595bd7daee2b3cfa13c6c1a8ef8a7499828578eff012c3",
+    "mic_gnn/shared_encoder/exploratory_seed42/input_audit.json": "5a41935c65832f4d96f0d0e981553d611710299733beacea0f78f60acfb23951",
+    "/media/data3/users/luongdth/KLEBSIELLA/mic_gnn/shared_encoder/train.py": "3f38f6ee14e10f92072c02505acd41aa8b18de738864889b9ffabe387ab5c88c",
+    "/media/data3/users/luongdth/KLEBSIELLA/mic_gnn/shared_encoder/sequence.py": "88ee8b464a11960706d7eb14896c0971906c8b9c57f151842961fde245b1aa4a",
+    "/media/data3/users/luongdth/KLEBSIELLA/mic_gnn/shared_encoder/features.py": "fac2db116300a5164516c5831fe36e666d1bddc9b7dcea7933d40fcba8761528",
+    "/media/data3/users/luongdth/KLEBSIELLA/mic_gnn/graph_model/mic_loss.py": "7bef1318725d187762320a6d3ac944ec39834ecd882879355deceebdb5918d97",
+    "/media/data3/users/luongdth/KLEBSIELLA/baselines/run_m6.py": "a58cbdd643948e2fafbb7d5d90fee2f4d10f95ea91e2c5e95fa99744b657a047",
+    "/media/data3/users/luongdth/KLEBSIELLA/mic_gnn/data/targets/mic_targets.tsv": "373b38af3824a1e8389f829fb456be7948f820a889be76c2dc637c604e0f79eb"
+  },
+  "experiments": {
+    "E1": {
+      "sequence": false,
+      "all_proteins": false,
+      "gnn": false,
+      "description": "family/verified allele + family-relative variants + quality masks, mapped proteins, DeepSets"
+    },
+    "E2": {
+      "sequence": true,
+      "all_proteins": false,
+      "gnn": false,
+      "description": "E1 plus shared frozen train-only CNN sequence encoder"
+    },
+    "E3": {
+      "sequence": true,
+      "all_proteins": true,
+      "gnn": false,
+      "description": "E2 plus all remaining inventory proteins, DeepSets"
+    },
+    "E4": {
+      "sequence": true,
+      "all_proteins": true,
+      "gnn": true,
+      "description": "same inputs as E3 plus two layers of STRING message passing"
+    }
+  },
+  "training": {
+    "epochs": 120,
+    "patience": 20,
+    "batch_size": 16,
+    "width": 64,
+    "lr": 0.001,
+    "seeds": [
+      42,
+      43,
+      44
+    ]
+  },
+  "torch": "2.5.1+cu121",
+  "device": "cuda:0",
+  "test_evaluated": false
+}

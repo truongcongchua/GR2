@@ -1,0 +1,47 @@
+{
+  "status": "exploratory_not_final",
+  "groups_finalized_asserted": false,
+  "seed": 42,
+  "device": "cuda",
+  "torch_version": "2.5.1+cu121",
+  "python_version": "3.12.13",
+  "candidates": 100000,
+  "batch_size": 2048,
+  "valid_candidates": 99883,
+  "selected_candidate_index_zero_based": 32621,
+  "score": 1.1799861825371891e-06,
+  "score_definition": "sum over splits of ((genome fraction - target)^2 + (pair fraction - target)^2); lower is better",
+  "sampling": {
+    "free_group_probabilities": {
+      "train": 0.1990521327014218,
+      "validation": 0.02843601895734597,
+      "test": 0.7725118483412322
+    },
+    "pilot_group_probabilities": {
+      "train": 0.875,
+      "validation": 0.125,
+      "test": 0.0
+    },
+    "basis": "genome counts, adjusted for pilot groups; each probability has a floor before normalization"
+  },
+  "ratios": {
+    "train": 0.7,
+    "validation": 0.1,
+    "test": 0.2
+  },
+  "pilot_groups_included": 23,
+  "genomes_without_eligible_pairs": [],
+  "input_sha256": {
+    "/media/data3/users/luongdth/KLEBSIELLA/mic_gnn/data/manifests/sample_manifest.tsv": "14f362338de71166ec999d49b1125e0e486f742811dd238bc8323b3d60c5c721",
+    "/media/data3/users/luongdth/KLEBSIELLA/mic_gnn/data/targets/mic_targets.tsv": "373b38af3824a1e8389f829fb456be7948f820a889be76c2dc637c604e0f79eb",
+    "/tmp/claude-1080/-media-data3-users-luongdth-KLEBSIELLA/0f4830fa-07cb-4369-9e3f-0089b96c362b/scratchpad/st_groups.tsv": "6e6de9f57fbd1f74ea340fd37fccb67ec9dbecfc3c65ebf2d6693fb8119d8873",
+    "/media/data3/users/luongdth/KLEBSIELLA/mic_gnn/genome_processing/pilot_selection.tsv": "8c9e711c90b830dbb146058d448c16dc49413472c303bc952335dcf857539fb1"
+  },
+  "notes": [
+    "A random search is not guaranteed globally optimal.",
+    "Group quality and QC depend on supplied inputs.",
+    "Fractions use genomes with at least one eligible pair.",
+    "No MIC values or model results are used for candidate selection.",
+    "CPU and GPU or different batch sizes may produce different random candidates."
+  ]
+}

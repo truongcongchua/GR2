@@ -1,0 +1,101 @@
+{
+  "config": "gate2ir_noedges",
+  "pooling": "attn",
+  "context": "no_edges",
+  "drug_representation": "onehot",
+  "seed": 43,
+  "best_epoch": 5,
+  "epochs_run": 25,
+  "seconds": 375.5637070020002,
+  "parameters": 354388,
+  "metrics": {
+    "train": {
+      "macro_nll": 0.6391635537147522,
+      "macro_nll_excluding_mostly_censored": 0.6391635537147522,
+      "micro_nll": 0.6391635537147522,
+      "pairs": 1141,
+      "macro_exact_mae_log2": 4.43644380569458,
+      "macro_exact_EA": 0.3231707215309143,
+      "drugs_in_exact_macro": 1,
+      "per_drug": {
+        "imipenem": {
+          "samples": 1141,
+          "nll": 0.6391635537147522,
+          "exact_samples": 164,
+          "exact_mae_log2": 4.43644380569458,
+          "exact_rmse_log2": 6.595109939575195,
+          "exact_EA": 0.3231707215309143,
+          "censored_bound_agreement": 0.9600818753242493,
+          "censored_mean_bound_violation_log2": 0.3158285915851593,
+          "nll_by_kind": {
+            "0": 2.7522025108337402,
+            "1": 0.1545225828886032,
+            "2": 0.606322705745697
+          }
+        }
+      }
+    },
+    "validation": {
+      "macro_nll": 0.45846161246299744,
+      "macro_nll_excluding_mostly_censored": 0.45846161246299744,
+      "micro_nll": 0.45846161246299744,
+      "pairs": 164,
+      "macro_exact_mae_log2": null,
+      "macro_exact_EA": null,
+      "drugs_in_exact_macro": 0,
+      "per_drug": {
+        "imipenem": {
+          "samples": 164,
+          "nll": 0.45846161246299744,
+          "exact_samples": 12,
+          "exact_mae_log2": 3.8572959899902344,
+          "exact_rmse_log2": 5.924102783203125,
+          "exact_EA": 0.5,
+          "censored_bound_agreement": 0.9473684430122375,
+          "censored_mean_bound_violation_log2": 0.4183533489704132,
+          "nll_by_kind": {
+            "0": 2.636026620864868,
+            "1": 0.18320533633232117,
+            "2": 0.8377127051353455
+          }
+        }
+      }
+    }
+  },
+  "context_stats": {
+    "adjacent_cosine_before": 0.4375040531158447,
+    "adjacent_cosine_after": 0.431863471865654,
+    "mean_gate": 0.3910808116197586
+  },
+  "attention": {
+    "imipenem": {
+      "attention_mass_on_context_nodes": 0.31179275563577324,
+      "context_node_fraction": 0.12036197237306978,
+      "attention_mass_on_amr_nodes": 0.06053952971706167,
+      "amr_node_fraction": 0.0020829812213977255,
+      "attention_mass_on_mge_nodes": 0.05819802556368636,
+      "top1_labels_in_context": [
+        [
+          "Phosphoribosyltransferase domain",
+          52
+        ],
+        [
+          "blaKPC-2",
+          35
+        ],
+        [
+          "dppB",
+          31
+        ],
+        [
+          "DUF2955 domain-containing protei",
+          15
+        ],
+        [
+          "fimC",
+          8
+        ]
+      ]
+    }
+  }
+}
