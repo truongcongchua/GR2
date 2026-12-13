@@ -76,7 +76,7 @@ def work(s):
     L = links.get(s, []); amr = {pid for pid, sub, el in L if pid in coords}
     pos = {pid: i for i, pid in enumerate(order)}
     point_nodes = {pidx[el] for el in point_calls(s) if el in pidx}          # pm: node ids (>= F)
-    seed_ok = np.array([f_[i] >= 0 and freq[f_[i]] <= a.expand_max_freq for i in range(len(order))])
+    seed_ok = np.array([f_[i] >= 0 and (freq[f_[i]] <= a.expand_max_freq or (a.family0_seed and f_[i] == 0)) for i in range(len(order))])   # family 0 = unassigned genes (CTX-M-15, TEM-1, sul1...), not core genes
     amr_nonpoint = {pid for pid, sub, el in L if pid in coords and not sub.startswith('POINT')}
     res = tiers(coords, order, amr_nonpoint, seed_ok, cur_fam[np.clip(f_, 0, None)] & (f_ >= 0), a)
     t0_pt = np.zeros(len(order), bool)
@@ -97,7 +97,7 @@ def main():
     p.add_argument('--output', type=Path, default=ROOT/'mic_gnn/multidrug/runs/rank_prior')
     p.add_argument('--operon-gap', type=int, default=200); p.add_argument('--operon-hops', type=int, default=6)
     p.add_argument('--near1', type=int, default=5000); p.add_argument('--near2', type=int, default=15000)
-    p.add_argument('--expand-max-freq', type=float, default=0.9); p.add_argument('--workers', type=int, default=8)
+    p.add_argument('--expand-max-freq', type=float, default=0.9); p.add_argument('--family0-seed', action='store_true', help='AMR proteins in family 0 (100%% frequency, but unassigned acquired genes) may expand as seeds'); p.add_argument('--workers', type=int, default=8)
     a = p.parse_args(); a.output.mkdir(parents=True, exist_ok=True)
 
     G = torch.load(a.inputs/'protein_graphs.pt', weights_only=True, map_location='cpu')['graphs']
