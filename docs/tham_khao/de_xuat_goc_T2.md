@@ -1,4 +1,4 @@
-> **Ghi chú 11/11/2026:** đây là đề xuất đề tài ban đầu, giữ nguyên để tra cứu. Đồ án hiện mở rộng từ meropenem sang **toàn bộ 20 kháng sinh** của bộ dữ liệu; câu hỏi về mạng protein theo từng chủng và đánh giá trên dòng chưa gặp vẫn giữ. Xem [tài liệu luồng chính](README.md#đọc-theo-thứ-tự).
+> **Ghi chú 11/11/2026:** đây là đề xuất đề tài ban đầu, giữ nguyên để tra cứu. Đồ án hiện mở rộng từ meropenem sang **toàn bộ 20 kháng sinh** của bộ dữ liệu; câu hỏi về mạng protein theo từng chủng và đánh giá trên dòng chưa gặp vẫn giữ. Xem [tài liệu luồng chính](../../README.md#đọc-theo-thứ-tự).
 
 Research question mạnh nhất mình đề xuất: T2-v2
 
