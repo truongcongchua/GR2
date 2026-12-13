@@ -1,0 +1,21 @@
+19:22 T1 setonly real fold1 exit 0
+19:22 T1 setonly real fold0 exit 0
+19:22 T1 setonly real fold2 exit 0
+--- restart 19:23: fixed exit codes (earlier 'exit 0' lines include OOM failures), retry on failure
+19:25 T1 setonly real fold0 try1 exit 1
+19:25 T1 setonly real fold1 try1 exit 1
+19:27 T1 setonly real fold0 try2 exit 1
+19:27 T1 setonly real fold1 try2 exit 1
+--- 19:28 big lanes restarted with free-memory wait (per-isolate set pooling)
+19:30 T1 setonly real fold1 try1 exit 1
+--- 19:32 big jobs moved to Kaggle; local keeps T1mge base lanes
+19:50 T1mge base real fold1 try1 exit 0
+19:52 T1mge base real fold0 try1 exit 0
+20:14 T1mge base real fold3 try1 exit 0
+20:23 T1mge base real fold2 try1 exit 0
+20:33 T1mge base real fold4 try1 exit 0
+20:38 T1mge base noedges fold0 try1 exit 0
+20:44 T1mge base noedges fold1 try1 exit 0
+20:48 T1mge base noedges fold2 try1 exit 0
+20:53 T1mge base noedges fold3 try1 exit 0
+20:58 T1mge base noedges fold4 try1 exit 0

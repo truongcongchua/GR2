@@ -1,0 +1,1211 @@
+{
+  "config": "gate2ir_noedges",
+  "pooling": "attn",
+  "context": "no_edges",
+  "drug_representation": "onehot",
+  "seed": 43,
+  "best_epoch": 28,
+  "epochs_run": 48,
+  "seconds": 1167.5833472859813,
+  "parameters": 354388,
+  "metrics": {
+    "train": {
+      "macro_nll": 0.44929147004149855,
+      "macro_nll_excluding_mostly_censored": 0.5231016975115327,
+      "micro_nll": 0.45122238993644714,
+      "pairs": 22999,
+      "macro_exact_mae_log2": 2.6386540293693543,
+      "macro_exact_EA": 0.4369607146208485,
+      "drugs_in_exact_macro": 15,
+      "per_drug": {
+        "amikacin": {
+          "samples": 1185,
+          "nll": 0.49786654114723206,
+          "exact_samples": 309,
+          "exact_mae_log2": 0.8524811863899231,
+          "exact_rmse_log2": 2.0123565196990967,
+          "exact_EA": 0.8349514603614807,
+          "censored_bound_agreement": 0.8652967810630798,
+          "censored_mean_bound_violation_log2": 0.10493084788322449,
+          "nll_by_kind": {
+            "0": 1.311930775642395,
+            "1": 0.12650802731513977,
+            "2": 0.9943216443061829
+          }
+        },
+        "ampicillin": {
+          "samples": 1184,
+          "nll": 0.010636228136718273,
+          "exact_samples": 8,
+          "exact_mae_log2": 0.8109022974967957,
+          "exact_rmse_log2": 1.1467955112457275,
+          "exact_EA": 0.875,
+          "censored_bound_agreement": 1.0,
+          "censored_mean_bound_violation_log2": 0.0,
+          "nll_by_kind": {
+            "0": 1.413975715637207,
+            "1": 0.42411118745803833,
+            "2": 0.0007296828553080559
+          }
+        },
+        "ampicillin_sulbactam": {
+          "samples": 1183,
+          "nll": 0.12355775386095047,
+          "exact_samples": 82,
+          "exact_mae_log2": 0.5693592429161072,
+          "exact_rmse_log2": 0.662140429019928,
+          "exact_EA": 0.9146341681480408,
+          "censored_bound_agreement": 0.9990917444229126,
+          "censored_mean_bound_violation_log2": 0.0005684578791260719,
+          "nll_by_kind": {
+            "0": 1.1190822124481201,
+            "2": 0.04941331595182419
+          }
+        },
+        "aztreonam": {
+          "samples": 1166,
+          "nll": 0.48987066745758057,
+          "exact_samples": 85,
+          "exact_mae_log2": 7.633255481719971,
+          "exact_rmse_log2": 8.290410041809082,
+          "exact_EA": 0.0117647061124444,
+          "censored_bound_agreement": 0.9518963694572449,
+          "censored_mean_bound_violation_log2": 0.48558542132377625,
+          "nll_by_kind": {
+            "0": 3.6801416873931885,
+            "1": 2.3484017848968506,
+            "2": 0.07043460011482239
+          }
+        },
+        "cefazolin": {
+          "samples": 1185,
+          "nll": 0.046280164271593094,
+          "exact_samples": 17,
+          "exact_mae_log2": 3.2951607704162598,
+          "exact_rmse_log2": 5.277657508850098,
+          "exact_EA": 0.1764705926179886,
+          "censored_bound_agreement": 0.9974315166473389,
+          "censored_mean_bound_violation_log2": 0.003505144966766238,
+          "nll_by_kind": {
+            "0": 2.650277614593506,
+            "1": 0.4573216140270233,
+            "2": 0.00293308449909091
+          }
+        },
+        "cefepime": {
+          "samples": 1109,
+          "nll": 1.1951570510864258,
+          "exact_samples": 272,
+          "exact_mae_log2": 2.244610548019409,
+          "exact_rmse_log2": 2.742594003677368,
+          "exact_EA": 0.20220588147640228,
+          "censored_bound_agreement": 0.6188769340515137,
+          "censored_mean_bound_violation_log2": 1.8218581676483154,
+          "nll_by_kind": {
+            "0": 2.5253312587738037,
+            "1": 1.4054601192474365,
+            "2": 0.4765637218952179
+          }
+        },
+        "cefoxitin": {
+          "samples": 1171,
+          "nll": 0.855506956577301,
+          "exact_samples": 271,
+          "exact_mae_log2": 1.566773533821106,
+          "exact_rmse_log2": 2.0251734256744385,
+          "exact_EA": 0.4317343235015869,
+          "censored_bound_agreement": 0.7677778005599976,
+          "censored_mean_bound_violation_log2": 0.46794581413269043,
+          "nll_by_kind": {
+            "0": 2.018690586090088,
+            "1": 1.708072304725647,
+            "2": 0.19192169606685638
+          }
+        },
+        "ceftazidime": {
+          "samples": 1185,
+          "nll": 0.25470244884490967,
+          "exact_samples": 67,
+          "exact_mae_log2": 4.516927719116211,
+          "exact_rmse_log2": 5.6892547607421875,
+          "exact_EA": 0.13432836532592773,
+          "censored_bound_agreement": 0.9901610016822815,
+          "censored_mean_bound_violation_log2": 0.0718516856431961,
+          "nll_by_kind": {
+            "0": 3.204728364944458,
+            "1": 1.6658579111099243,
+            "2": 0.03262561559677124
+          }
+        },
+        "ceftriaxone": {
+          "samples": 1185,
+          "nll": 0.19794170558452606,
+          "exact_samples": 48,
+          "exact_mae_log2": 4.994359970092773,
+          "exact_rmse_log2": 6.197553634643555,
+          "exact_EA": 0.0625,
+          "censored_bound_agreement": 0.9824098348617554,
+          "censored_mean_bound_violation_log2": 0.09946050494909286,
+          "nll_by_kind": {
+            "0": 3.242185354232788,
+            "1": 1.0698145627975464,
+            "2": 0.025330519303679466
+          }
+        },
+        "cefuroxime_sodium": {
+          "samples": 1138,
+          "nll": 0.036184150725603104,
+          "exact_samples": 6,
+          "exact_mae_log2": 8.146614074707031,
+          "exact_rmse_log2": 9.090481758117676,
+          "exact_EA": 0.0,
+          "censored_bound_agreement": 0.9955830574035645,
+          "censored_mean_bound_violation_log2": 0.016093365848064423,
+          "nll_by_kind": {
+            "0": 4.428966045379639,
+            "1": 0.4431493282318115,
+            "2": 0.003977758809924126
+          }
+        },
+        "ciprofloxacin": {
+          "samples": 1185,
+          "nll": 0.04811567813158035,
+          "exact_samples": 9,
+          "exact_mae_log2": 4.224916934967041,
+          "exact_rmse_log2": 5.533877849578857,
+          "exact_EA": 0.0,
+          "censored_bound_agreement": 0.9889456033706665,
+          "censored_mean_bound_violation_log2": 0.02494111657142639,
+          "nll_by_kind": {
+            "0": 3.0665082931518555,
+            "1": 0.48951256275177,
+            "2": 0.005249917972832918
+          }
+        },
+        "gentamicin": {
+          "samples": 1185,
+          "nll": 0.9139664173126221,
+          "exact_samples": 233,
+          "exact_mae_log2": 1.1811151504516602,
+          "exact_rmse_log2": 2.4034171104431152,
+          "exact_EA": 0.729613721370697,
+          "censored_bound_agreement": 0.5021008253097534,
+          "censored_mean_bound_violation_log2": 1.349735975265503,
+          "nll_by_kind": {
+            "0": 1.604693055152893,
+            "1": 0.9748554229736328,
+            "2": 0.5430890917778015
+          }
+        },
+        "imipenem": {
+          "samples": 1185,
+          "nll": 0.4577715992927551,
+          "exact_samples": 161,
+          "exact_mae_log2": 2.2098543643951416,
+          "exact_rmse_log2": 3.557507276535034,
+          "exact_EA": 0.3664596378803253,
+          "censored_bound_agreement": 0.96484375,
+          "censored_mean_bound_violation_log2": 0.13710449635982513,
+          "nll_by_kind": {
+            "0": 2.0886621475219727,
+            "1": 0.16077978909015656,
+            "2": 0.30019673705101013
+          }
+        },
+        "levofloxacin": {
+          "samples": 1184,
+          "nll": 0.10556482523679733,
+          "exact_samples": 18,
+          "exact_mae_log2": 4.905146598815918,
+          "exact_rmse_log2": 5.533271312713623,
+          "exact_EA": 0.1111111119389534,
+          "censored_bound_agreement": 0.9871355295181274,
+          "censored_mean_bound_violation_log2": 0.049741487950086594,
+          "nll_by_kind": {
+            "0": 3.8246896266937256,
+            "1": 0.5933579206466675,
+            "2": 0.011204992420971394
+          }
+        },
+        "meropenem": {
+          "samples": 1182,
+          "nll": 0.4732222855091095,
+          "exact_samples": 157,
+          "exact_mae_log2": 2.729823112487793,
+          "exact_rmse_log2": 4.159943103790283,
+          "exact_EA": 0.3248407542705536,
+          "censored_bound_agreement": 0.9658536314964294,
+          "censored_mean_bound_violation_log2": 0.13858342170715332,
+          "nll_by_kind": {
+            "0": 2.294978141784668,
+            "1": 0.14876075088977814,
+            "2": 0.29334914684295654
+          }
+        },
+        "nitrofurantoin": {
+          "samples": 650,
+          "nll": 0.28540658950805664,
+          "exact_samples": 71,
+          "exact_mae_log2": 0.9081884026527405,
+          "exact_rmse_log2": 1.3487205505371094,
+          "exact_EA": 0.7042253613471985,
+          "censored_bound_agreement": 0.984455943107605,
+          "censored_mean_bound_violation_log2": 0.03686365857720375,
+          "nll_by_kind": {
+            "0": 1.3988794088363647,
+            "1": 3.6797618865966797,
+            "2": 0.09939708560705185
+          }
+        },
+        "piperacillin_tazobactam": {
+          "samples": 1183,
+          "nll": 0.7755911946296692,
+          "exact_samples": 294,
+          "exact_mae_log2": 3.057460308074951,
+          "exact_rmse_log2": 4.056081295013428,
+          "exact_EA": 0.23469388484954834,
+          "censored_bound_agreement": 0.9403824806213379,
+          "censored_mean_bound_violation_log2": 0.10723059624433517,
+          "nll_by_kind": {
+            "0": 2.579552173614502,
+            "1": 2.8199918270111084,
+            "2": 0.1428690403699875
+          }
+        },
+        "tetracycline": {
+          "samples": 1185,
+          "nll": 1.0778183937072754,
+          "exact_samples": 551,
+          "exact_mae_log2": 0.6969164609909058,
+          "exact_rmse_log2": 1.11423659324646,
+          "exact_EA": 0.8511796593666077,
+          "censored_bound_agreement": 0.3548896014690399,
+          "censored_mean_bound_violation_log2": 0.548018217086792,
+          "nll_by_kind": {
+            "0": 1.2167816162109375,
+            "1": 2.0408260822296143,
+            "2": 0.6775014400482178
+          }
+        },
+        "tobramycin": {
+          "samples": 1184,
+          "nll": 0.6994678974151611,
+          "exact_samples": 276,
+          "exact_mae_log2": 1.1697139739990234,
+          "exact_rmse_log2": 2.0456976890563965,
+          "exact_EA": 0.6630434989929199,
+          "censored_bound_agreement": 0.8469163179397583,
+          "censored_mean_bound_violation_log2": 0.26843178272247314,
+          "nll_by_kind": {
+            "0": 1.7454167604446411,
+            "1": 0.7211679816246033,
+            "2": 0.1584206074476242
+          }
+        },
+        "trimethoprim_sulfamethoxazole": {
+          "samples": 1185,
+          "nll": 0.441200852394104,
+          "exact_samples": 68,
+          "exact_mae_log2": 5.248970985412598,
+          "exact_rmse_log2": 6.013676643371582,
+          "exact_EA": 0.0882352963089943,
+          "censored_bound_agreement": 0.8961504101753235,
+          "censored_mean_bound_violation_log2": 0.47792351245880127,
+          "nll_by_kind": {
+            "0": 3.186148166656494,
+            "1": 1.2151343822479248,
+            "2": 0.10516579449176788
+          }
+        }
+      }
+    },
+    "validation": {
+      "macro_nll": 0.8373020447790622,
+      "macro_nll_excluding_mostly_censored": 0.9023457414963666,
+      "micro_nll": 0.8392543792724609,
+      "pairs": 2339,
+      "macro_exact_mae_log2": 1.4805047247144911,
+      "macro_exact_EA": 0.4408071529534128,
+      "drugs_in_exact_macro": 9,
+      "per_drug": {
+        "amikacin": {
+          "samples": 121,
+          "nll": 0.6044478416442871,
+          "exact_samples": 13,
+          "exact_mae_log2": 2.4773383140563965,
+          "exact_rmse_log2": 4.574641227722168,
+          "exact_EA": 0.7692307829856873,
+          "censored_bound_agreement": 0.8888888955116272,
+          "censored_mean_bound_violation_log2": 0.8474377393722534,
+          "nll_by_kind": {
+            "0": 1.9535020589828491,
+            "1": 0.08788266777992249,
+            "2": 3.913015842437744
+          }
+        },
+        "ampicillin": {
+          "samples": 121,
+          "nll": 0.20461131632328033,
+          "exact_samples": 3,
+          "exact_mae_log2": 3.7184219360351562,
+          "exact_rmse_log2": 4.150852680206299,
+          "exact_EA": 0.0,
+          "censored_bound_agreement": 1.0,
+          "censored_mean_bound_violation_log2": 0.0,
+          "nll_by_kind": {
+            "0": 7.882889270782471,
+            "2": 0.009400897659361362
+          }
+        },
+        "ampicillin_sulbactam": {
+          "samples": 121,
+          "nll": 0.5775008797645569,
+          "exact_samples": 27,
+          "exact_mae_log2": 0.9343283176422119,
+          "exact_rmse_log2": 1.084385871887207,
+          "exact_EA": 0.5185185074806213,
+          "censored_bound_agreement": 0.936170220375061,
+          "censored_mean_bound_violation_log2": 0.014283969067037106,
+          "nll_by_kind": {
+            "0": 1.5555669069290161,
+            "2": 0.29656705260276794
+          }
+        },
+        "aztreonam": {
+          "samples": 121,
+          "nll": 0.7458352446556091,
+          "exact_samples": 15,
+          "exact_mae_log2": 4.417699813842773,
+          "exact_rmse_log2": 4.9012770652771,
+          "exact_EA": 0.06666667014360428,
+          "censored_bound_agreement": 0.849056601524353,
+          "censored_mean_bound_violation_log2": 0.5324602723121643,
+          "nll_by_kind": {
+            "0": 2.9340059757232666,
+            "1": 0.8720731139183044,
+            "2": 0.3016561269760132
+          }
+        },
+        "cefazolin": {
+          "samples": 121,
+          "nll": 0.598392903804779,
+          "exact_samples": 10,
+          "exact_mae_log2": 4.838064193725586,
+          "exact_rmse_log2": 5.721131801605225,
+          "exact_EA": 0.0,
+          "censored_bound_agreement": 0.8918918967247009,
+          "censored_mean_bound_violation_log2": 0.3910597860813141,
+          "nll_by_kind": {
+            "0": 3.525887966156006,
+            "1": 3.386343479156494,
+            "2": 0.09763018786907196
+          }
+        },
+        "cefepime": {
+          "samples": 119,
+          "nll": 1.2350178956985474,
+          "exact_samples": 34,
+          "exact_mae_log2": 1.3020801544189453,
+          "exact_rmse_log2": 1.7898080348968506,
+          "exact_EA": 0.5882353186607361,
+          "censored_bound_agreement": 0.5882353186607361,
+          "censored_mean_bound_violation_log2": 0.6854619383811951,
+          "nll_by_kind": {
+            "0": 2.2972660064697266,
+            "1": 1.3079664707183838,
+            "2": 0.552304744720459
+          }
+        },
+        "cefoxitin": {
+          "samples": 118,
+          "nll": 1.1922811269760132,
+          "exact_samples": 28,
+          "exact_mae_log2": 1.5563844442367554,
+          "exact_rmse_log2": 1.9046589136123657,
+          "exact_EA": 0.3928571343421936,
+          "censored_bound_agreement": 0.5777778029441833,
+          "censored_mean_bound_violation_log2": 0.8771803379058838,
+          "nll_by_kind": {
+            "0": 1.977116346359253,
+            "1": 0.6699483394622803,
+            "2": 1.5640405416488647
+          }
+        },
+        "ceftazidime": {
+          "samples": 121,
+          "nll": 1.2350523471832275,
+          "exact_samples": 38,
+          "exact_mae_log2": 2.987889051437378,
+          "exact_rmse_log2": 3.4216434955596924,
+          "exact_EA": 0.05263157933950424,
+          "censored_bound_agreement": 0.8192771077156067,
+          "censored_mean_bound_violation_log2": 0.5631710886955261,
+          "nll_by_kind": {
+            "0": 2.5385191440582275,
+            "1": 2.2121219635009766,
+            "2": 0.26244252920150757
+          }
+        },
+        "ceftriaxone": {
+          "samples": 121,
+          "nll": 0.48095405101776123,
+          "exact_samples": 13,
+          "exact_mae_log2": 4.462289333343506,
+          "exact_rmse_log2": 5.655733585357666,
+          "exact_EA": 0.07692307978868484,
+          "censored_bound_agreement": 0.9259259104728699,
+          "censored_mean_bound_violation_log2": 0.14114688336849213,
+          "nll_by_kind": {
+            "0": 3.193626642227173,
+            "1": 0.42806193232536316,
+            "2": 0.07624758034944534
+          }
+        },
+        "cefuroxime_sodium": {
+          "samples": 104,
+          "nll": 0.6031590700149536,
+          "exact_samples": 6,
+          "exact_mae_log2": 6.679840564727783,
+          "exact_rmse_log2": 6.946207046508789,
+          "exact_EA": 0.0,
+          "censored_bound_agreement": 0.8469387888908386,
+          "censored_mean_bound_violation_log2": 0.7037704586982727,
+          "nll_by_kind": {
+            "0": 3.7405941486358643,
+            "1": 2.025853395462036,
+            "2": 0.07216630131006241
+          }
+        },
+        "ciprofloxacin": {
+          "samples": 121,
+          "nll": 0.6814231276512146,
+          "exact_samples": 13,
+          "exact_mae_log2": 4.474403381347656,
+          "exact_rmse_log2": 5.123579978942871,
+          "exact_EA": 0.07692307978868484,
+          "censored_bound_agreement": 0.8703703880310059,
+          "censored_mean_bound_violation_log2": 0.4047814607620239,
+          "nll_by_kind": {
+            "0": 3.1880412101745605,
+            "1": 0.9293757677078247,
+            "2": 0.19647569954395294
+          }
+        },
+        "gentamicin": {
+          "samples": 121,
+          "nll": 1.4242734909057617,
+          "exact_samples": 28,
+          "exact_mae_log2": 1.6404608488082886,
+          "exact_rmse_log2": 2.120961904525757,
+          "exact_EA": 0.3571428656578064,
+          "censored_bound_agreement": 0.16129031777381897,
+          "censored_mean_bound_violation_log2": 1.5109443664550781,
+          "nll_by_kind": {
+            "0": 2.3117129802703857,
+            "1": 0.8329918384552002,
+            "2": 1.3617794513702393
+          }
+        },
+        "imipenem": {
+          "samples": 120,
+          "nll": 0.6280929446220398,
+          "exact_samples": 15,
+          "exact_mae_log2": 9.183159828186035,
+          "exact_rmse_log2": 10.551255226135254,
+          "exact_EA": 0.13333334028720856,
+          "censored_bound_agreement": 0.9714285731315613,
+          "censored_mean_bound_violation_log2": 0.17823755741119385,
+          "nll_by_kind": {
+            "0": 3.838067054748535,
+            "1": 0.08771184086799622,
+            "2": 1.314911961555481
+          }
+        },
+        "levofloxacin": {
+          "samples": 121,
+          "nll": 0.6645616888999939,
+          "exact_samples": 7,
+          "exact_mae_log2": 4.261413097381592,
+          "exact_rmse_log2": 4.931203842163086,
+          "exact_EA": 0.2857142984867096,
+          "censored_bound_agreement": 0.8508771657943726,
+          "censored_mean_bound_violation_log2": 0.733390748500824,
+          "nll_by_kind": {
+            "0": 3.107706308364868,
+            "1": 0.44752997159957886,
+            "2": 0.6211572289466858
+          }
+        },
+        "meropenem": {
+          "samples": 119,
+          "nll": 0.3663928210735321,
+          "exact_samples": 3,
+          "exact_mae_log2": 14.201579093933105,
+          "exact_rmse_log2": 14.414128303527832,
+          "exact_EA": 0.0,
+          "censored_bound_agreement": 0.9051724076271057,
+          "censored_mean_bound_violation_log2": 0.2776593565940857,
+          "nll_by_kind": {
+            "0": 5.379700183868408,
+            "1": 0.11369021981954575,
+            "2": 1.5410478115081787
+          }
+        },
+        "nitrofurantoin": {
+          "samples": 67,
+          "nll": 0.7840706706047058,
+          "exact_samples": 26,
+          "exact_mae_log2": 0.7690461277961731,
+          "exact_rmse_log2": 0.9499691128730774,
+          "exact_EA": 0.5769230723381042,
+          "censored_bound_agreement": 0.9756097793579102,
+          "censored_mean_bound_violation_log2": 0.05582652613520622,
+          "nll_by_kind": {
+            "0": 1.4227091073989868,
+            "1": 3.286100149154663,
+            "2": 0.30640488862991333
+          }
+        },
+        "piperacillin_tazobactam": {
+          "samples": 119,
+          "nll": 1.626878023147583,
+          "exact_samples": 73,
+          "exact_mae_log2": 1.53358793258667,
+          "exact_rmse_log2": 1.8791320323944092,
+          "exact_EA": 0.39726027846336365,
+          "censored_bound_agreement": 0.32608696818351746,
+          "censored_mean_bound_violation_log2": 0.7830871939659119,
+          "nll_by_kind": {
+            "0": 2.0272879600524902,
+            "1": 2.633002519607544,
+            "2": 0.876917839050293
+          }
+        },
+        "tetracycline": {
+          "samples": 121,
+          "nll": 1.2737271785736084,
+          "exact_samples": 23,
+          "exact_mae_log2": 0.8064653277397156,
+          "exact_rmse_log2": 0.9908261895179749,
+          "exact_EA": 0.6086956262588501,
+          "censored_bound_agreement": 0.020408162847161293,
+          "censored_mean_bound_violation_log2": 0.9964516162872314,
+          "nll_by_kind": {
+            "0": 1.6324280500411987,
+            "1": 1.5252975225448608,
+            "2": 1.0414148569107056
+          }
+        },
+        "tobramycin": {
+          "samples": 121,
+          "nll": 1.3517636060714722,
+          "exact_samples": 40,
+          "exact_mae_log2": 1.7943003177642822,
+          "exact_rmse_log2": 2.302841901779175,
+          "exact_EA": 0.4749999940395355,
+          "censored_bound_agreement": 0.34567901492118835,
+          "censored_mean_bound_violation_log2": 0.7486162781715393,
+          "nll_by_kind": {
+            "0": 2.166013240814209,
+            "1": 1.341135859489441,
+            "2": 0.8456808924674988
+          }
+        },
+        "trimethoprim_sulfamethoxazole": {
+          "samples": 121,
+          "nll": 0.4676046669483185,
+          "exact_samples": 8,
+          "exact_mae_log2": 7.744716644287109,
+          "exact_rmse_log2": 8.906335830688477,
+          "exact_EA": 0.125,
+          "censored_bound_agreement": 0.9380530714988708,
+          "censored_mean_bound_violation_log2": 0.3153560161590576,
+          "nll_by_kind": {
+            "0": 3.652080774307251,
+            "1": 0.448295533657074,
+            "2": 0.15343640744686127
+          }
+        }
+      }
+    }
+  },
+  "context_stats": {
+    "adjacent_cosine_before": 0.37147215008735657,
+    "adjacent_cosine_after": 0.4292895272374153,
+    "mean_gate": 0.3310888782143593
+  },
+  "attention": {
+    "amikacin": {
+      "attention_mass_on_context_nodes": 0.15955451919027597,
+      "context_node_fraction": 0.1091336121490179,
+      "attention_mass_on_amr_nodes": 0.002292582024517084,
+      "amr_node_fraction": 0.0022531787100948455,
+      "attention_mass_on_mge_nodes": 0.04445987043532828,
+      "top1_labels_in_context": [
+        [
+          "smpB",
+          27
+        ],
+        [
+          "trbC",
+          16
+        ],
+        [
+          "site-specific integrase",
+          8
+        ],
+        [
+          "tgtA5",
+          6
+        ],
+        [
+          "traM",
+          4
+        ]
+      ]
+    },
+    "ampicillin": {
+      "attention_mass_on_context_nodes": 0.4594589629449135,
+      "context_node_fraction": 0.1091336121490179,
+      "attention_mass_on_amr_nodes": 0.10718951126933868,
+      "amr_node_fraction": 0.0022531787100948455,
+      "attention_mass_on_mge_nodes": 0.16233363736436263,
+      "top1_labels_in_context": [
+        [
+          "aph(6)-Id",
+          1
+        ],
+        [
+          "DUF155 domain-containing protein",
+          1
+        ],
+        [
+          "blaCTX-M-15",
+          1
+        ],
+        [
+          "qnrB17",
+          1
+        ],
+        [
+          "stationary phase nucleoid that s",
+          1
+        ]
+      ]
+    },
+    "ampicillin_sulbactam": {
+      "attention_mass_on_context_nodes": 0.18081290065503317,
+      "context_node_fraction": 0.1091336121490179,
+      "attention_mass_on_amr_nodes": 0.010795123225716827,
+      "amr_node_fraction": 0.0022531787100948455,
+      "attention_mass_on_mge_nodes": 0.046508691146631136,
+      "top1_labels_in_context": [
+        [
+          "idi",
+          8
+        ],
+        [
+          "hypothetical protein",
+          1
+        ],
+        [
+          "DUF155 domain-containing protein",
+          1
+        ]
+      ]
+    },
+    "aztreonam": {
+      "attention_mass_on_context_nodes": 0.31953870141801755,
+      "context_node_fraction": 0.1091336121490179,
+      "attention_mass_on_amr_nodes": 0.06556566034502365,
+      "amr_node_fraction": 0.0022531787100948455,
+      "attention_mass_on_mge_nodes": 0.09835031679408117,
+      "top1_labels_in_context": [
+        [
+          "aph(6)-Id",
+          51
+        ],
+        [
+          "blaCTX-M-15",
+          19
+        ],
+        [
+          "tnp",
+          10
+        ],
+        [
+          "Tn3-like element Tn5403 family t",
+          3
+        ],
+        [
+          "ygfZ",
+          2
+        ]
+      ]
+    },
+    "cefazolin": {
+      "attention_mass_on_context_nodes": 0.4385072122797493,
+      "context_node_fraction": 0.1091336121490179,
+      "attention_mass_on_amr_nodes": 0.10293250801214902,
+      "amr_node_fraction": 0.0022531787100948455,
+      "attention_mass_on_mge_nodes": 0.142527400100342,
+      "top1_labels_in_context": [
+        [
+          "aph(6)-Id",
+          32
+        ],
+        [
+          "blaCTX-M-15",
+          10
+        ],
+        [
+          "hypothetical protein",
+          6
+        ],
+        [
+          "tnp",
+          5
+        ],
+        [
+          "Exc2 family lipoprotein",
+          3
+        ]
+      ]
+    },
+    "cefepime": {
+      "attention_mass_on_context_nodes": 0.18516362895650312,
+      "context_node_fraction": 0.1091336121490179,
+      "attention_mass_on_amr_nodes": 0.02902690400051969,
+      "amr_node_fraction": 0.0022531787100948455,
+      "attention_mass_on_mge_nodes": 0.05518241761991185,
+      "top1_labels_in_context": [
+        [
+          "aph(6)-Id",
+          51
+        ],
+        [
+          "blaCTX-M-15",
+          19
+        ],
+        [
+          "tnp",
+          10
+        ],
+        [
+          "Tn3-like element Tn5403 family t",
+          3
+        ],
+        [
+          "ygfZ",
+          2
+        ]
+      ]
+    },
+    "cefoxitin": {
+      "attention_mass_on_context_nodes": 0.16541030405720403,
+      "context_node_fraction": 0.1091336121490179,
+      "attention_mass_on_amr_nodes": 0.006748983954716366,
+      "amr_node_fraction": 0.0022531787100948455,
+      "attention_mass_on_mge_nodes": 0.04200010279901634,
+      "top1_labels_in_context": [
+        [
+          "YdgH/BhsA/McbA-like domain-conta",
+          15
+        ],
+        [
+          "idi",
+          8
+        ],
+        [
+          "mnmA",
+          3
+        ],
+        [
+          "Transposase",
+          1
+        ],
+        [
+          "hypothetical protein",
+          1
+        ]
+      ]
+    },
+    "ceftazidime": {
+      "attention_mass_on_context_nodes": 0.323136734506808,
+      "context_node_fraction": 0.1091336121490179,
+      "attention_mass_on_amr_nodes": 0.06113089529570377,
+      "amr_node_fraction": 0.0022531787100948455,
+      "attention_mass_on_mge_nodes": 0.10098805747664541,
+      "top1_labels_in_context": [
+        [
+          "aph(6)-Id",
+          44
+        ],
+        [
+          "blaCTX-M-15",
+          10
+        ],
+        [
+          "tnp",
+          6
+        ],
+        [
+          "qnrB17",
+          2
+        ],
+        [
+          "Tn3-like element Tn5403 family t",
+          2
+        ]
+      ]
+    },
+    "ceftriaxone": {
+      "attention_mass_on_context_nodes": 0.4157335721264201,
+      "context_node_fraction": 0.1091336121490179,
+      "attention_mass_on_amr_nodes": 0.09559421530229131,
+      "amr_node_fraction": 0.0022531787100948455,
+      "attention_mass_on_mge_nodes": 0.13714094036682087,
+      "top1_labels_in_context": [
+        [
+          "aph(6)-Id",
+          45
+        ],
+        [
+          "znuC",
+          13
+        ],
+        [
+          "tnp",
+          6
+        ],
+        [
+          "blaCTX-M-15",
+          3
+        ],
+        [
+          "Tn3-like element Tn5403 family t",
+          2
+        ]
+      ]
+    },
+    "cefuroxime_sodium": {
+      "attention_mass_on_context_nodes": 0.4508433824728343,
+      "context_node_fraction": 0.1091336121490179,
+      "attention_mass_on_amr_nodes": 0.08542922107971365,
+      "amr_node_fraction": 0.0022531787100948455,
+      "attention_mass_on_mge_nodes": 0.14753678154723704,
+      "top1_labels_in_context": [
+        [
+          "aph(6)-Id",
+          45
+        ],
+        [
+          "blaCTX-M-15",
+          6
+        ],
+        [
+          "tnp",
+          6
+        ],
+        [
+          "Exc2 family lipoprotein",
+          3
+        ],
+        [
+          "insE",
+          2
+        ]
+      ]
+    },
+    "ciprofloxacin": {
+      "attention_mass_on_context_nodes": 0.32256390634647086,
+      "context_node_fraction": 0.1091336121490179,
+      "attention_mass_on_amr_nodes": 0.039782187061996224,
+      "amr_node_fraction": 0.0022531787100948455,
+      "attention_mass_on_mge_nodes": 0.09964693792564563,
+      "top1_labels_in_context": [
+        [
+          "tet(A)",
+          38
+        ],
+        [
+          "Lipoprotein",
+          4
+        ],
+        [
+          "blaCTX-M-15",
+          3
+        ],
+        [
+          "FidL-like membrane protein",
+          3
+        ],
+        [
+          "Exc2 family lipoprotein",
+          3
+        ]
+      ]
+    },
+    "gentamicin": {
+      "attention_mass_on_context_nodes": 0.11851996740649555,
+      "context_node_fraction": 0.1091336121490179,
+      "attention_mass_on_amr_nodes": 0.003415059109823586,
+      "amr_node_fraction": 0.0022531787100948455,
+      "attention_mass_on_mge_nodes": 0.029235096913877844,
+      "top1_labels_in_context": [
+        [
+          "traM",
+          28
+        ],
+        [
+          "prfB",
+          9
+        ],
+        [
+          "dsbA",
+          7
+        ],
+        [
+          "tgtA5",
+          6
+        ],
+        [
+          "argA",
+          5
+        ]
+      ]
+    },
+    "imipenem": {
+      "attention_mass_on_context_nodes": 0.26312567367534007,
+      "context_node_fraction": 0.1091336121490179,
+      "attention_mass_on_amr_nodes": 0.013987506348036003,
+      "amr_node_fraction": 0.0022531787100948455,
+      "attention_mass_on_mge_nodes": 0.07661676096868478,
+      "top1_labels_in_context": [
+        [
+          "smpB",
+          30
+        ],
+        [
+          "traM",
+          16
+        ],
+        [
+          "site-specific integrase",
+          10
+        ],
+        [
+          "prfB",
+          9
+        ],
+        [
+          "dsbA",
+          7
+        ]
+      ]
+    },
+    "levofloxacin": {
+      "attention_mass_on_context_nodes": 0.29074678095904266,
+      "context_node_fraction": 0.1091336121490179,
+      "attention_mass_on_amr_nodes": 0.022950637431849902,
+      "amr_node_fraction": 0.0022531787100948455,
+      "attention_mass_on_mge_nodes": 0.08572850160854907,
+      "top1_labels_in_context": [
+        [
+          "tet(A)",
+          39
+        ],
+        [
+          "FidL-like membrane protein",
+          5
+        ],
+        [
+          "Glyoxalase",
+          4
+        ],
+        [
+          "Exc2 family lipoprotein",
+          4
+        ],
+        [
+          "Conjugal transfer protein",
+          3
+        ]
+      ]
+    },
+    "meropenem": {
+      "attention_mass_on_context_nodes": 0.26627760509814113,
+      "context_node_fraction": 0.1091336121490179,
+      "attention_mass_on_amr_nodes": 0.013118848092166114,
+      "amr_node_fraction": 0.0022531787100948455,
+      "attention_mass_on_mge_nodes": 0.07871454243917665,
+      "top1_labels_in_context": [
+        [
+          "smpB",
+          30
+        ],
+        [
+          "traM",
+          16
+        ],
+        [
+          "site-specific integrase",
+          10
+        ],
+        [
+          "prfB",
+          7
+        ],
+        [
+          "dsbA",
+          7
+        ]
+      ]
+    },
+    "nitrofurantoin": {
+      "attention_mass_on_context_nodes": 0.257982155077221,
+      "context_node_fraction": 0.1091336121490179,
+      "attention_mass_on_amr_nodes": 0.026449607327303365,
+      "amr_node_fraction": 0.0022531787100948455,
+      "attention_mass_on_mge_nodes": 0.07089574718924839,
+      "top1_labels_in_context": [
+        [
+          "YdgH/BhsA/McbA-like domain-conta",
+          18
+        ],
+        [
+          "trbC",
+          10
+        ],
+        [
+          "idi",
+          8
+        ],
+        [
+          "mnmA",
+          4
+        ],
+        [
+          "yaiL",
+          2
+        ]
+      ]
+    },
+    "piperacillin_tazobactam": {
+      "attention_mass_on_context_nodes": 0.26407805744035184,
+      "context_node_fraction": 0.1091336121490179,
+      "attention_mass_on_amr_nodes": 0.037474217423437976,
+      "amr_node_fraction": 0.0022531787100948455,
+      "attention_mass_on_mge_nodes": 0.08293596989559857,
+      "top1_labels_in_context": [
+        [
+          "traM",
+          6
+        ],
+        [
+          "Mobilization protein",
+          2
+        ],
+        [
+          "fimB",
+          1
+        ],
+        [
+          "hypothetical protein",
+          1
+        ],
+        [
+          "DUF155 domain-containing protein",
+          1
+        ]
+      ]
+    },
+    "tetracycline": {
+      "attention_mass_on_context_nodes": 0.1522074403349033,
+      "context_node_fraction": 0.1091336121490179,
+      "attention_mass_on_amr_nodes": 0.003411453353406569,
+      "amr_node_fraction": 0.0022531787100948455,
+      "attention_mass_on_mge_nodes": 0.03479780603877523,
+      "top1_labels_in_context": [
+        [
+          "trbC",
+          12
+        ],
+        [
+          "idi",
+          8
+        ],
+        [
+          "Theronine dehydrogenase",
+          7
+        ],
+        [
+          "YdgH/BhsA/McbA-like domain-conta",
+          6
+        ],
+        [
+          "mnmA",
+          5
+        ]
+      ]
+    },
+    "tobramycin": {
+      "attention_mass_on_context_nodes": 0.2911450357353392,
+      "context_node_fraction": 0.1091336121490179,
+      "attention_mass_on_amr_nodes": 0.03806551005405062,
+      "amr_node_fraction": 0.0022531787100948455,
+      "attention_mass_on_mge_nodes": 0.09772741291595023,
+      "top1_labels_in_context": [
+        [
+          "trbC",
+          14
+        ],
+        [
+          "xerD",
+          7
+        ],
+        [
+          "YdgH/BhsA/McbA-like domain-conta",
+          6
+        ],
+        [
+          "idi",
+          6
+        ],
+        [
+          "mnmA",
+          5
+        ]
+      ]
+    },
+    "trimethoprim_sulfamethoxazole": {
+      "attention_mass_on_context_nodes": 0.4155177360108076,
+      "context_node_fraction": 0.1091336121490179,
+      "attention_mass_on_amr_nodes": 0.09724524222345145,
+      "amr_node_fraction": 0.0022531787100948455,
+      "attention_mass_on_mge_nodes": 0.1327289543153087,
+      "top1_labels_in_context": [
+        [
+          "aph(6)-Id",
+          47
+        ],
+        [
+          "znuC",
+          13
+        ],
+        [
+          "blaCTX-M-15",
+          6
+        ],
+        [
+          "tnp",
+          5
+        ],
+        [
+          "Tn3-like element Tn5403 family t",
+          2
+        ]
+      ]
+    }
+  }
+}

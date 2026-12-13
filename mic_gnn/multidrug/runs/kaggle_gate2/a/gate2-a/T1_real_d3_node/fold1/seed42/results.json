@@ -1,0 +1,651 @@
+{
+  "nodeset": "T1",
+  "mode": "real",
+  "fold": 1,
+  "seed": 42,
+  "best_epoch": 23,
+  "epochs_run": 43,
+  "seconds": 75.61317689099815,
+  "parameters": 360404,
+  "node_set_size": 310,
+  "config": "d3_node",
+  "ema_decay": null,
+  "interval_objective": false,
+  "dist": "normal",
+  "fold_stats": {
+    "train_isolates": 1185,
+    "validation_isolates": 121,
+    "train_edge_list_undirected": 502,
+    "validation_unseen_edge_share": 0.006280195205178525,
+    "median_family_nodes_train": 92.0,
+    "median_pm_nodes_train": 4.0,
+    "median_directed_edges_train": 104.0,
+    "node_set_size": 310,
+    "locus_columns": 245
+  },
+  "peak_gpu_memory_mb": 431.87353515625,
+  "metrics": {
+    "train": {
+      "macro_nll": 0.38822684562765064,
+      "macro_nll_excluding_mostly_censored": 0.4514474932323484,
+      "micro_nll": 0.38759294152259827,
+      "pairs": 22999,
+      "macro_exact_mae_log2": 1.7281641602516173,
+      "macro_exact_EA": 0.5767775684595108,
+      "drugs_in_exact_macro": 15,
+      "per_drug": {
+        "amikacin": {
+          "samples": 1185,
+          "nll": 0.47346577048301697,
+          "exact_samples": 309,
+          "exact_mae_log2": 0.76419597864151,
+          "exact_rmse_log2": 1.7297956943511963,
+          "exact_EA": 0.8770226240158081,
+          "censored_bound_agreement": 0.871004581451416,
+          "censored_mean_bound_violation_log2": 0.09208451211452484,
+          "nll_by_kind": {
+            "0": 1.1624517440795898,
+            "1": 0.1446194052696228,
+            "2": 1.0290049314498901
+          }
+        },
+        "ampicillin": {
+          "samples": 1184,
+          "nll": 0.01061644684523344,
+          "exact_samples": 8,
+          "exact_mae_log2": 0.3860594928264618,
+          "exact_rmse_log2": 0.4178508222103119,
+          "exact_EA": 1.0,
+          "censored_bound_agreement": 0.9991496801376343,
+          "censored_mean_bound_violation_log2": 0.0006855211104266346,
+          "nll_by_kind": {
+            "0": 1.026103138923645,
+            "1": 1.0741143226623535,
+            "2": 0.0027973896358162165
+          }
+        },
+        "ampicillin_sulbactam": {
+          "samples": 1183,
+          "nll": 0.08889949321746826,
+          "exact_samples": 82,
+          "exact_mae_log2": 0.5293749570846558,
+          "exact_rmse_log2": 0.751753032207489,
+          "exact_EA": 0.9024389982223511,
+          "censored_bound_agreement": 0.9990917444229126,
+          "censored_mean_bound_violation_log2": 7.053876470308751e-05,
+          "nll_by_kind": {
+            "0": 0.8583843111991882,
+            "2": 0.031589992344379425
+          }
+        },
+        "aztreonam": {
+          "samples": 1166,
+          "nll": 0.43305155634880066,
+          "exact_samples": 85,
+          "exact_mae_log2": 4.342841625213623,
+          "exact_rmse_log2": 4.944067001342773,
+          "exact_EA": 0.12941177189350128,
+          "censored_bound_agreement": 0.9620721340179443,
+          "censored_mean_bound_violation_log2": 0.2588566541671753,
+          "nll_by_kind": {
+            "0": 2.983571767807007,
+            "1": 1.7135658264160156,
+            "2": 0.11413510143756866
+          }
+        },
+        "cefazolin": {
+          "samples": 1185,
+          "nll": 0.045530106872320175,
+          "exact_samples": 17,
+          "exact_mae_log2": 1.7900673151016235,
+          "exact_rmse_log2": 2.4406046867370605,
+          "exact_EA": 0.3529411852359772,
+          "censored_bound_agreement": 0.9957191944122314,
+          "censored_mean_bound_violation_log2": 0.004005198832601309,
+          "nll_by_kind": {
+            "0": 2.0982203483581543,
+            "1": 0.48136037588119507,
+            "2": 0.010003806091845036
+          }
+        },
+        "cefepime": {
+          "samples": 1109,
+          "nll": 1.1619973182678223,
+          "exact_samples": 272,
+          "exact_mae_log2": 1.0768015384674072,
+          "exact_rmse_log2": 1.4056479930877686,
+          "exact_EA": 0.5625,
+          "censored_bound_agreement": 0.39545997977256775,
+          "censored_mean_bound_violation_log2": 1.1517212390899658,
+          "nll_by_kind": {
+            "0": 2.1917495727539062,
+            "1": 1.1799951791763306,
+            "2": 0.6702253222465515
+          }
+        },
+        "cefoxitin": {
+          "samples": 1171,
+          "nll": 0.6718600988388062,
+          "exact_samples": 271,
+          "exact_mae_log2": 0.9967796802520752,
+          "exact_rmse_log2": 1.6863152980804443,
+          "exact_EA": 0.7638376355171204,
+          "censored_bound_agreement": 0.7777777910232544,
+          "censored_mean_bound_violation_log2": 0.22272701561450958,
+          "nll_by_kind": {
+            "0": 1.5832775831222534,
+            "1": 0.9675063490867615,
+            "2": 0.24891287088394165
+          }
+        },
+        "ceftazidime": {
+          "samples": 1185,
+          "nll": 0.2272728532552719,
+          "exact_samples": 67,
+          "exact_mae_log2": 3.214799404144287,
+          "exact_rmse_log2": 3.7726728916168213,
+          "exact_EA": 0.10447761416435242,
+          "censored_bound_agreement": 0.9883720874786377,
+          "censored_mean_bound_violation_log2": 0.02854771353304386,
+          "nll_by_kind": {
+            "0": 2.7297003269195557,
+            "1": 0.8049465417861938,
+            "2": 0.056554779410362244
+          }
+        },
+        "ceftriaxone": {
+          "samples": 1185,
+          "nll": 0.133204385638237,
+          "exact_samples": 48,
+          "exact_mae_log2": 1.0781069993972778,
+          "exact_rmse_log2": 1.7523194551467896,
+          "exact_EA": 0.7083333134651184,
+          "censored_bound_agreement": 0.9700967669487,
+          "censored_mean_bound_violation_log2": 0.03320005163550377,
+          "nll_by_kind": {
+            "0": 1.660505771636963,
+            "1": 0.5270739197731018,
+            "2": 0.048524681478738785
+          }
+        },
+        "cefuroxime_sodium": {
+          "samples": 1138,
+          "nll": 0.033782973885536194,
+          "exact_samples": 6,
+          "exact_mae_log2": 3.0171241760253906,
+          "exact_rmse_log2": 4.597317218780518,
+          "exact_EA": 0.5,
+          "censored_bound_agreement": 0.9955830574035645,
+          "censored_mean_bound_violation_log2": 0.010068523697555065,
+          "nll_by_kind": {
+            "0": 2.8023900985717773,
+            "1": 0.45161986351013184,
+            "2": 0.010138348676264286
+          }
+        },
+        "ciprofloxacin": {
+          "samples": 1185,
+          "nll": 0.03800151124596596,
+          "exact_samples": 9,
+          "exact_mae_log2": 2.515387535095215,
+          "exact_rmse_log2": 3.1642775535583496,
+          "exact_EA": 0.1111111119389534,
+          "censored_bound_agreement": 0.9957482814788818,
+          "censored_mean_bound_violation_log2": 0.010595055297017097,
+          "nll_by_kind": {
+            "0": 2.7151882648468018,
+            "1": 0.2520499527454376,
+            "2": 0.0075325374491512775
+          }
+        },
+        "gentamicin": {
+          "samples": 1185,
+          "nll": 0.5357645153999329,
+          "exact_samples": 233,
+          "exact_mae_log2": 1.0257374048233032,
+          "exact_rmse_log2": 1.9707965850830078,
+          "exact_EA": 0.7510729432106018,
+          "censored_bound_agreement": 0.819327712059021,
+          "censored_mean_bound_violation_log2": 0.1972864866256714,
+          "nll_by_kind": {
+            "0": 1.4178401231765747,
+            "1": 0.5360177159309387,
+            "2": 0.13017022609710693
+          }
+        },
+        "imipenem": {
+          "samples": 1185,
+          "nll": 0.541833758354187,
+          "exact_samples": 161,
+          "exact_mae_log2": 3.0370852947235107,
+          "exact_rmse_log2": 4.4072065353393555,
+          "exact_EA": 0.35403725504875183,
+          "censored_bound_agreement": 0.9453125,
+          "censored_mean_bound_violation_log2": 0.19142857193946838,
+          "nll_by_kind": {
+            "0": 2.3611483573913574,
+            "1": 0.2521408796310425,
+            "2": 0.2646774649620056
+          }
+        },
+        "levofloxacin": {
+          "samples": 1184,
+          "nll": 0.08640371263027191,
+          "exact_samples": 18,
+          "exact_mae_log2": 3.5954127311706543,
+          "exact_rmse_log2": 4.468189716339111,
+          "exact_EA": 0.1666666716337204,
+          "censored_bound_agreement": 0.9862778782844543,
+          "censored_mean_bound_violation_log2": 0.0296774934977293,
+          "nll_by_kind": {
+            "0": 2.9925217628479004,
+            "1": 0.23216021060943604,
+            "2": 0.028623394668102264
+          }
+        },
+        "meropenem": {
+          "samples": 1182,
+          "nll": 0.5232639908790588,
+          "exact_samples": 157,
+          "exact_mae_log2": 3.104781150817871,
+          "exact_rmse_log2": 4.493693828582764,
+          "exact_EA": 0.2929936349391937,
+          "censored_bound_agreement": 0.9492682814598083,
+          "censored_mean_bound_violation_log2": 0.2103956639766693,
+          "nll_by_kind": {
+            "0": 2.3855743408203125,
+            "1": 0.23801416158676147,
+            "2": 0.2380090355873108
+          }
+        },
+        "nitrofurantoin": {
+          "samples": 650,
+          "nll": 0.32791265845298767,
+          "exact_samples": 71,
+          "exact_mae_log2": 0.9078093767166138,
+          "exact_rmse_log2": 1.169318437576294,
+          "exact_EA": 0.7605633735656738,
+          "censored_bound_agreement": 0.9758203625679016,
+          "censored_mean_bound_violation_log2": 0.041756659746170044,
+          "nll_by_kind": {
+            "0": 1.4004700183868408,
+            "1": 3.921309232711792,
+            "2": 0.1442020982503891
+          }
+        },
+        "piperacillin_tazobactam": {
+          "samples": 1183,
+          "nll": 0.6151431202888489,
+          "exact_samples": 294,
+          "exact_mae_log2": 1.443112850189209,
+          "exact_rmse_log2": 2.2679779529571533,
+          "exact_EA": 0.5374149680137634,
+          "censored_bound_agreement": 0.9043869376182556,
+          "censored_mean_bound_violation_log2": 0.10664228349924088,
+          "nll_by_kind": {
+            "0": 1.826454997062683,
+            "1": 2.4800784587860107,
+            "2": 0.18355262279510498
+          }
+        },
+        "tetracycline": {
+          "samples": 1185,
+          "nll": 0.806770384311676,
+          "exact_samples": 551,
+          "exact_mae_log2": 0.36992985010147095,
+          "exact_rmse_log2": 0.5202296376228333,
+          "exact_EA": 0.9727767705917358,
+          "censored_bound_agreement": 0.6198738217353821,
+          "censored_mean_bound_violation_log2": 0.34831681847572327,
+          "nll_by_kind": {
+            "0": 0.899932861328125,
+            "1": 1.9343316555023193,
+            "2": 0.4140809178352356
+          }
+        },
+        "tobramycin": {
+          "samples": 1184,
+          "nll": 0.6844329237937927,
+          "exact_samples": 276,
+          "exact_mae_log2": 0.9115591645240784,
+          "exact_rmse_log2": 1.4948432445526123,
+          "exact_EA": 0.6847826242446899,
+          "censored_bound_agreement": 0.8403083682060242,
+          "censored_mean_bound_violation_log2": 0.1891433745622635,
+          "nll_by_kind": {
+            "0": 1.5734000205993652,
+            "1": 0.6350422501564026,
+            "2": 0.2691514194011688
+          }
+        },
+        "trimethoprim_sulfamethoxazole": {
+          "samples": 1185,
+          "nll": 0.32532933354377747,
+          "exact_samples": 68,
+          "exact_mae_log2": 3.119547128677368,
+          "exact_rmse_log2": 4.012879848480225,
+          "exact_EA": 0.25,
+          "censored_bound_agreement": 0.9364368915557861,
+          "censored_mean_bound_violation_log2": 0.11792519688606262,
+          "nll_by_kind": {
+            "0": 2.610210418701172,
+            "1": 0.5710949897766113,
+            "2": 0.117143414914608
+          }
+        }
+      },
+      "macro_nll_interval": 0.40815746784210205
+    },
+    "validation": {
+      "macro_nll": 0.7258501447737217,
+      "macro_nll_excluding_mostly_censored": 0.7943889042910408,
+      "micro_nll": 0.7266470193862915,
+      "pairs": 2339,
+      "macro_exact_mae_log2": 1.4285002019670274,
+      "macro_exact_EA": 0.5286162032021416,
+      "drugs_in_exact_macro": 9,
+      "per_drug": {
+        "amikacin": {
+          "samples": 121,
+          "nll": 0.5416524410247803,
+          "exact_samples": 13,
+          "exact_mae_log2": 2.0449235439300537,
+          "exact_rmse_log2": 2.8376872539520264,
+          "exact_EA": 0.5384615659713745,
+          "censored_bound_agreement": 0.9074074029922485,
+          "censored_mean_bound_violation_log2": 0.498758465051651,
+          "nll_by_kind": {
+            "0": 2.0003139972686768,
+            "1": 0.10780229419469833,
+            "2": 2.897123336791992
+          }
+        },
+        "ampicillin": {
+          "samples": 121,
+          "nll": 0.12418653070926666,
+          "exact_samples": 3,
+          "exact_mae_log2": 4.311618328094482,
+          "exact_rmse_log2": 4.4501495361328125,
+          "exact_EA": 0.0,
+          "censored_bound_agreement": 1.0,
+          "censored_mean_bound_violation_log2": 0.0,
+          "nll_by_kind": {
+            "0": 4.207727432250977,
+            "2": 0.020367704331874847
+          }
+        },
+        "ampicillin_sulbactam": {
+          "samples": 121,
+          "nll": 0.44235774874687195,
+          "exact_samples": 27,
+          "exact_mae_log2": 0.9121158123016357,
+          "exact_rmse_log2": 1.2434842586517334,
+          "exact_EA": 0.5185185074806213,
+          "censored_bound_agreement": 0.936170220375061,
+          "censored_mean_bound_violation_log2": 0.022366952151060104,
+          "nll_by_kind": {
+            "0": 1.46234130859375,
+            "2": 0.1493837982416153
+          }
+        },
+        "aztreonam": {
+          "samples": 121,
+          "nll": 0.7735902070999146,
+          "exact_samples": 15,
+          "exact_mae_log2": 2.951524496078491,
+          "exact_rmse_log2": 3.4893276691436768,
+          "exact_EA": 0.06666667014360428,
+          "censored_bound_agreement": 0.8396226167678833,
+          "censored_mean_bound_violation_log2": 0.5867718458175659,
+          "nll_by_kind": {
+            "0": 2.60315203666687,
+            "1": 0.6381664872169495,
+            "2": 0.4765799641609192
+          }
+        },
+        "cefazolin": {
+          "samples": 121,
+          "nll": 0.5198110342025757,
+          "exact_samples": 10,
+          "exact_mae_log2": 1.9549262523651123,
+          "exact_rmse_log2": 2.183600664138794,
+          "exact_EA": 0.10000000149011612,
+          "censored_bound_agreement": 0.837837815284729,
+          "censored_mean_bound_violation_log2": 0.39235371351242065,
+          "nll_by_kind": {
+            "0": 2.262338161468506,
+            "1": 2.1445846557617188,
+            "2": 0.22443756461143494
+          }
+        },
+        "cefepime": {
+          "samples": 119,
+          "nll": 1.1415479183197021,
+          "exact_samples": 34,
+          "exact_mae_log2": 2.0560474395751953,
+          "exact_rmse_log2": 2.7899587154388428,
+          "exact_EA": 0.44117647409439087,
+          "censored_bound_agreement": 0.8588235378265381,
+          "censored_mean_bound_violation_log2": 0.3137207627296448,
+          "nll_by_kind": {
+            "0": 2.509373426437378,
+            "1": 0.6386857628822327,
+            "2": 0.5714930295944214
+          }
+        },
+        "cefoxitin": {
+          "samples": 118,
+          "nll": 1.1305795907974243,
+          "exact_samples": 28,
+          "exact_mae_log2": 1.5159834623336792,
+          "exact_rmse_log2": 2.16060733795166,
+          "exact_EA": 0.6071428656578064,
+          "censored_bound_agreement": 0.47777777910232544,
+          "censored_mean_bound_violation_log2": 0.7378144860267639,
+          "nll_by_kind": {
+            "0": 1.8589893579483032,
+            "1": 0.7449144124984741,
+            "2": 1.256142497062683
+          }
+        },
+        "ceftazidime": {
+          "samples": 121,
+          "nll": 1.1205333471298218,
+          "exact_samples": 38,
+          "exact_mae_log2": 2.33537220954895,
+          "exact_rmse_log2": 3.102363348007202,
+          "exact_EA": 0.4736842215061188,
+          "censored_bound_agreement": 0.8433734774589539,
+          "censored_mean_bound_violation_log2": 0.5408207178115845,
+          "nll_by_kind": {
+            "0": 2.396214246749878,
+            "1": 0.8245442509651184,
+            "2": 0.46769675612449646
+          }
+        },
+        "ceftriaxone": {
+          "samples": 121,
+          "nll": 0.7133581042289734,
+          "exact_samples": 13,
+          "exact_mae_log2": 4.197107791900635,
+          "exact_rmse_log2": 5.681019306182861,
+          "exact_EA": 0.3076923191547394,
+          "censored_bound_agreement": 0.8240740895271301,
+          "censored_mean_bound_violation_log2": 0.3904517590999603,
+          "nll_by_kind": {
+            "0": 2.8484861850738525,
+            "1": 0.635677695274353,
+            "2": 0.4051160216331482
+          }
+        },
+        "cefuroxime_sodium": {
+          "samples": 104,
+          "nll": 0.3683939576148987,
+          "exact_samples": 6,
+          "exact_mae_log2": 2.554805040359497,
+          "exact_rmse_log2": 2.9642860889434814,
+          "exact_EA": 0.3333333432674408,
+          "censored_bound_agreement": 0.8979591727256775,
+          "censored_mean_bound_violation_log2": 0.23938657343387604,
+          "nll_by_kind": {
+            "0": 2.4756886959075928,
+            "1": 1.0715875625610352,
+            "2": 0.0647142082452774
+          }
+        },
+        "ciprofloxacin": {
+          "samples": 121,
+          "nll": 0.6165986061096191,
+          "exact_samples": 13,
+          "exact_mae_log2": 5.40247917175293,
+          "exact_rmse_log2": 6.314455509185791,
+          "exact_EA": 0.1538461595773697,
+          "censored_bound_agreement": 0.9166666865348816,
+          "censored_mean_bound_violation_log2": 0.3192127048969269,
+          "nll_by_kind": {
+            "0": 3.293670177459717,
+            "1": 0.48167648911476135,
+            "2": 0.231919065117836
+          }
+        },
+        "gentamicin": {
+          "samples": 121,
+          "nll": 0.8573028445243835,
+          "exact_samples": 28,
+          "exact_mae_log2": 1.720183253288269,
+          "exact_rmse_log2": 2.2384791374206543,
+          "exact_EA": 0.4285714328289032,
+          "censored_bound_agreement": 0.8387096524238586,
+          "censored_mean_bound_violation_log2": 0.3862922489643097,
+          "nll_by_kind": {
+            "0": 2.1600112915039062,
+            "1": 0.9336450099945068,
+            "2": 0.16915962100028992
+          }
+        },
+        "imipenem": {
+          "samples": 120,
+          "nll": 0.6958014965057373,
+          "exact_samples": 15,
+          "exact_mae_log2": 6.412613391876221,
+          "exact_rmse_log2": 7.61666202545166,
+          "exact_EA": 0.06666667014360428,
+          "censored_bound_agreement": 0.9238095283508301,
+          "censored_mean_bound_violation_log2": 0.7052051424980164,
+          "nll_by_kind": {
+            "0": 3.265543222427368,
+            "1": 0.13067378103733063,
+            "2": 3.1010005474090576
+          }
+        },
+        "levofloxacin": {
+          "samples": 121,
+          "nll": 0.4875602722167969,
+          "exact_samples": 7,
+          "exact_mae_log2": 4.711104869842529,
+          "exact_rmse_log2": 5.63090705871582,
+          "exact_EA": 0.0,
+          "censored_bound_agreement": 0.8859649300575256,
+          "censored_mean_bound_violation_log2": 0.5744454264640808,
+          "nll_by_kind": {
+            "0": 3.076272964477539,
+            "1": 0.17410120368003845,
+            "2": 0.5744045376777649
+          }
+        },
+        "meropenem": {
+          "samples": 119,
+          "nll": 0.4363216757774353,
+          "exact_samples": 3,
+          "exact_mae_log2": 10.322670936584473,
+          "exact_rmse_log2": 12.5775728225708,
+          "exact_EA": 0.3333333432674408,
+          "censored_bound_agreement": 0.9137930870056152,
+          "censored_mean_bound_violation_log2": 0.7274085283279419,
+          "nll_by_kind": {
+            "0": 4.170801639556885,
+            "1": 0.13502942025661469,
+            "2": 2.5096755027770996
+          }
+        },
+        "nitrofurantoin": {
+          "samples": 67,
+          "nll": 0.7457003593444824,
+          "exact_samples": 26,
+          "exact_mae_log2": 0.699406623840332,
+          "exact_rmse_log2": 0.8574599027633667,
+          "exact_EA": 0.7307692170143127,
+          "censored_bound_agreement": 0.9024389982223511,
+          "censored_mean_bound_violation_log2": 0.05777019262313843,
+          "nll_by_kind": {
+            "0": 1.3308277130126953,
+            "1": 3.978870153427124,
+            "2": 0.2845383286476135
+          }
+        },
+        "piperacillin_tazobactam": {
+          "samples": 119,
+          "nll": 1.578078269958496,
+          "exact_samples": 73,
+          "exact_mae_log2": 1.4881223440170288,
+          "exact_rmse_log2": 1.923823595046997,
+          "exact_EA": 0.34246575832366943,
+          "censored_bound_agreement": 0.45652174949645996,
+          "censored_mean_bound_violation_log2": 0.8106924295425415,
+          "nll_by_kind": {
+            "0": 1.9166556596755981,
+            "1": 1.7952874898910522,
+            "2": 0.9881300926208496
+          }
+        },
+        "tetracycline": {
+          "samples": 121,
+          "nll": 0.9576302170753479,
+          "exact_samples": 23,
+          "exact_mae_log2": 1.228302240371704,
+          "exact_rmse_log2": 1.764803171157837,
+          "exact_EA": 0.5652173757553101,
+          "censored_bound_agreement": 0.6224489808082581,
+          "censored_mean_bound_violation_log2": 0.6037627458572388,
+          "nll_by_kind": {
+            "0": 1.8045415878295898,
+            "1": 1.761006236076355,
+            "2": 0.3167443871498108
+          }
+        },
+        "tobramycin": {
+          "samples": 121,
+          "nll": 0.9160481095314026,
+          "exact_samples": 40,
+          "exact_mae_log2": 0.9009684324264526,
+          "exact_rmse_log2": 1.0976957082748413,
+          "exact_EA": 0.6499999761581421,
+          "censored_bound_agreement": 0.8641975522041321,
+          "censored_mean_bound_violation_log2": 0.19991928339004517,
+          "nll_by_kind": {
+            "0": 1.6619075536727905,
+            "1": 1.0988601446151733,
+            "2": 0.4013264775276184
+          }
+        },
+        "trimethoprim_sulfamethoxazole": {
+          "samples": 121,
+          "nll": 0.3499501645565033,
+          "exact_samples": 8,
+          "exact_mae_log2": 2.9466588497161865,
+          "exact_rmse_log2": 4.1159467697143555,
+          "exact_EA": 0.375,
+          "censored_bound_agreement": 0.9115044474601746,
+          "censored_mean_bound_violation_log2": 0.12690262496471405,
+          "nll_by_kind": {
+            "0": 2.412446975708008,
+            "1": 0.46931904554367065,
+            "2": 0.08971577882766724
+          }
+        }
+      },
+      "macro_nll_interval": 0.7522418402135372
+    }
+  },
+  "mean_gate": 0.1895953267812729
+}
